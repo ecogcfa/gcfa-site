@@ -1,0 +1,172 @@
+/* ===== GCFA · linguagem de etiquetas técnicas =====
+   módulos em caixas de borda fina, faixas pretas de título, rótulos em mono,
+   divisórias finas e respiro curto e igual entre os módulos. */
+:root{--inv-bg:light-dark(#000000,#f4f4f2);--bg:light-dark(#ffffff,#000000);--page:light-dark(#d9d9d6,#000000);--card:light-dark(#ececea,#1b1b1a);--rule:light-dark(#000000,#e9e9e6);--gap:10px;--pad:clamp(18px,2.6vw,30px);--r:8px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+body{background:var(--page)}
+header{background:var(--page)}
+main{display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap) var(--gap) 0;max-width:1260px;margin:0 auto}
+main>section{border:1.5px solid var(--rule);border-radius:var(--r);background:var(--card);padding:0;overflow:hidden;position:relative}
+main>section>.wrap{max-width:none;padding:var(--pad)}
+main>section.band{background:var(--card)}
+main>section.inv{background:var(--inv-bg);color:var(--inv-ink);border-color:var(--inv-bg)}
+
+/* faixa de título */
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--rule);color:var(--card);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:9px var(--pad);position:relative;z-index:2}
+.strip .ref{font-weight:400;opacity:.8;white-space:nowrap}
+.inv .strip{background:var(--inv-ink);color:var(--inv-bg)}
+
+/* tipografia mais compacta, como etiqueta */
+h1{font-size:clamp(40px,7vw,92px);letter-spacing:-.04em}
+h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.03em;max-width:20ch}
+.lead{font-size:clamp(18px,1.7vw,21px)}
+.muted{color:var(--soft)}
+.btn{border-radius:6px;min-height:46px;font-size:15px}
+
+/* topo: duas células com divisória */
+.hero{padding:0}
+main>section.hero>.wrap.hero-grid{padding:0;gap:0;align-items:stretch;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.hero-text{padding:var(--pad);display:flex;flex-direction:column;justify-content:flex-end}
+.hero-pic{border-left:1.5px solid var(--rule);padding:var(--pad);display:flex;flex-direction:column;justify-content:center}
+.hero-pic figcaption .labels{font:12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+@media(max-width:860px){main>section.hero>.wrap.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-pic{border-left:0;border-bottom:1.5px solid var(--rule);max-width:none;order:-1}.hero-pic .stage{max-width:360px;margin:0 auto}}
+.rotator .slide,.hero-pic img{mix-blend-mode:multiply}
+
+/* carrosséis viram células da etiqueta, encostadas nas bordas do módulo */
+main .carousel{width:auto;margin:var(--pad) calc(var(--pad)*-1) calc(var(--pad)*-1)}
+main .carousel .track.cards{border-top:1.5px solid var(--rule);border-bottom:0}
+main .carousel .track.cards>li{flex-basis:86%;min-height:clamp(240px,30vw,340px);background:var(--card);color:var(--ink);border-right:1px solid var(--rule);padding:var(--pad)}
+main .carousel .track.cards>li:nth-child(odd),.band .carousel .track.cards>li:nth-child(even){background:var(--card);color:var(--ink)}
+main .carousel .track.cards>li.door{background:var(--rule);color:var(--card)}
+main .carousel .track.cards>li .muted{color:var(--soft);opacity:1}
+main .carousel .track.cards>li.door .muted{color:inherit;opacity:.75}
+main .carousel .count{font:12px/1 var(--mono);letter-spacing:.08em;opacity:.7;top:var(--pad);right:var(--pad)}
+main .carousel .steps.cards>li::before{font-size:clamp(72px,8vw,112px);top:calc(var(--pad) - 6px);left:var(--pad)}
+@media(min-width:700px){main .carousel .track.cards>li{flex-basis:50%}}
+@media(min-width:1100px){main .carousel .track.cards>li{flex-basis:calc(100% / 3)}}
+main .carousel .nav-btns{max-width:none;margin:0;padding:10px var(--pad);border-top:1px solid var(--rule)}
+main .carousel .nav-btns button{width:40px;height:40px;border-radius:6px;font-size:17px}
+main .carousel .progress{height:6px;background:color-mix(in srgb,var(--rule) 14%,transparent)}
+main .carousel .progress i{background:var(--rule)}
+
+/* listas e grades com divisórias finas */
+.lines,.scope{border-color:var(--rule)}
+.timeline{margin:var(--pad) calc(var(--pad)*-1) 0;border-top:1.5px solid var(--rule)}
+.timeline li{padding:16px var(--pad) 18px;border-right:1px solid var(--rule)}
+.timeline li:last-child{border-right:0}
+.timeline b{font-size:clamp(32px,3.6vw,48px)}
+.timeline b::before{content:"ANO";display:block;font:11px/1 var(--mono);letter-spacing:.1em;margin-bottom:8px;opacity:.65}
+@media(max-width:760px){.timeline{gap:0}.timeline li{border-bottom:1px solid var(--rule)}.timeline li:nth-child(2n){border-right:0}}
+.note{border:1px solid var(--rule);border-left:6px solid var(--rule);border-radius:4px;max-width:none;font-size:15px}
+.cv,.faq,.pains,.checklist,.not li{border-color:var(--rule)}
+.faq{margin:var(--pad) calc(var(--pad)*-1) calc(var(--pad)*-1);border-top:1.5px solid var(--rule)}
+.faq details{border-color:var(--rule);padding:0 var(--pad)}
+.faq details:last-child{border-bottom:0}
+.who{gap:var(--pad)}
+.photo img{border:1px solid var(--rule);border-radius:4px}
+.cv li{font-size:15px}
+
+/* números grandes com rótulo em mono (diagnóstico) */
+.facts{margin:var(--pad) calc(var(--pad)*-1) calc(var(--pad)*-1);border-top:1.5px solid var(--rule)}
+.facts div{padding:16px var(--pad) 20px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts span{font:12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:640px){.facts div{border-right:0}}
+.split{gap:var(--pad)}
+
+/* contato */
+.ways{border-color:currentColor;margin:var(--pad) calc(var(--pad)*-1) calc(var(--pad)*-1)}
+.ways li{padding:14px var(--pad) 16px;border-right:1px solid currentColor;border-bottom:1px solid currentColor}
+.ways span{font:11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+/* contato: o meio-tom sai de trás do texto e ganha célula própria */
+main>section.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%)}
+main>section.contact>.strip{grid-column:1/-1}
+main>section.contact>.wrap{grid-column:1;grid-row:2}
+.contact .halftone{position:static;grid-column:2;grid-row:2;width:100%;height:100%;min-height:260px;opacity:1;-webkit-mask-image:none;mask-image:none;border-left:1.5px solid currentColor}
+@media(max-width:760px){main>section.contact{grid-template-columns:minmax(0,1fr)}.contact .halftone{grid-column:1;grid-row:2;min-height:150px;height:150px;opacity:1;-webkit-mask-image:none;mask-image:none;border-left:0;border-bottom:1.5px solid currentColor}main>section.contact>.wrap{grid-row:3}}
+
+/* rodapé preto de ponta a ponta, emendando com o contato */
+footer{max-width:none;margin:var(--gap) 0 0;padding:0;background:var(--inv-bg);color:var(--inv-ink)}
+footer .wrap{border:0;border-radius:0;background:transparent;max-width:1240px;padding:clamp(28px,4vw,48px) clamp(16px,4vw,40px) 24px}
+footer p{font-size:14px;color:inherit;opacity:.72}
+footer nav{font:12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+footer nav a{color:inherit}
+footer .logo{background:currentColor}
+footer .sea{color:var(--inv-ink);transform:none;margin:0;height:clamp(70px,9vw,130px)}
+
+/* módulos de proporções variadas, como nas etiquetas da referência */
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.tile{border:1.5px solid var(--rule);border-radius:var(--r);background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.t-head{display:flex;justify-content:space-between;gap:8px;font:11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-bottom:1px solid var(--rule)}
+.t-big{grid-column:span 5}
+.t-big .num{display:block;font-weight:500;font-size:clamp(72px,9vw,128px);line-height:.9;letter-spacing:-.05em;padding:16px 14px 6px}
+.t-big p{padding:0 14px 14px;font-size:15px;max-width:34ch}
+.t-fields{display:flex;gap:0;border-top:1px solid var(--rule);margin-top:auto}
+.t-fields span{flex:1;padding:9px 14px;font:10.5px/1.3 var(--mono);letter-spacing:.08em;border-right:1px solid var(--rule)}
+.t-fields span:last-child{border-right:0}
+.t-fields i{display:block;font-style:normal;font-size:13px;letter-spacing:.02em;margin-top:3px;text-transform:none}
+.t-tall{grid-column:span 2;align-items:center;justify-content:space-between;padding:14px 8px;min-height:240px}
+.t-v{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;font-size:clamp(48px,5.4vw,72px);letter-spacing:-.04em;line-height:1}
+.t-cap{font:11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.t-sq{grid-column:span 2;align-items:center;justify-content:center;gap:12px;padding:14px;background:var(--rule);color:var(--card)}
+.t-sq .ico{width:58%;max-width:96px;fill:currentColor}
+.t-label{grid-column:span 3;justify-content:space-between}
+.t-blk{background:var(--rule);color:var(--card);font-weight:600;font-size:clamp(20px,2vw,26px);letter-spacing:-.01em;line-height:1.05;padding:12px 14px;margin:14px 14px 0;align-self:flex-start}
+.t-label .bc{display:block;width:calc(100% - 28px);height:34px;margin:12px 14px 14px;fill:currentColor}
+.t-band{grid-column:1/-1;flex-direction:row;align-items:center;gap:0}
+.t-band .bc{flex:0 0 34%;height:58px;fill:currentColor;padding:0 14px;border-right:1px solid var(--rule)}
+.t-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;padding:12px 18px}
+.t-row b{font-weight:500;font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;line-height:1}
+.t-row span{font:11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){.t-big{grid-column:span 12}.t-tall,.t-sq{grid-column:span 3}.t-label{grid-column:span 6}}
+@media(max-width:560px){.t-tall,.t-sq{grid-column:span 6}.t-label{grid-column:span 12}.t-tall{min-height:180px}.t-band{flex-direction:column;align-items:stretch}.t-band .bc{flex:none;width:100%;height:40px;border-right:0;border-bottom:1px solid var(--rule);padding:10px 14px}}
+
+@media(max-width:600px){:root{--gap:8px;--pad:16px}main>section{padding:0}h2{font-size:27px}}
+
+/* cartões de serviço em bitmap (seção Em foco) */
+#em-foco .carousel .track.svc{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0;list-style:none;border-top:1.5px solid var(--inv-ink);scrollbar-width:none}
+#em-foco .carousel .track.svc::-webkit-scrollbar{display:none}
+#em-foco .svc-card{flex:0 0 88%;scroll-snap-align:start;border:0;border-right:1px solid color-mix(in srgb,var(--inv-ink) 35%,transparent);border-radius:0;padding:0;background:transparent;display:flex;flex-direction:column;gap:0}
+@media(min-width:700px){#em-foco .svc-card{flex-basis:50%}}
+@media(min-width:1100px){#em-foco .svc-card{flex-basis:calc(100% / 3)}}
+#em-foco .svc-card .count{display:none}
+.svc-strip{display:flex;justify-content:space-between;gap:10px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px var(--pad);border-bottom:1px solid color-mix(in srgb,var(--inv-ink) 35%,transparent)}
+.svc-strip span:last-child{font-weight:400;opacity:.7}
+.svc-card canvas{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;color:var(--inv-ink)}
+.svc-t{padding:var(--pad);display:flex;flex-direction:column;gap:12px;flex:1}
+.svc-t h3{font-size:clamp(24px,2.6vw,32px);line-height:1.04;letter-spacing:-.03em;max-width:16ch}
+.svc-t p{font-size:15px;opacity:.72;max-width:38ch}
+.svc-link{font-size:15px;margin-top:auto}
+.svc-cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid color-mix(in srgb,var(--inv-ink) 35%,transparent)}
+.svc-cells div{padding:12px var(--pad) 14px;border-right:1px solid color-mix(in srgb,var(--inv-ink) 35%,transparent);border-bottom:1px solid color-mix(in srgb,var(--inv-ink) 35%,transparent)}
+.svc-cells div:nth-child(2n){border-right:0}
+.svc-cells div:nth-last-child(-n+2){border-bottom:0}
+.svc-cells span{display:block;font:11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.svc-cells b{font-weight:500;font-size:17px}
+#em-foco .nav-btns{border-top:1px solid color-mix(in srgb,var(--inv-ink) 35%,transparent)}
+#em-foco .nav-btns button{border-color:var(--inv-ink);color:var(--inv-ink)}
+#em-foco .nav-btns button:hover{background:var(--inv-ink);color:var(--inv-bg)}
+#em-foco .progress{background:color-mix(in srgb,var(--inv-ink) 20%,transparent)}
+#em-foco .progress i{background:var(--inv-ink)}
+
+/* Instrument Serif: só em palavras de destaque */
+.serif{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+h1 .serif{letter-spacing:-.02em}
+
+/* regra: onde a Instrument Serif entra, o bloco inteiro fica com ela; rótulos e botões em mono, nunca a sem serifa */
+.serif-block h1,.serif-block h2,.serif-block h3{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400}
+/* subtítulo e textos do bloco: Instrument Sans, da mesma família, para não competir com a serifa */
+.serif-block p,.serif-block .lead,.serif-block b{font-family:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;letter-spacing:-.005em}
+.serif-block h1{letter-spacing:-.025em;line-height:.95}
+.serif-block h3{letter-spacing:-.015em;line-height:1.02;font-size:clamp(28px,3vw,38px)}
+.serif-block p,.serif-block .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.4}
+.serif-block .svc-cells b{font-size:18px}
+.serif-block .btn,.serif-block a,.serif-block figcaption,.serif-block .labels{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.serif-block .serif{font-style:italic}
+
+/* divisores de luz: faixa de borda a borda, fora dos módulos (vídeo filmado ou efeito provisório) */
+.divider{position:relative;width:100vw;margin:0 0 0 calc(50% - 50vw);height:clamp(150px,26vw,380px);background:#000;overflow:hidden}
+.divider canvas,.divider video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.divider.flat{background:radial-gradient(ellipse at 50% 50%,#000 8%,#7a4a22 28%,#1c2840 55%,#000 80%)}
+.divider figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,40px);font:11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#e9e9e6;background:linear-gradient(to top,rgba(0,0,0,.55),transparent)}
+@media(max-width:600px){.divider{height:46vw}}

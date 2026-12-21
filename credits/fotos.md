@@ -19,3 +19,12 @@ Versões -1400 e -800 de cada foto: as mesmas imagens, reduzidas e comprimidas p
 ## v34
 - assets/foto-serena-1400.jpg e -800.jpg ("Três perguntas que mudam o imposto de quem atende", com zoom): Atul Pandey (@iatulp), "A woman with long dark hair smiles softly outdoors", https://unsplash.com/photos/a-woman-with-long-dark-hair-smiles-softly-outdoors-xxrz4LJutjA — Licença Unsplash (gratuita, não é Unsplash+). Recortada em 4:3 em volta do rosto.
 - Saiu da home: foto-prontuario (Vitaly Gariev), a pedido do Gabriel.
+
+## v36
+- assets/foto-viagem-1400.jpg e -800.jpg (seção "Três perguntas", com zoom): Marina Nazina (@nazinamari), "Smiling woman in yellow jacket leaning from vehicle window", https://unsplash.com/photos/smiling-woman-in-yellow-jacket-leaning-from-vehicle-window-ABk9UN89io0, Unsplash License (gratuita). Substitui a foto de Atul Pandey da v34/v35, que cortava a cabeça no celular.
+
+## v41/v42
+- assets/foto-sorriso-1400.jpg e -800.jpg (seção "Três perguntas"): Vitaly Gariev (@silverkblack), "A smiling woman with long brown hair against blue wall", https://unsplash.com/photos/a-smiling-woman-with-long-brown-hair-against-blue-wall-ui2jwKpbcBU, Unsplash License (gratuita). Substitui a foto de Marina Nazina (capa amarela).
+
+## v55/v56
+- assets/foto-consulta-2400.jpg, -1400.jpg e -800.jpg refeitas a partir do arquivo de 3000 px da mesma foto (Vitaly Gariev, Unsplash License), com qualidade 82, para não ficarem borradas em telas de alta densidade.

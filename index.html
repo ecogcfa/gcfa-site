@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto tempo isso me toma?", "acceptedAnswer": {"@type": "Answer", "text": "A conversa inicial leva só 15 minutos, por vídeo. Depois, quem costuma mandar os documentos é o seu contador, e você só volta na hora do parecer."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do porte da empresa e do que precisa ser analisado. Antes de qualquer trabalho, você recebe a proposta por escrito com o escopo, o prazo e os honorários, e decide com ela em mãos."}}, {"@type": "Question", "name": "Vou precisar trocar de contador?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A contabilidade continua com ele, e a GCFA combina cada ajuste direto com o seu contador."}}, {"@type": "Question", "name": "O que eu contar fica entre nós?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. O que você conta e os documentos da sua empresa ficam protegidos pelo sigilo profissional do advogado, previsto no Estatuto da Advocacia."}}]}</script>
 <link rel="preload" href="assets/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/labels.css">
+<link rel="stylesheet" href="assets/labels.css?v=55">
 </head>
 <body class="home">
 
@@ -36,11 +36,25 @@
   </div>
 </header>
 
+<aside class="toc" aria-label="Nesta página">
+  <p class="toc-h">Nesta página</p>
+  <ol>
+    <li><a href="#pesa">O que costuma pesar</a></li>
+    <li><a href="#tres-perguntas">Três perguntas</a></li>
+    <li><a href="#como-funciona">O caminho</a></li>
+    <li><a href="#recebe">O que você recebe</a></li>
+    <li><a href="#como-atende">Junto com o contador</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ol>
+</aside>
 <main>
-<section class="hero serif-block">
-  <div class="strip"><span>Advocacia tributária · Rio de Janeiro</span></div>
-  <div class="wrap hero-grid">
+<section class="hero serif-block mesh-hero">
+  <div class="wrap hero-grid mesh-grid">
+    <div class="mesh-box" aria-hidden="true"><canvas class="mesh"></canvas></div>
     <div class="hero-text">
+      <p class="hero-tag"><span>Advocacia tributária · Rio de Janeiro</span></p>
       <h1>Você cuida dos pacientes, nós revisamos a carga tributária.</h1>
       <p class="lead">Para clí­ni­cas, con­sul­tó­rios e pro­fis­si­o­nais da saúde com PJ no Rio de Janeiro. A GCFA con­fere se o imposto da sua empresa está certo e mostra o que dá para ajus­tar, junto com o seu con­ta­dor.</p>
       <p class="text-link"><a href="#como-funciona">Ver como funciona</a></p>
@@ -48,53 +62,57 @@
   </div>
 </section>
 
-<section class="alt loose act">
+<section id="pesa" class="alt loose act">
   <div class="strip"><span>O que costuma pesar</span></div>
   <div class="wrap gal">
     <div class="gal-text">
     <p class="big-line">A guia chega. Você paga. Ninguém confere.</p>
     <p class="lead">E não per­gunta, porque não quer cons­tran­ger o con­ta­dor nem chamar a aten­ção da Receita. A dúvida fica, e a clí­nica cresce em cima dela.</p>
   </div>
-    <figure class="gal-fig"><img src="assets/foto-consulta-1400.jpg" srcset="assets/foto-consulta-800.jpg 800w, assets/foto-consulta-1400.jpg 1400w" sizes="(max-width:860px) 100vw, 50vw" width="1400" alt="Médico faz anotações enquanto a paciente conversa com ele no consultório" loading="lazy" decoding="async" style="object-position:50% 40%"><p class="gal-label">Entre um paciente e outro, o imposto fica para depois.</p></figure>
+    <figure class="gal-fig"><img src="assets/foto-consulta-1400.jpg" srcset="assets/foto-consulta-800.jpg 800w, assets/foto-consulta-1400.jpg 1400w, assets/foto-consulta-2400.jpg 2400w" sizes="(max-width:860px) 130vw, 1310px" width="1400" alt="Médico faz anotações enquanto a paciente conversa com ele no consultório" loading="lazy" decoding="async" style="object-position:50% 40%"><p class="gal-label">Entre um paciente e outro, o imposto fica para depois.</p></figure>
   </div>
 </section>
 
-<section class="loose act">
+<section id="tres-perguntas" class="loose act">
   <div class="strip"><span>Quando alguém olha de perto</span></div>
   <div class="wrap">
     <h2>Três perguntas que mudam o imposto de quem atende.</h2>
-    <figure class="zoom-fig" data-motion="zoom"><img src="assets/foto-serena-1400.jpg" srcset="assets/foto-serena-800.jpg 800w, assets/foto-serena-1400.jpg 1400w" sizes="100vw" width="1400" alt="Mulher de cabelo escuro, ao ar livre, olha tranquila para a câmera com um sorriso leve" loading="lazy" decoding="async" style="object-position:40% 65%;transform-origin:40% 60%"></figure>
+    <figure class="zoom-fig"><img src="assets/foto-sorriso-1400.jpg" srcset="assets/foto-sorriso-800.jpg 800w, assets/foto-sorriso-1400.jpg 1400w" sizes="100vw" width="1400" height="788" alt="Mulher de cabelo castanho e camiseta branca sorri de leve para a câmera diante de uma parede azul-turquesa" loading="lazy" decoding="async" style="object-position:72% 30%"></figure>
     <dl class="ficha ficha-3">
       <div><dt>Regime</dt><dd>Simples, Lucro Presumido e Lucro Real tratam a mesma receita de formas bem diferentes. O que servia na abertura da clínica pode não servir hoje.</dd></div>
       <div><dt>Equiparação hospitalar</dt><dd>Quando a atividade e a estrutura da clínica atendem aos requisitos da lei, a base do IRPJ pode ser de 8% em vez de 32%.</dd></div>
       <div><dt>Pagamentos a mais</dt><dd>O que foi pago além do devido nos últimos cinco anos pode ser pedido de volta.</dd></div>
     </dl>
     <div class="impacto">
-      <p class="impacto-pre">Quando ninguém faz essas perguntas, a conta chega. Hoje, as empresas da saúde devem à União, já em dívida ativa:</p>
+      <h3 class="impacto-title">O tamanho da conta.</h3>
       <p class="impacto-num" aria-label="R$ 49 bilhões"><span class="cur">R$</span> <span data-count="49">49</span> <span class="unit">bi</span></p>
-      <p class="impacto-pos">É dívida já inscrita e cobrada com multa e juros. Cada empresa tem a sua história, que está nos documentos. Por isso, o primeiro passo é olhar.</p>
-      <p class="note-small">1,77% do total fede­ral. Fonte: dados aber­tos da PGFN, em levan­ta­mento feito pela GCFA em dezem­bro de 2026.</p>
+      <div class="impacto-box">
+        <p class="impacto-pre">Quando ninguém faz essas perguntas, a conta chega. É quanto as empresas da saúde devem hoje à União, já em dívida ativa.</p>
+        <p class="impacto-pos">É dívida já inscrita e cobrada com multa e juros. Cada empresa tem a sua história, que está nos documentos. Por isso, o primeiro passo é olhar.</p>
+        <p class="note-small">1,77% do total fede­ral. Fonte: dados aber­tos da PGFN, em levan­ta­mento feito pela GCFA em dezem­bro de 2026.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="como-funciona" class="alt loose act">
+<section id="como-funciona" class="alt loose act tl">
   <div class="strip"><span>O caminho</span></div>
-  <div class="wrap gal flip">
-    <div class="gal-text">
+  <div class="wrap tl-pin">
     <h2>Do primeiro contato ao parecer.</h2>
-    <ol class="steps-min">
+    <div class="tl-view">
+      <div class="tl-track">
+    <ol class="steps-min tl-steps">
       <li><span>01</span><h3>Conversa de 15 minutos</h3><p class="muted">Por vídeo, entre dois paci­en­tes. Você conta como a sua clí­nica fatura hoje.</p></li>
       <li><span>02</span><h3>Proposta por escrito</h3><p class="muted">O escopo, o prazo e os hono­rá­rios chegam por escrito, antes de o tra­ba­lho come­çar.</p></li>
       <li><span>03</span><h3>Diagnóstico fiscal</h3><p class="muted">Com os docu­men­tos do seu con­ta­dor, o escri­tó­rio revisa o regime, os cré­di­tos, os pas­si­vos e as cer­ti­dões da PJ.</p></li>
       <li><span>04</span><h3>Parecer formal</h3><p class="muted">O pare­cer, por escrito, expli­cado numa con­versa de 45 minu­tos, com o que fazer em cada ponto.</p></li>
     </ol>
-  </div>
-    <figure class="gal-fig"><img src="assets/foto-gestao-1400.jpg" srcset="assets/foto-gestao-800.jpg 800w, assets/foto-gestao-1400.jpg 1400w" sizes="(max-width:860px) 100vw, 50vw" width="1400" alt="Médico digita no computador com um estetoscópio ao lado do teclado" loading="lazy" decoding="async" style="object-position:50% 50%"><p class="gal-label">Atendimento 100% online, do começo ao fim.</p></figure>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="loose act">
+<section id="recebe" class="loose act">
   <div class="strip"><span>O que você recebe</span></div>
   <div class="wrap">
     <div class="gal-text">
@@ -176,6 +194,7 @@
 <script src="assets/site.js"></script>
 <script src="assets/bitmap.js"></script>
 <script src="assets/cards.js"></script>
-<script src="assets/motion.js" defer></script>
+<script src="assets/motion.js?v=42" defer></script>
+<script src="assets/mesh.js?v=55" defer></script>
 </body>
 </html>

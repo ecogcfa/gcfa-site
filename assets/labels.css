@@ -586,3 +586,118 @@ main>section.contact>.wrap{grid-column:1/-1!important}
 /* ===== v33: hifenização por hífen suave no próprio texto (o Safari do iPhone não hifeniza português sozinho) ===== */
 main :is(p.lead,p.muted,p.note-small,.faq details p,.art-card p.muted,.steps-min p,.carousel .track.cards>li p){-webkit-hyphens:manual!important;hyphens:manual!important;text-align:justify;text-align-last:left;word-spacing:-.02em}
 main>section.hero .lead,.hero-text .lead{font-size:16px!important;line-height:1.35!important}
+
+/* ===== v37: diagramação de enciclopédia (referência Deimos) na base branca.
+   Índice lateral fixo no computador, listas numeradas com fio fino, e um único
+   movimento: "O caminho" vira linha do tempo horizontal com a tela presa. ===== */
+/* índice lateral */
+.toc{display:none}
+@media(min-width:1180px){
+  .toc{display:block;position:fixed;z-index:6;top:calc(56px + 12px + 7vh);left:max(18px,calc(50vw - 618px + 18px));width:190px}
+  body.home main{padding-left:calc(var(--a-gap) + 230px)}
+}
+.toc-h{margin:0 0 12px;font-size:12px;color:var(--a-g30)}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 0 5px 12px;border-left:1px solid rgba(0,0,0,.12);font-size:14px;line-height:1.25;letter-spacing:-.01em;color:var(--a-g40);text-decoration:none;transition:color .2s,border-color .2s}
+.toc a:hover{color:#000}
+.toc a.on{color:#000;border-left-color:#000}
+/* listas numeradas (como a lista de fontes do Deimos) */
+.ficha-3{counter-reset:n}
+.ficha-3>div{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;align-content:start}
+.ficha-3>div::before{content:counter(n);grid-row:1/span 2;font-size:14px;line-height:1.35;color:var(--a-g30)}
+.ficha-3 dt,.ficha-3 dd{grid-column:2}
+@media(max-width:860px){.ficha-3>div{padding:var(--p2) 0!important;border-top:1px solid rgba(0,0,0,.12)}.ficha-3>div:first-child{border-top:0}}
+.lines-min{counter-reset:l}
+.lines-min li{counter-increment:l;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;border-bottom:1px solid rgba(0,0,0,.12)!important}
+.lines-min li::before{content:counter(l);font-size:14px;line-height:1.5;color:var(--a-g30)}
+/* a foto das três perguntas fica parada */
+.zoom-fig img{transform:none!important}
+/* O caminho: sem JS ou com menos movimento, lista vertical e foto embaixo */
+.tl .tl-track{display:block}
+.tl .tl-plate{margin:var(--p3) 0 0}
+.tl .tl-plate img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.tl .tl-plate .gal-label{margin:8px 0 0}
+@media(min-width:861px){.tl .tl-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.tl .tl-plate{max-width:560px}}
+/* com movimento: linha do tempo horizontal, régua com marcas, tela presa */
+.tl-on .tl-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(56px + 12px)!important;box-sizing:border-box}
+.tl-on .tl-view{overflow:hidden;margin-top:var(--p3)}
+.tl-on .tl-track{display:flex;align-items:flex-start;gap:0;width:max-content;will-change:transform}
+.tl-on .tl-steps{display:flex!important;margin:0!important;padding:0!important;border:0!important}
+.tl-on .tl-steps li{flex:0 0 auto;width:clamp(240px,72vw,320px);padding:0 24px 0 0!important;border:0!important;position:relative;gap:var(--p1)!important}
+.tl-on .tl-steps li::before{content:"";display:block;height:28px;margin-bottom:var(--p1);background:repeating-linear-gradient(90deg,var(--a-g30) 0 1px,transparent 1px 16px) left bottom/100% 8px no-repeat,linear-gradient(var(--a-g30),var(--a-g30)) left bottom/100% 1px no-repeat}
+.tl-on .tl-steps li>span{position:absolute;left:0;top:0;font-size:12px;line-height:1;color:var(--a-g30);transition:color .3s}
+.tl-on .tl-steps li>span::after{content:"";position:absolute;left:0;top:16px;width:1.5px;height:12px;background:currentColor}
+.tl-on .tl-steps li h3,.tl-on .tl-steps li p{transition:opacity .3s;opacity:.35}
+.tl-on .tl-steps li.on>span{color:#000}
+.tl-on .tl-steps li.on h3,.tl-on .tl-steps li.on p{opacity:1}
+.tl-on .tl-plate{flex:0 0 auto;width:clamp(240px,72vw,440px);margin:0 24px 0 0;padding-top:calc(28px + var(--p1))}
+.tl-on .tl-plate img{aspect-ratio:4/3}
+@media(max-height:620px){.tl-on .tl-pin{position:static;height:auto}.tl-on .tl-track{transform:none!important}.tl-on .tl-view{overflow-x:auto}}
+@media(min-width:1180px){
+  body.home main>section.loose::before{left:calc(50% - 50vw - 115px);right:calc(50% - 50vw + 115px)}
+  .toc{transition:opacity .2s}
+  .toc.off{opacity:0;pointer-events:none}
+}
+
+/* ===== v38: malha em anel no topo (canvas 2D, assets/mesh.js) ===== */
+main>section.hero.mesh-hero{position:relative;overflow:visible;border:0;background:transparent;min-height:clamp(520px,calc(88svh - 56px - 12px - 7vh),860px);display:flex;flex-direction:column;justify-content:flex-end}
+.mesh-hero>canvas.mesh{position:absolute;z-index:0;pointer-events:none;top:calc(-1 * (56px + 12px + 7vh));bottom:0;left:calc(50% - 50vw);width:100vw;height:calc(100% + 56px + 12px + 7vh)}
+.mesh-hero>:not(canvas){position:relative;z-index:1}
+@media(min-width:1180px){.mesh-hero>canvas.mesh{left:calc(50% - 50vw - 115px)}}
+
+/* ===== v39/v40: respiro embaixo do cartão do topo, igual ao das outras seções ===== */
+main>section.hero{padding-bottom:calc(var(--a-sec) / 2)!important}
+
+/* ===== v41/v42: frases do R$ 49 bi num retângulo de fio fino; vãos menores no computador ===== */
+.impacto{border-top:0!important;padding-top:0!important}
+.impacto-box{margin-top:var(--p3);border:1px solid #000;padding:var(--p3);display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--p2)}
+.impacto-box .impacto-pre{max-width:none!important;margin:0}
+.impacto-box .impacto-pos{margin:0;text-align:left;-webkit-hyphens:manual;hyphens:manual}
+.impacto-box .note-small{margin:0!important;padding-top:var(--p2);border-top:1px solid rgba(0,0,0,.12);text-align:left}
+@media(min-width:861px){
+  .impacto-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--p3);row-gap:var(--p3)}
+  .impacto-box .note-small{grid-column:1/-1}
+  /* a linha do tempo presa ocupa só a própria altura, sem tela vazia em volta */
+  .tl-on .tl-pin{height:auto;justify-content:flex-start;padding-top:0!important}
+}
+@media(min-width:1180px){
+  /* o índice ganha a própria coluna e o conteúdo mantém a largura de antes */
+  body.home main{max-width:calc(1236px + 230px)}
+  .toc{left:max(18px,calc(50vw - 733px + 18px))}
+}
+
+/* ===== v43/v44: título antes do número da dívida ativa ===== */
+.impacto-title{margin:0 0 var(--p2);font-size:24px!important;font-weight:400!important;line-height:1.05;letter-spacing:-.02em}
+
+/* ===== v45/v46: "Advocacia tributária · Rio de Janeiro" vira etiqueta, igual às das seções ===== */
+main>section.hero>.strip{display:block;background:transparent!important;padding:0!important;border:0!important;opacity:1!important;position:relative;z-index:1}
+main>section.hero>.strip>span:first-child{display:inline-block;background:#000!important;color:#fff!important;font:500 11px/1 var(--mono-tag)!important;letter-spacing:.06em!important;text-transform:uppercase;padding:6px 8px 5px;border-radius:2px;white-space:nowrap;overflow:visible}
+
+/* ===== v47: malha e texto do topo em lugares separados, sem sobreposição.
+   Celular: malha em cima, com altura própria, e texto embaixo.
+   Computador: texto à esquerda e malha à direita. ===== */
+main>section.hero.mesh-hero{min-height:0!important;display:block!important}
+main>section.hero.mesh-hero>.wrap.mesh-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;row-gap:var(--p3);align-items:end}
+.mesh-box{position:relative;height:clamp(240px,40svh,380px);order:-1}
+.mesh-box>canvas.mesh{position:static!important;display:block;width:100%!important;height:100%!important;top:auto!important;left:auto!important}
+@media(min-width:861px){
+  main>section.hero.mesh-hero>.wrap.mesh-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:var(--p3)}
+  .mesh-box{order:2;height:clamp(360px,56svh,560px)}
+  .mesh-grid>.hero-text{order:1}
+}
+.mesh-grid>.hero-text{padding-top:0!important}
+
+/* ===== v48/v49: terceira cor, verde cirúrgico claro, em duas seções só
+   (junto com o contador e contato). Textos cinza escurecidos para passar no AA. ===== */
+:root{--verde:#DCEBE5}
+main>section#como-atende.loose::before{background:var(--verde)!important}
+main>section#contato{background:var(--verde)!important;border-color:#000}
+:is(#como-atende,#contato) :is(.lead,.muted,.note-small,p,dt,.gal-label){color:#4a4a48!important}
+:is(#como-atende,#contato) :is(h2,h3,a){color:#000}
+:is(#como-atende,#contato) .strip>span:first-child{background:#000!important;color:#fff!important}
+
+/* ===== v52/v53: etiqueta do topo dentro da coluna de texto, logo acima do título ===== */
+.hero-tag{margin:0 0 12px!important;line-height:1}
+.hero-tag>span{display:inline-block;background:#000;color:#fff;font:500 11px/1 var(--mono-tag);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 5px;border-radius:2px;white-space:nowrap}
+.hero-tag+h1{margin-top:0!important}

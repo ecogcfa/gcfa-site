@@ -833,3 +833,271 @@ main>section#pesa.bg-foto::before{background:#1a1a1a!important}
 header{width:min(calc(100% - 24px),500px)}
 header .wrap{padding:0 6px 0 18px;gap:10px}
 header nav{gap:clamp(14px,2vw,24px)}
+
+/* ===== v67: correções vistas na v66 no ar.
+   1) "O que costuma pesar": o texto sobre a foto estava centralizado; volta a alinhar à esquerda, com a etiqueta.
+   2) "Três perguntas": no computador, o item 1 ficava mais alto que o 2 e o 3; agora os três começam na mesma linha. ===== */
+#pesa.bg-foto .wrap.gal{max-width:none!important;width:100%;margin:0!important}
+#pesa.bg-foto .gal-text{margin:0!important}
+@media(min-width:861px){main .wrap .ficha-3>div:first-child{padding-top:var(--p2)!important}}
+
+/* ===== v68: seções mais altas e menos simétricas; título e etiqueta dentro da foto
+   das três perguntas; rodapé novo, que chega aos poucos e termina no mar do farol. ===== */
+/* seções mais altas: o respiro passa para dentro da seção, e as seções com fundo ficam mais altas */
+main>section.loose.act:not(.bg-foto){margin-top:0!important;padding-top:clamp(88px,14vh,180px)!important;padding-bottom:clamp(88px,14vh,180px)!important}
+main>section#tres-perguntas.foto-topo{padding-top:0!important}
+@media(max-width:860px){main>section.loose.act:not(.bg-foto){padding-top:clamp(64px,10vh,112px)!important;padding-bottom:clamp(64px,10vh,112px)!important}}
+main>section#pesa.bg-foto{margin-top:clamp(64px,10vh,140px)!important}
+/* menos simetria no computador: título de um lado, conteúdo deslocado do outro */
+@media(min-width:1100px){
+  #como-funciona h2{max-width:14ch}
+  #recebe .gal-text{margin-left:34%!important;max-width:none}
+  :is(#como-atende,#duvidas)>.wrap{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,96px);align-items:start}
+  :is(#como-atende,#duvidas)>.wrap>h2{grid-column:1;grid-row:1/span 3;margin:0;max-width:14ch}
+  :is(#como-atende,#duvidas)>.wrap>:not(h2){grid-column:2;margin-top:0!important}
+  #como-atende>.wrap>.note-small{margin-top:24px!important}
+  #duvidas .faq{margin:0!important}
+  #insights .art-grid>.art-card:nth-child(2){margin-top:clamp(48px,7vw,112px)}
+  #insights .art-grid>.art-card:nth-child(3){margin-top:clamp(24px,3.5vw,56px)}
+  main>section#contato{max-width:min(760px,66%);margin-left:auto!important;margin-right:0!important}
+}
+/* três perguntas: a etiqueta e o título ficam dentro da foto, embaixo à esquerda */
+#tres-perguntas .zoom-fig.imersiva{margin-top:0!important}
+#tres-perguntas .sobre-foto{position:absolute;z-index:3;left:9px;right:9px;bottom:clamp(24px,6svh,64px);color:#fff;max-width:720px}
+@media(min-width:1180px){body.home #tres-perguntas .sobre-foto{left:max(219px,calc(25vw - 147.5px))}}
+#tres-perguntas .sobre-foto .tag{display:inline-block;background:#000;color:#fff;font:500 11px/1 var(--mono-tag);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 5px;border-radius:2px}
+#tres-perguntas .sobre-foto h2{margin:12px 0 0;color:#fff!important;max-width:18ch;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+#tres-perguntas .zoom-fig.imersiva::after{background:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.38) 26%,rgba(0,0,0,0) 55%),linear-gradient(to right,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 50%),linear-gradient(100deg,rgba(0,20,30,calc(.55 - var(--p,.5) * .5)) 0%,rgba(0,20,30,0) 42%,rgba(0,20,30,0) 66%,rgba(0,20,30,calc(var(--p,.5) * .5)) 100%)}
+#tres-perguntas>.wrap{padding-top:clamp(48px,8vh,96px)!important}
+
+/* rodapé novo: fundo branco, sem fio preto, em colunas, terminando no mar do farol */
+footer.rodape{background:#fff!important;color:#000!important;border-top:0!important;margin-top:clamp(96px,16vh,200px)!important;padding:0!important;position:relative;overflow:hidden}
+footer.rodape .wrap{border:0;background:transparent}
+footer.rodape .rp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top:0!important;padding-bottom:0!important}
+@media(min-width:861px){footer.rodape .rp-grid{grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,2fr) minmax(0,3fr);column-gap:clamp(24px,3vw,48px)}}
+footer.rodape .logo{width:132px;background:#000!important;margin:0 0 16px}
+footer.rodape p,footer.rodape a{font-size:14px!important;line-height:1.45;color:#4a4a48!important;opacity:1!important;margin:0 0 6px;letter-spacing:-.01em;text-transform:none;font-family:inherit}
+footer.rodape .rp-marca p{font-size:18px!important;line-height:1.3;color:#000!important;max-width:22ch}
+footer.rodape .rp-h{font-size:12px!important;color:rgba(0,0,0,.4)!important;margin-bottom:12px}
+footer.rodape nav.rp-col,footer.rodape .rp-col{display:flex;flex-direction:column;align-items:flex-start;font:inherit}
+footer.rodape a{text-decoration:none;color:#000!important}
+footer.rodape a:hover{text-decoration:underline;text-underline-offset:4px}
+footer.rodape .rp-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:clamp(40px,6vh,72px)!important;padding-bottom:20px!important}
+footer.rodape .rp-base p{font-size:12px!important;color:rgba(0,0,0,.45)!important;margin:0}
+footer.rodape .rp-mar{position:relative;height:clamp(110px,13vw,220px);isolation:isolate}
+footer.rodape .rp-mar img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;mix-blend-mode:multiply;pointer-events:none}
+footer.rodape .rp-ondas{width:calc(100% + 80px)!important;left:-40px!important;animation:rp-ondas 14s ease-in-out infinite alternate}
+@keyframes rp-ondas{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
+@media(prefers-reduced-motion:reduce){footer.rodape .rp-ondas{animation:none}}
+footer.rodape .sea{display:none}
+/* a chegada: colunas sobem e aparecem uma depois da outra; o mar sobe por último */
+footer.rodape.rp-espera :is(.rp-grid>*,.rp-base){opacity:0;transform:translateY(16px)}
+footer.rodape.rp-espera .rp-mar{transform:translateY(40%)}
+footer.rodape.rp-chegou :is(.rp-grid>*,.rp-base){opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+footer.rodape.rp-chegou .rp-mar{transform:none;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+footer.rodape.rp-chegou .rp-grid>*:nth-child(2){transition-delay:.08s}
+footer.rodape.rp-chegou .rp-grid>*:nth-child(3){transition-delay:.16s}
+footer.rodape.rp-chegou .rp-grid>*:nth-child(4){transition-delay:.24s}
+footer.rodape.rp-chegou .rp-base{transition-delay:.32s}
+
+/* ===== v69: mais movimento no farol do topo (ver assets/farol.js).
+   Camadas novas: brilho da lanterna e uma segunda camada de ondas. ===== */
+.farol .f-brilho{left:46.833%;top:8.4615%;width:30%;height:34.615%;transform-origin:50% 50%;opacity:.4}
+.farol .f-ondas2{left:0;top:0;width:100%;height:100%;opacity:.55;transform:translate3d(14px,6px,0)}
+.farol .f-facho{transition:none}
+@media(prefers-reduced-motion:reduce){.farol .f-brilho{opacity:.5}}
+.farol .f-aves{transform-origin:22% 24%}
+
+/* ===== v70: farol encostado no fim do topo; mais 3 artigos em Insights; contato refeito.
+   O contato deixa de ser um cartão no canto e vira o fechamento da página: verde de ponta
+   a ponta, a frase grande e duas linhas de ação, como um índice. O rodapé vem logo depois. ===== */
+/* farol: a arte assenta na borda de baixo do topo, onde começa a próxima seção */
+main>section.hero{padding-bottom:0!important}
+main>section.hero.mesh-hero>.wrap.mesh-grid{padding-bottom:0!important;align-items:end!important}
+.mesh-box{align-self:end;margin-bottom:0!important;order:2!important}
+.mesh-grid>.hero-text{padding-bottom:clamp(40px,7vh,96px)!important}
+main>section#pesa.bg-foto{margin-top:0!important}
+@media(max-width:860px){.mesh-grid>.hero-text{padding-top:clamp(32px,6vh,56px)!important;padding-bottom:clamp(24px,4vh,40px)!important}}
+/* insights: seis artigos, em duas linhas de três, com as alturas desencontradas */
+@media(min-width:1100px){
+  #insights .art-grid>.art-card:nth-child(3n+2){margin-top:clamp(48px,7vw,112px)}
+  #insights .art-grid>.art-card:nth-child(3n+3){margin-top:clamp(24px,3.5vw,56px)}
+}
+/* contato: fechamento em verde, sem cartão */
+main>section#contato.fecho{background:transparent!important;border:0!important;border-radius:0!important;max-width:none!important;margin-left:0!important;margin-right:0!important;display:block}
+main>section#contato.fecho::before{background:var(--verde)!important}
+#contato.fecho>.wrap{display:block!important;padding:0!important}
+#contato.fecho h2{font-size:clamp(40px,6.2vw,96px)!important;line-height:.98!important;letter-spacing:-.035em!important;max-width:13ch;margin:0;color:#000}
+#contato.fecho .lead{max-width:44ch;margin:clamp(20px,3vh,32px) 0 0;color:#4a4a48!important}
+@media(min-width:1100px){#contato.fecho .lead{margin-left:34%}}
+.fecho-acoes{list-style:none;margin:clamp(40px,7vh,88px) 0 0;padding:0;border-bottom:1px solid #000}
+.fecho-acoes li{margin:0;border-top:1px solid #000}
+.fecho-acoes a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:16px;padding:clamp(18px,2.6vh,28px) 0;color:#000!important;text-decoration:none;transition:padding .35s ease}
+.fecho-acoes .fa-rot{grid-column:1/-1;font:500 11px/1 var(--mono-tag);letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-bottom:10px}
+.fecho-acoes .fa-txt{font-size:clamp(24px,3.2vw,44px);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+.fecho-acoes .fa-seta{font-size:clamp(24px,3.2vw,44px);line-height:1;transition:transform .35s ease}
+@media(hover:hover){.fecho-acoes a:hover{padding-left:16px}.fecho-acoes a:hover .fa-seta{transform:translateX(8px)}}
+.fecho-acoes a:focus-visible{outline:2px solid #000;outline-offset:4px}
+@media(min-width:1100px){.fecho-acoes{margin-left:34%}}
+/* o rodapé começa logo depois do verde */
+footer.rodape{margin-top:0!important;padding-top:clamp(64px,10vh,120px)!important}
+
+/* ===== v71: contato em fundo branco, engatando no rodapé; espaçamento por uma escala só.
+   Escala (vale daqui para frente): 8, 16, 32, 64 e 128 px. Etiqueta→título 16; título→texto 32;
+   texto→ações 64; fim do contato→rodapé 64 de cada lado. ===== */
+:root{--s1:8px;--s2:16px;--s3:32px;--s4:64px;--s5:128px}
+@media(max-width:860px){:root{--s4:48px;--s5:96px}}
+main>section#contato.fecho::before{background:#fff!important}
+main>section#contato.fecho{padding-top:var(--s5)!important;padding-bottom:var(--s4)!important}
+#contato.fecho>.strip+.wrap{padding-top:var(--s2)!important}
+#contato.fecho .lead{margin-top:var(--s3)!important}
+#contato.fecho .fecho-acoes{margin-top:var(--s4)!important}
+.fecho-acoes a{padding:var(--s3) 0!important}
+@media(hover:hover){.fecho-acoes a:hover{padding-left:var(--s2)!important}}
+.fecho-acoes .fa-rot{margin-bottom:var(--s1)!important}
+footer.rodape{padding-top:var(--s4)!important}
+footer.rodape .rp-grid{row-gap:var(--s3)!important}
+footer.rodape .rp-base{padding-top:var(--s4)!important;padding-bottom:var(--s2)!important}
+
+/* ===== v72: sem índice lateral; só o menu de cima, sempre visível na rolagem.
+   O menu é desenhado em branco com mistura "difference": sobre o branco aparece preto,
+   sobre as fotos e o verde aparece invertido, sempre legível sem caixa por trás.
+   Dentro da pílula, uma linha fina mostra quanto da página já foi lido. ===== */
+.toc{display:none!important}
+@media(min-width:1180px){
+  body.home main{max-width:calc(50vw + 618px)!important;padding-left:9px!important;padding-right:9px!important}
+  body.home main>section.loose::before{left:calc(50% - 50vw)!important;right:calc(50% - 50vw)!important}
+  body.home #pesa.bg-foto .gal-fig{left:calc(50% - 50vw)!important}
+  body.home .zoom-fig.imersiva{margin-left:calc(50% - 50vw)!important}
+  body.home #tres-perguntas .sobre-foto{left:max(9px,calc(25vw - 300px))!important}
+  body.home footer .wrap{max-width:calc(50vw + 618px)!important;padding-left:9px!important;padding-right:9px!important}
+}
+header{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:#fff!important;mix-blend-mode:difference;color:#fff}
+header.hide{transform:translate(-50%,0)!important}
+header .logo{background:#fff!important}
+header nav a,header nav a:not([aria-current]){color:#fff!important;opacity:.62}
+header nav a:hover,header nav a[aria-current]{opacity:1}
+header .btn{background:transparent!important;color:#fff!important;border-color:#fff!important}
+header .btn:hover{background:#fff!important;color:#000!important}
+header .h-prog{position:absolute;left:22px;right:22px;bottom:-1px;height:2px;background:#fff;transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@media(max-width:600px){header .h-prog{left:16px;right:16px}}
+/* v72: o farol ainda não encostava. A causa era o vão de 8 a 10px que o main coloca entre
+   todas as seções (gap). Sem esse vão, a arte toca a foto de "O que costuma pesar". */
+main{gap:0!important}
+main>section.hero.mesh-hero{margin-bottom:0!important;border-bottom:0!important}
+.mesh-box,.farol{display:block;margin-bottom:0!important;vertical-align:bottom}
+
+/* ===== v74: volta o menu da v72 (o neumorfismo da v73 ficou de fora). Tokens em assets/tokens.css.
+   Contato: três direções lado a lado na prévia, uma embaixo da outra, cada uma com a sua etiqueta
+   "Opção A/B/C". Fica só a escolhida. Tudo daqui para baixo usa só os tokens. ===== */
+main>section.ct{background:transparent!important;border:0!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-top:var(--s5)!important;padding-bottom:var(--s5)!important;position:relative}
+main>section.ct::before{background:var(--c-branco)!important}
+main>section.ct::after{content:attr(data-opcao);position:absolute;top:var(--s2);right:0;font:500 var(--t-12)/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-verde-tinta);border:1px solid var(--c-verde-tinta);border-radius:var(--r-tag);padding:6px 8px}
+main>section.ct+section.ct{border-top:1px dashed var(--c-verde-tinta)!important}
+.ct h2{font-size:var(--t-display)!important;line-height:.98!important;letter-spacing:-.035em!important;margin:0;color:var(--c-texto);max-width:13ch}
+.ct .lead{color:var(--c-texto-2)!important;font-size:var(--t-18)!important;line-height:var(--lh-texto)!important;max-width:44ch;margin:0}
+.ct .ct-rot{font:500 var(--t-12)/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-texto-3);margin:0}
+.ct a{color:var(--c-texto)}
+/* A · Carta: título grande à esquerda; à direita, o texto, o que ter à mão e dois links */
+.ct-a-grid{display:grid!important;grid-template-columns:minmax(0,1fr);row-gap:var(--s3);padding-top:var(--s2)!important}
+@media(min-width:1000px){.ct-a-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--s4);align-items:end}}
+.ct-a-col{display:flex;flex-direction:column;gap:var(--s3)}
+.ct-a-col .ct-rot{margin-bottom:calc(-1 * var(--s2))}
+.ct-lista{margin:0;padding:0;list-style:none;counter-reset:c;border-top:1px solid var(--c-fio)}
+.ct-lista li{counter-increment:c;display:grid;grid-template-columns:var(--s4) 1fr;padding:var(--s2) 0;border-bottom:1px solid var(--c-fio);font-size:var(--t-16);color:var(--c-texto)}
+.ct-lista li::before{content:"0" counter(c);font:500 var(--t-12)/1.6 var(--f-mono);color:var(--c-texto-3)}
+.ct-links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);margin:0}
+.ct-links a{font-size:var(--t-18);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.ct-links a:first-child{font-weight:500}
+/* B · Conversa: a mensagem pronta aparece como um balão, e o botão envia */
+.ct-b-grid{display:grid!important;grid-template-columns:minmax(0,1fr);row-gap:var(--s4);padding-top:var(--s2)!important}
+@media(min-width:1000px){.ct-b-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:var(--s4);align-items:center}}
+.ct-b-grid .lead{margin-top:var(--s3)}
+.ct-b-msg{background:var(--c-verde);border-radius:var(--r-card);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.ct-bolha{margin:0;align-self:flex-end;max-width:34ch;background:var(--c-branco);border-radius:18px 18px 4px 18px;padding:var(--s2) var(--s2);font-size:var(--t-18);line-height:1.35;color:var(--c-texto)}
+.ct-b-acoes{display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);margin:0}
+.ct-enviar{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s3);border-radius:var(--r-pilula);background:var(--c-preto);color:var(--c-branco)!important;text-decoration:none;font-size:var(--t-16)}
+.ct-enviar:hover{background:var(--c-verde-tinta)}
+.ct-mail{font-size:var(--t-14);color:var(--c-texto-2)!important}
+/* C · Mínimo: uma linha só, do tamanho da tela, que é o próprio link */
+.ct-c .wrap{display:flex;flex-direction:column;gap:var(--s3)}
+.ct-c-linha{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);text-decoration:none;color:var(--c-texto)!important;border-bottom:2px solid var(--c-preto);padding-bottom:var(--s2);font-size:clamp(48px,9vw,148px);line-height:.95;letter-spacing:-.045em}
+.ct-c-linha .ct-seta{transition:transform .35s ease}
+@media(hover:hover){.ct-c-linha:hover .ct-seta{transform:translateX(var(--s2))}.ct-c-linha:hover{color:var(--c-verde-tinta)!important;border-color:var(--c-verde-tinta)}}
+.ct-c-pe{margin:0;font-size:var(--t-18)}
+.ct a:focus-visible{outline:2px solid var(--c-verde-tinta);outline-offset:4px}
+main>section#contato.ct{background:transparent!important;border:0!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+#contato.ct .ct-rot{color:var(--c-texto-3)!important}
+
+/* ===== v75: contato fica com a opção B (Conversa); a nota ganha números que rodam e
+   "sai da impressora" linha a linha. Só números das fontes que o site já cita. ===== */
+main>section#contato.ct{padding-top:var(--s5)!important}
+main>section.ct::after{display:none!important}
+.cupom .c-num{font-weight:inherit;font-variant-numeric:tabular-nums}
+.cupom .impacto-num{font-variant-numeric:tabular-nums}
+.cupom.imprime>*:not(ul),.cupom.imprime li{opacity:0;transform:translateY(-6px);clip-path:inset(0 0 100% 0)}
+.cupom.imprime>.on,.cupom.imprime li.on{opacity:1;transform:none;clip-path:inset(0 0 0 0);transition:opacity .25s ease,transform .25s ease,clip-path .3s steps(6,end)}
+.cupom.imprime{animation:none}
+.cupom.impressa{animation:cupom-solta .6s ease-out 1}
+@keyframes cupom-solta{0%{transform:translateY(0)}35%{transform:translateY(3px)}100%{transform:translateY(0)}}
+
+/* ===== v76: menu de cima sem pílula, sem contorno e sem botão: logo, Diagnóstico, Insights e
+   Contato soltos, em caixa alta, alinhados às margens do conteúdo, com mistura "difference".
+   A v72-v75 não aparecia em alguns navegadores porque a mistura não enxerga o fundo da página
+   quando ele é o do próprio navegador; agora a página tem um fundo branco de verdade. ===== */
+html{background:var(--c-branco)}
+body{background:var(--c-branco)!important;isolation:isolate}
+header{top:var(--s2)!important;width:min(calc(100% - 18px),calc(50vw + 600px))!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;mix-blend-mode:difference!important;color:#fff!important}
+header .wrap{height:auto!important;min-height:44px;padding:0!important;gap:var(--s3)!important;justify-content:space-between}
+header .logo{width:84px!important;background:#fff!important}
+header nav{margin:0 0 0 auto!important;gap:var(--s3)!important}
+header nav a,header nav a:not([aria-current]),header .btn{font:500 var(--t-16)/1 var(--f-sans)!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#fff!important;opacity:1!important;padding:var(--s1) 0!important}
+header .btn{background:transparent!important;border:0!important;border-radius:0!important;min-height:0!important;box-shadow:none!important}
+header nav a:hover,header .btn:hover,header nav a[aria-current]{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:1px;background:transparent!important;color:#fff!important}
+header a:focus-visible{outline:2px solid #fff!important;outline-offset:4px}
+header .h-prog{display:none!important}
+@media(max-width:600px){
+  header .wrap{gap:var(--s2)!important}
+  header .logo{width:64px!important}
+  header nav{gap:var(--s2)!important}
+  header nav a,header nav a:not([aria-current]),header .btn{font-size:var(--t-12)!important;letter-spacing:.04em!important}
+}
+
+/* ===== v77: seção nova "Onde pesa" entre as duas fotos; dúvidas maiores e em maior número;
+   a nota ganha outras notas atrás, soltas e em movimento, como papéis sobre a mesa. ===== */
+/* Onde pesa: frase grande de um lado, quatro pontos numerados do outro */
+main>section.onde-pesa::before{background:var(--c-branco)!important}
+.op-grid{display:grid!important;grid-template-columns:minmax(0,1fr);row-gap:var(--s4);padding-top:var(--s3)!important}
+@media(min-width:1000px){.op-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--s4);align-items:start}.op-frase{position:sticky;top:calc(var(--s5) + var(--s2))}}
+.op-frase{margin:0;font-size:var(--t-display);line-height:.98;letter-spacing:-.035em;color:var(--c-texto);max-width:12ch;text-align:left!important}
+.op-lista{list-style:none;margin:0;padding:0;counter-reset:op;border-top:1px solid var(--c-fio-forte)}
+.op-lista li{counter-increment:op;display:grid;grid-template-columns:var(--s4) minmax(0,1fr);column-gap:var(--s2);padding:var(--s3) 0;border-bottom:1px solid var(--c-fio)}
+.op-lista li::before{content:"0" counter(op);grid-row:1/span 2;font:500 var(--t-14)/1.5 var(--f-mono);color:var(--c-verde-tinta)}
+.op-lista h3{grid-column:2;margin:0;font-size:var(--t-24)!important;line-height:var(--lh-titulo);letter-spacing:var(--tracking);font-weight:400}
+.op-lista p{grid-column:2;margin:var(--s1) 0 0!important;font-size:var(--t-16)!important;line-height:var(--lh-texto);color:var(--c-texto-2)!important;max-width:52ch}
+/* Dúvidas: perguntas e respostas maiores */
+#duvidas .faq summary{font-size:var(--t-24)!important;line-height:1.2!important;padding-top:var(--s3)!important;padding-bottom:var(--s3)!important}
+#duvidas .faq summary::after{top:calc(var(--s3) - 2px)!important}
+#duvidas .faq details p{font-size:var(--t-18)!important;line-height:var(--lh-texto)!important;max-width:62ch;padding-bottom:var(--s3)!important;color:var(--c-texto-2)}
+@media(max-width:860px){#duvidas .faq summary{font-size:20px!important;padding-top:var(--s2)!important;padding-bottom:var(--s2)!important}#duvidas .faq details p{font-size:var(--t-16)!important}}
+/* a pilha de notas */
+.pilha{--py:0;position:relative;max-width:460px;margin:var(--s4) auto var(--s4);isolation:isolate}
+.pilha .cupom{position:relative;z-index:4;margin:0!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 60%);background-color:var(--papel)}
+.cupom-tras{--papel:#F7F5EE;position:absolute;left:0;right:0;top:0;bottom:0;background-color:var(--papel);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 20px,rgba(0,0,0,.09) 20px 22px),linear-gradient(var(--papel),var(--papel));
+  background-size:100% 100%;background-clip:content-box,padding-box;padding:64px 26px 40px;
+  -webkit-mask-image:linear-gradient(to right,#000 72%,rgba(0,0,0,.6) 100%);mask-image:linear-gradient(to right,#000 72%,rgba(0,0,0,.6) 100%);
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.16)) drop-shadow(0 10px 22px rgba(0,0,0,.10));will-change:transform}
+.cupom-tras::before{content:"";position:absolute;left:26px;right:26px;top:24px;height:18px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 9px,transparent 9px 12px);opacity:.55}
+.cupom-tras.t1{z-index:1;top:-24px;bottom:30px;transform:translate(-52px,calc(var(--py) * 46px)) rotate(calc(-6deg + var(--py) * 3deg))}
+.cupom-tras.t2{z-index:2;top:40px;bottom:-36px;transform:translate(56px,calc(var(--py) * -34px)) rotate(calc(5deg - var(--py) * 2.5deg))}
+.cupom-tras.t3{z-index:3;top:90px;bottom:-70px;transform:translate(-14px,calc(var(--py) * 64px)) rotate(calc(-2deg + var(--py) * 1.5deg));opacity:.92}
+@media(max-width:700px){
+  .cupom-tras.t1{transform:translate(-18px,calc(var(--py) * 24px)) rotate(calc(-4deg + var(--py) * 2deg))}
+  .cupom-tras.t2{transform:translate(20px,calc(var(--py) * -18px)) rotate(calc(3.5deg - var(--py) * 2deg))}
+  .cupom-tras.t3{transform:translate(-6px,calc(var(--py) * 30px)) rotate(calc(-1.5deg + var(--py) * 1deg))}
+}
+/* fio que liga as notas: tracejado verde de uma à outra */
+.pilha::after{content:"";position:absolute;z-index:0;left:-64px;right:-64px;top:30%;height:46%;border:1px dashed var(--c-verde-tinta);border-radius:var(--r-card);opacity:.45;transform:rotate(calc(-3deg + var(--py) * 2deg));pointer-events:none}
+@media(max-width:700px){.pilha::after{left:-12px;right:-12px}}
+@media(prefers-reduced-motion:reduce){.cupom-tras,.pilha::after{transition:none}}

@@ -1,0 +1,27 @@
+/* GCFA · tokens do design system (v74). Fonte única de cores, tipos, espaços e raios.
+   Regra: CSS novo usa só estas variáveis. Ver TOKENS.md. */
+:root{
+  /* cores */
+  --c-preto:#000000;
+  --c-branco:#ffffff;
+  --c-offwhite:#F6F4EF;
+  --c-verde:#DCEBE5;          /* fundo de seção */
+  --c-verde-tinta:#1F9A6A;    /* tinta verde da risografia; detalhe e foco */
+  --c-texto:#000000;          /* texto principal, 21:1 no branco */
+  --c-texto-2:#4a4a48;        /* texto de apoio, 7,2:1 no verde */
+  --c-texto-3:rgba(0,0,0,.45);/* rótulos e legendas (só texto pequeno de apoio) */
+  --c-fio:rgba(0,0,0,.12);    /* fios finos */
+  --c-fio-forte:#000000;
+  /* tipografia */
+  --f-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; /* só etiquetas e a nota */
+  --t-12:12px; --t-14:14px; --t-16:16px; --t-18:18px; --t-24:24px; --t-32:32px;
+  --t-display:clamp(40px,6.2vw,96px);
+  --lh-titulo:1.05; --lh-texto:1.4;
+  --tracking:-.02em;
+  /* espaço: escala única (v71) */
+  --s1:8px; --s2:16px; --s3:32px; --s4:64px; --s5:128px;
+  /* raios */
+  --r-tag:2px; --r-card:8px; --r-pilula:999px;
+}
+@media(max-width:860px){:root{--s4:48px;--s5:96px}}

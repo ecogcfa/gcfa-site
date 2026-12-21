@@ -70,3 +70,18 @@
     }
   }
 }
+/* v68: o rodapé chega aos poucos quando entra na tela (sem movimento para quem pede menos movimento). */
+(function(){
+  var f=document.querySelector('footer.rodape'); if(!f||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  f.classList.add('rp-espera');
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){f.classList.add('rp-chegou');o.disconnect();}},{rootMargin:'0px 0px -12% 0px'}).observe(f);
+})();
+/* v72: linha de progresso da leitura dentro do menu de cima (no lugar do índice lateral). */
+(function(){
+  var p=document.querySelector('header .h-prog'); if(!p)return;
+  var raf=0;
+  function upd(){raf=0;var d=document.documentElement,max=d.scrollHeight-innerHeight;p.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0).toFixed(4)+')';}
+  addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
+  addEventListener('resize',upd);upd();
+})();

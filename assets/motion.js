@@ -121,3 +121,46 @@
   function req(){if(!raf)raf=requestAnimationFrame(upd);}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
 })();
+/* v75: a nota "sai da impressora". Quando entra na tela, as linhas aparecem uma a uma,
+   como um cupom sendo impresso, e cada número roda até o valor, como um contador de caixa,
+   terminando no total. Sem script ou com menos movimento, a nota aparece pronta. */
+(function(){
+  var c=document.querySelector('.cupom'); if(!c||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var linhas=[];
+  [].slice.call(c.children).forEach(function(el){
+    if(el.tagName==='UL'){[].slice.call(el.children).forEach(function(li){linhas.push(li);});}else linhas.push(el);
+  });
+  c.classList.add('imprime');
+  function fmt(v,d){return v.toFixed(d).replace('.',',');}
+  function rola(el,dur){
+    var fim=parseFloat(el.getAttribute('data-num')),ini=parseFloat(el.getAttribute('data-from')||'0'),d=parseInt(el.getAttribute('data-dec')||'0',10);
+    var t0=null;
+    function passo(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur);
+      var k=p<1?Math.floor((1-Math.pow(1-p,3))*24)/24:1; /* sobe em degraus, como um contador de caixa */
+      el.textContent=fmt(ini+(fim-ini)*k,d); if(p<1)requestAnimationFrame(passo);}
+    el.textContent=fmt(ini,d); requestAnimationFrame(passo);
+  }
+  var io=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting)return; io.disconnect();
+    linhas.forEach(function(el,i){
+      setTimeout(function(){
+        el.classList.add('on');
+        [].slice.call(el.querySelectorAll('.c-num')).forEach(function(n){rola(n,n.classList.contains('c-num-total')?1600:900);});
+        if(el.classList.contains('c-num'))rola(el,900);
+      },120+i*85);
+    });
+    setTimeout(function(){c.classList.add('impressa');},120+linhas.length*85+400);
+  },{threshold:0.2});
+  io.observe(c);
+})();
+/* v77: as notas de trás se mexem com a rolagem, cada uma numa velocidade, como papéis
+   soltos sobre a mesa. A da frente fica firme para ser lida. Parado com menos movimento. */
+(function(){
+  var p=document.querySelector('.pilha'); if(!p)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var raf=0;
+  function upd(){raf=0;var r=p.getBoundingClientRect(),h=innerHeight;var v=((r.top+r.height/2)-h/2)/(h/2+r.height/2);v=Math.max(-1,Math.min(1,v));p.style.setProperty('--py',v.toFixed(4));}
+  addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
+  addEventListener('resize',upd);upd();
+})();

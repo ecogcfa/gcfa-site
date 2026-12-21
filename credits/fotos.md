@@ -32,3 +32,8 @@ Versões -1400 e -800 de cada foto: as mesmas imagens, reduzidas e comprimidas p
 
 ## v59
 - Farol do topo (assets/farol/*.webp): ilustração própria em estilo risografia, gerada por script (site-gcfa/ferramentas/farol-riso-gen.py), sem imagem de terceiros.
+
+## v70 (cards de Insights)
+- assets/foto-cirurgia-1400.jpg e -800.jpg: Olga Guryanova (@designer4u), "Two surgeons in blue scrubs and masks performing surgery under bright overhead lights", https://unsplash.com/photos/surgeons-performing-surgery-in-operating-room-tMFeatBSS4s, Unsplash License (gratuita).
+- assets/foto-fisioterapia-1400.jpg e -800.jpg: Yury Kirillov (@relievemassage), "a man getting his leg examined by a doctor", https://unsplash.com/photos/pbUWW-CBoqY, Unsplash License (gratuita).
+- assets/foto-calculadora-1400.jpg e -800.jpg: StellrWeb (@stellrweb), "A grey printing calculator on a light yellow background", https://unsplash.com/photos/printing-calculator-on-yellow-background-djb1whucfBY, Unsplash License (gratuita).

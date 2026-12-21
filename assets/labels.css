@@ -282,3 +282,6 @@ main>section.loose>.strip{background:transparent;color:inherit;padding:0 var(--p
 main>section.loose>.strip .ref{display:none}
 main>section.loose>.strip+.wrap{padding-top:22px}
 main>section.loose .big-line{max-width:20ch}
+
+/* ===== v13 (21/12): título do topo em sans serif (Helvetica Neue), sem itálico ===== */
+.hero.serif-block h1,.hero h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-style:normal;letter-spacing:-.035em;line-height:1}

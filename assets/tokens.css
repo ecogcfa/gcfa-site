@@ -15,7 +15,7 @@
   /* tipografia */
   --f-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; /* só etiquetas e a nota */
-  --t-12:12px; --t-14:14px; --t-16:16px; --t-18:18px; --t-24:24px; --t-32:32px;
+  --t-12:12px; --t-14:14px; --t-16:16px; --t-18:18px; --t-22:22px; --t-24:24px; --t-32:32px;
   --t-display:clamp(40px,6.2vw,96px);
   --lh-titulo:1.05; --lh-texto:1.4;
   --tracking:-.02em;

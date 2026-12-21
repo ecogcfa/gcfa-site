@@ -1101,3 +1101,164 @@ main>section.onde-pesa::before{background:var(--c-branco)!important}
 .pilha::after{content:"";position:absolute;z-index:0;left:-64px;right:-64px;top:30%;height:46%;border:1px dashed var(--c-verde-tinta);border-radius:var(--r-card);opacity:.45;transform:rotate(calc(-3deg + var(--py) * 2deg));pointer-events:none}
 @media(max-width:700px){.pilha::after{left:-12px;right:-12px}}
 @media(prefers-reduced-motion:reduce){.cupom-tras,.pilha::after{transition:none}}
+
+/* ===== v78: correções vistas na v77 no ar.
+   1) etiqueta dentro da foto das três perguntas aparecia entre parênteses;
+   2) na nota, "8% em vez de 32%" era cortado na borda direita; agora quem quebra linha é o rótulo;
+   3) o texto do topo ficava 18 a 28px para dentro do logo; agora começa na mesma margem. ===== */
+#tres-perguntas .sobre-foto .tag::before,#tres-perguntas .sobre-foto .tag::after{content:none!important;display:none!important}
+.cupom .c-itens li span:first-child{flex:1 1 0!important;min-width:0}
+.cupom .c-itens li::after{flex:1 1 12px!important;min-width:8px}
+.cupom .c-itens li span:last-child{flex:0 0 auto!important;white-space:nowrap!important;max-width:none!important}
+main>section.hero.mesh-hero>.wrap.mesh-grid{padding-left:0!important;padding-right:0!important}
+.mesh-grid>.hero-text{padding-left:0!important;padding-right:0!important}
+
+/* ===== v79: o mar do farol atravessa o topo inteiro, por baixo do texto, e encosta na seção
+   seguinte. Assim o corte entre texto e ilustração some: o desenho chega pelo chão da página.
+   O vão que ainda aparecia vinha do desencontro das tintas (a camada verde sobe até 3px) e
+   das bolinhas do retícula na última linha; a faixa de mar por trás cobre isso. ===== */
+main>section.hero.mesh-hero{position:relative;isolation:isolate}
+.hero-mar{position:absolute;z-index:0;left:calc(50% - 50vw);width:100vw;bottom:-1px;height:clamp(96px,10.6vw,176px);pointer-events:none;overflow:hidden}
+.hero-mar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;mix-blend-mode:multiply}
+.hero-mar .hm-ondas{width:calc(100% + 80px);left:-40px;animation:rp-ondas 16s ease-in-out infinite alternate}
+@media(max-width:860px){.hero-mar{height:24vw}}
+main>section.hero.mesh-hero>.wrap.mesh-grid{position:relative;z-index:1}
+/* o mar do desenho some aos poucos na borda esquerda e vira a faixa */
+.farol .f-verde,.farol .f-ondas,.farol .f-ondas2{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%);mask-image:linear-gradient(to right,transparent 0,#000 18%)}
+/* o texto fica acima do mar, sem encostar nele */
+@media(min-width:861px){.mesh-grid>.hero-text{padding-bottom:calc(clamp(96px,10.6vw,176px) + var(--s3))!important}}
+@media(prefers-reduced-motion:reduce){.hero-mar .hm-ondas{animation:none}}
+
+/* ===== v80: a faixa de mar da v79 aparecia no alto, entre o menu e a etiqueta. Uma regra antiga
+   da v38 (".mesh-hero>:not(canvas){position:relative}") tirava a faixa do pé do topo.
+   Agora ela fica presa embaixo, como o fecho do mar desaguando sob o texto. ===== */
+main>section.hero.mesh-hero>.hero-mar{position:absolute!important;z-index:0!important;top:auto!important;bottom:-1px!important}
+
+/* ===== v82: "O caminho": títulos dos passos em Helvetica Bold, 2px menores (24 → 22px). ===== */
+#como-funciona .tl-steps li h3,#como-funciona .steps-min h3{font-family:var(--f-sans)!important;font-weight:700!important;font-size:var(--t-22)!important;line-height:1.15!important;letter-spacing:-.02em!important}
+/* ===== v82: botão no fim de "Junto com o contador", no padrão do botão do contato, leva a #contato. ===== */
+#como-atende .ca-acao{margin:var(--s3) 0 0!important}
+#como-atende .ca-acao .ct-enviar{color:var(--c-branco)!important}
+/* ===== v83: "Quando alguém olha de perto": títulos dos itens em preto puro. "Onde pesa": títulos em caixa alta, Helvetica Bold, 22px (eram 24px, peso 400). ===== */
+main>section#tres-perguntas .ficha-3 dt{color:var(--c-preto)!important}
+main>section#onde-pesa .op-lista h3{font-family:var(--f-sans)!important;font-weight:700!important;font-size:var(--t-22)!important;text-transform:uppercase!important;letter-spacing:.01em!important;line-height:1.15!important}
+/* ===== v84: "Onde pesa": textos dos itens viram subtítulos (18px, peso 500, preto); selo redondo com o estetoscópio em risografia verde e preta, com o nome do escritório girando em volta. ===== */
+main>section#onde-pesa .op-lista p{font-family:var(--f-sans)!important;font-size:var(--t-18)!important;font-weight:500!important;line-height:1.35!important;letter-spacing:-.01em!important;color:var(--c-texto)!important;max-width:40ch}
+.op-selo{position:relative;grid-column:1/-1;justify-self:end;width:clamp(176px,22vw,272px);aspect-ratio:1;margin:0;border-radius:var(--r-pilula);background:var(--c-verde)}
+.op-selo img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;border-radius:var(--r-pilula)}
+.op-selo-anel{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:op-gira 48s linear infinite}
+.op-selo-anel text{font:700 10px/1 var(--f-sans);letter-spacing:.06em;fill:var(--c-preto)}
+@keyframes op-gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.op-selo-anel{animation:none}}
+@media(min-width:1000px){.op-selo{grid-column:2;margin-top:calc(-1 * var(--s3))}}
+/* ===== v85: selo vira asterisco e passa a sobrepor a divisa entre "Onde pesa" e a foto de "Quando alguém olha de perto", metade em cada seção. "Onde pesa" ganha respiro de baixo menor. ===== */
+main>section#onde-pesa.onde-pesa{z-index:2;padding-bottom:calc(var(--s4) + var(--s2))!important}
+main>section#tres-perguntas.foto-topo{z-index:1}
+#onde-pesa .op-ast{position:absolute;right:0;bottom:0;transform:translateY(50%);grid-column:auto;justify-self:auto;width:clamp(144px,18vw,240px);margin:0!important;background:transparent;border-radius:0;z-index:4}
+#onde-pesa .op-ast-forma{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:op-gira 60s linear infinite}
+#onde-pesa .op-ast-tinta{fill:var(--c-verde)}
+#onde-pesa .op-ast-forma text{font:700 9px/1 var(--f-sans);letter-spacing:.06em;fill:var(--c-preto)}
+#onde-pesa .op-ast img{position:absolute;inset:27%;width:46%;height:46%;object-fit:cover;border-radius:var(--r-pilula);background:var(--c-verde)}
+@media(prefers-reduced-motion:reduce){#onde-pesa .op-ast-forma{animation:none}}
+@media(max-width:999px){#onde-pesa .op-ast{right:var(--s2)}}
+/* ===== v86: sem linha depois do item 4 de "Onde pesa". Selo com formas da própria marca, em 3 versões lado a lado para escolher (Bloco, Órbita, Letra), sobre a divisa das duas seções. Depois da escolha, fica uma só. ===== */
+main>section#onde-pesa .op-lista li:last-child{border-bottom:0!important}
+#onde-pesa .sv-trio{position:absolute;right:0;bottom:0;transform:translateY(50%);display:flex;gap:var(--s2);z-index:4}
+#onde-pesa .sv{position:relative;margin:0;width:clamp(100px,14vw,200px);aspect-ratio:1}
+#onde-pesa .sv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#onde-pesa .sv-nome{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:var(--s1);display:inline-block;background:var(--c-preto);color:var(--c-branco);font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 5px;border-radius:var(--r-tag);white-space:nowrap}
+#onde-pesa .sv-bloco .sv-forma{fill:var(--c-verde)}
+#onde-pesa :is(.sv-orbita,.sv-letra) .sv-forma{fill:var(--c-verde-tinta)}
+#onde-pesa .sv-anel{animation:op-gira 60s linear infinite}
+#onde-pesa .sv-anel text{font:700 9px/1 var(--f-sans);letter-spacing:.06em;fill:var(--c-preto)}
+@media(prefers-reduced-motion:reduce){#onde-pesa .sv-anel{animation:none}}
+@media(max-width:999px){#onde-pesa .sv-trio{left:0;right:0;justify-content:center;gap:var(--s1)}}
+@media(min-width:1000px){main>section#onde-pesa.onde-pesa{padding-bottom:var(--s5)!important}}
+/* ===== v87: volta o selo redondo da v84, no espaço em branco logo abaixo do item 4 de "Onde pesa", sem sobrepor a divisa. As 3 propostas de forma (Facho, Picote, Curva) ficam numa prévia à parte. ===== */
+main>section#onde-pesa.onde-pesa{padding-bottom:var(--s4)!important}
+@media(min-width:1000px){main>section#onde-pesa.onde-pesa{padding-bottom:var(--s4)!important}#onde-pesa .op-selo{margin-top:0}}
+/* ===== v88: a faixa da conta (título "O tamanho da conta." e a pilha de notas) ganha fundo preto de ponta a ponta, com texto branco. A nota em si não muda. ===== */
+main>section#tres-perguntas.foto-topo{padding-bottom:0!important}
+#tres-perguntas .impacto{position:relative;isolation:isolate;color:var(--c-branco);margin-top:var(--s4)!important;padding:var(--s4) 0!important}
+#tres-perguntas .impacto::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--c-preto);z-index:-1}
+#tres-perguntas .impacto>.impacto-title{color:var(--c-branco)!important}
+#tres-perguntas .impacto .cupom{color:#111}
+/* ===== v89: "O que você recebe": números dos itens e títulos dos quatro pontos (Regime, Créditos, Passivos, Certidões) em negrito, no verde do site, para os dois conversarem. ===== */
+main>section#recebe .lines-min li::before{font-weight:700!important;color:var(--c-verde-tinta)!important}
+main>section#recebe .ficha dt{font-weight:700!important;color:var(--c-verde-tinta)!important}
+/* ===== v90: botão de "Junto com o contador" sem fundo, em 2 opções para escolher: A, retângulo só com contorno; B, só o texto sublinhado. Depois da escolha, fica uma. ===== */
+#como-atende .ca-acao{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+#como-atende .ca-acao+.ca-acao{margin-top:var(--s2)!important}
+#como-atende .ca-op{display:inline-block;background:var(--c-preto);color:var(--c-branco);font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 5px;border-radius:var(--r-tag)}
+#como-atende .ca-contorno{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s3);border:1.5px solid var(--c-preto);border-radius:var(--r-tag);background:transparent;color:var(--c-preto)!important;text-decoration:none;font-size:var(--t-16)}
+#como-atende .ca-contorno:hover{background:var(--c-preto);color:var(--c-branco)!important}
+#como-atende .ca-link{color:var(--c-preto)!important;font-size:var(--t-18);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+#como-atende .ca-link:hover{color:var(--c-verde-tinta)!important}
+#como-atende .ca-link::after{content:" →"}
+/* ===== v91: títulos de seção em Helvetica Bold, estilo suíço: mesmo tamanho, entrelinha mais justa, espaçamento entre letras um pouco negativo. A hierarquia fica por tamanho: títulos de item seguem em negrito menor, textos de apoio em peso normal. Na prévia, um botão alterna com o peso atual. ===== */
+html.titulos-bold main :is(.hero h1,section>.wrap h2,.gal-text h2,#pesa .big-line,.op-frase,#tres-perguntas .sobre-foto h2,.impacto-title,#contato h2){font-family:var(--f-sans)!important;font-weight:700!important;line-height:1.02!important;letter-spacing:-.035em!important}
+html.titulos-bold main :is(.lead,.note-small,.op-lista p,.muted){font-weight:400!important}
+.prev-titulos{position:fixed;left:var(--s2);bottom:var(--s2);z-index:99;font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border:1.5px solid var(--c-preto);border-radius:var(--r-tag);background:var(--c-branco);color:var(--c-preto);cursor:pointer}
+/* ===== v92: no botão de "Junto com o contador" fica a opção B, só o texto sublinhado com seta (escolha dele). ===== */
+/* ===== v93: títulos em negrito ficam (escolha dele) e o botão de comparar sai. Regra geral, que pode ser quebrada: seções justas ao conteúdo, como embalagem de remédio. Respiro vertical das seções passa a --s4 (64px no computador, 48px no celular); etiqueta → título --s2; título → conteúdo --s3. Componente novo "rótulo": caixa com contorno, fundo branco, rótulo em negrito com dois-pontos; teste no status dos artigos. ===== */
+main>section.loose.act:not(.bg-foto){padding-top:var(--s4)!important;padding-bottom:var(--s4)!important}
+main>section#contato.ct,main>section#contato.fecho{padding-top:var(--s4)!important;padding-bottom:var(--s4)!important}
+#tres-perguntas>.wrap{padding-top:var(--s4)!important}
+main>section.loose>.strip+.wrap{padding-top:var(--s2)!important}
+main>section.loose>.wrap>h2,main>section.loose .gal-text>h2{margin-bottom:var(--s3)!important}
+.rotulo,main .art-card .art-tag.rotulo{display:inline-block;font:400 11px/1 var(--f-mono)!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--c-preto)!important;background:var(--c-branco);border:1.5px solid var(--c-preto);border-radius:var(--r-tag);padding:10px 12px!important;margin:var(--s2) 0 var(--s1)!important}
+.rotulo b{font-weight:700}
+/* ===== v94: topo sem o farol em risografia (que fica para o Instagram). Duas opções para comparar: A, só o facho em gradiente granulado (verde → branco, grão fino) varrendo o fundo; B, uma torre com GCFA empilhado e o mesmo facho saindo do alto. O título ganha um véu branco suave por trás. ===== */
+html:is(.topo-a,.topo-b) .mesh-box .farol,html:is(.topo-a,.topo-b) .hero-mar{display:none!important}
+main>section.hero.mesh-hero>.topo-facho{display:none}
+html:is(.topo-a,.topo-b) main>section.hero.mesh-hero>.topo-facho{display:block;position:absolute!important;inset:0;z-index:0!important;overflow:hidden;pointer-events:none}
+.topo-facho{--cone:conic-gradient(from 292deg at 50% 50%,transparent 0deg,rgba(220,235,229,.0) 1deg,var(--c-verde) 9deg,rgba(31,154,106,.22) 18deg,var(--c-verde) 27deg,rgba(220,235,229,0) 36deg,transparent 37deg 360deg)}
+.topo-facho .feixe{position:absolute;left:var(--ox,90%);top:var(--oy,100%);width:300vmax;height:300vmax;transform:translate(-50%,-50%) rotate(-14deg);background:var(--cone);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0,#000 6%,transparent 30%);mask-image:radial-gradient(circle at 50% 50%,#000 0,#000 6%,transparent 30%);animation:topo-varre 16s ease-in-out infinite alternate}
+.topo-facho .feixe::after{content:"";position:absolute;inset:0;background:url("grao.png") repeat;background-size:192px;-webkit-mask-image:var(--cone);mask-image:var(--cone);opacity:.9}
+@keyframes topo-varre{from{transform:translate(-50%,-50%) rotate(-22deg)}to{transform:translate(-50%,-50%) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.topo-facho .feixe{animation:none}}
+html:is(.topo-a,.topo-b) .mesh-grid>.hero-text{position:relative;isolation:isolate}
+html:is(.topo-a,.topo-b) .mesh-grid>.hero-text::before{content:"";position:absolute;inset:-10% -8%;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.94),rgba(255,255,255,.75) 55%,rgba(255,255,255,0));pointer-events:none}
+@media(max-width:860px){html.topo-a .mesh-box{display:none!important}}
+.topo-torre{display:none}
+html.topo-b .mesh-box{position:relative}
+html.topo-b .topo-torre{display:flex;flex-direction:column;align-items:center;position:absolute;left:0;right:0;bottom:0;font:700 clamp(64px,10vw,140px)/.8 var(--f-sans);letter-spacing:-.04em;color:var(--c-preto);text-align:center}
+html.topo-b .topo-torre span{display:block}
+.prev-topo{position:fixed;left:var(--s2);bottom:var(--s2);z-index:99;cursor:pointer;margin:0!important}
+/* ===== v95: página do diagnóstico ganha "Antes e depois" (cenário ilustrativo, sem cliente real, sem valor prometido) e "Antes de decidir" (quebra de objeção). Usa o rótulo da v93. ===== */
+#antes-depois .rotulo{margin:0 0 var(--s3)!important}
+.ad-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+@media(min-width:800px){.ad-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ad-col{padding:var(--s3);border-radius:var(--r-card);border:1.5px solid var(--c-fio-forte)}
+.ad-depois{background:var(--c-verde);border-color:var(--c-verde)}
+.ad-rot{margin:0 0 var(--s2)!important;font:700 var(--t-22)/1.1 var(--f-sans)!important;text-transform:uppercase;letter-spacing:.01em;color:var(--c-preto)!important}
+.ad-depois .ad-rot{color:var(--c-verde-tinta)!important}
+.ad-lista{list-style:none;margin:0;padding:0}
+.ad-lista li{font-size:var(--t-18);line-height:1.35;color:var(--c-texto);padding:var(--s2) 0;border-top:1px solid var(--c-fio)}
+.ad-nota{margin:var(--s2) 0 0!important;font-size:var(--t-14)!important;color:var(--c-texto-2)!important;max-width:70ch}
+.obj-lista{list-style:none;margin:0;padding:0;counter-reset:ob;border-top:1px solid var(--c-fio-forte)}
+.obj-lista li{counter-increment:ob;display:grid;grid-template-columns:var(--s4) minmax(0,1fr);column-gap:var(--s2);padding:var(--s3) 0;border-bottom:1px solid var(--c-fio)}
+.obj-lista li:last-child{border-bottom:0}
+.obj-lista li::before{content:"0" counter(ob);grid-row:1/span 2;font:700 var(--t-14)/1.5 var(--f-mono);color:var(--c-verde-tinta)}
+.obj-lista h3{grid-column:2;margin:0;font:700 var(--t-22)/1.15 var(--f-sans)!important;letter-spacing:-.02em;color:var(--c-preto)}
+.obj-lista p{grid-column:2;margin:var(--s1) 0 0!important;font-size:var(--t-18)!important;line-height:1.4;color:var(--c-texto-2)!important;max-width:56ch}
+/* ===== v96: topo sem ilustração (sem farol, sem facho, sem faixa de mar): só a etiqueta, o título e o texto, numa coluna, justos ao conteúdo. ===== */
+main>section.hero.mesh-hero>.wrap.mesh-grid{grid-template-columns:minmax(0,1fr)!important}
+.mesh-grid>.hero-text{padding-top:var(--s4)!important;padding-bottom:var(--s4)!important}
+@media(min-width:861px){.mesh-grid>.hero-text{padding-top:var(--s5)!important;padding-bottom:var(--s4)!important}}
+main>section.hero .hero-text h1{max-width:18ch}
+main>section.hero .hero-text .lead{max-width:56ch}
+/* ===== v97: faixa entre "Onde pesa" e "Quando alguém olha de perto": banda verde de ponta a ponta com um letreiro em movimento e o selo redondo por cima, passando um pouco para as duas seções. O selo sai de baixo do item 4. ===== */
+main>.faixa-selo{position:relative;z-index:3;margin:0!important;height:clamp(64px,7vw,96px);display:flex;align-items:center}
+main>.faixa-selo::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--c-verde);z-index:-1}
+.fs-letreiro{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);overflow:hidden;display:flex;align-items:center}
+.fs-trilho{display:flex;flex:none;white-space:nowrap;animation:fs-corre 40s linear infinite}
+.fs-trilho span{font:700 var(--t-22)/1 var(--f-sans);text-transform:uppercase;letter-spacing:.01em;color:var(--c-preto);padding-right:.35em}
+@keyframes fs-corre{to{transform:translateX(-50%)}}
+main>.faixa-selo .fs-selo{position:absolute;right:var(--s3);top:50%;transform:translateY(-50%);width:clamp(128px,15vw,208px);margin:0!important;grid-column:auto;justify-self:auto;box-shadow:0 0 0 var(--s1) var(--c-branco)}
+@media(max-width:860px){main>.faixa-selo .fs-selo{right:var(--s2)}.fs-trilho span{font-size:var(--t-16)}}
+@media(prefers-reduced-motion:reduce){.fs-trilho{animation:none}}
+/* ===== v98: a nota fica mais estreita e centralizada, com o preto da faixa aparecendo dos dois lados, também no celular. O número grande diminui na mesma proporção. ===== */
+#tres-perguntas .pilha{width:min(380px,74vw)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+#tres-perguntas .pilha .cupom .impacto-num{font-size:clamp(72px,21vw,132px)!important}
+@media(max-width:860px){#tres-perguntas .pilha .cupom{padding-left:var(--s2)!important;padding-right:var(--s2)!important}}

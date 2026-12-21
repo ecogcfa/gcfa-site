@@ -287,3 +287,23 @@ main>section.loose .big-line{max-width:20ch}
 .hero.serif-block h1,.hero h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-style:normal;letter-spacing:-.035em;line-height:1}
 /* v13: sem a cruz no topo; o texto ocupa o cartão inteiro */
 main>section.hero>.wrap.hero-grid{grid-template-columns:minmax(0,1fr)}
+
+/* ===== v14 (21/12, prévia): base branca em qualquer tela e modo; preto só em texto, linhas, faixas e botão ===== */
+:root{color-scheme:light;--page:#ffffff;--card:#ffffff;--bg:#ffffff;--ink:#000000;--rule:#000000;--line:#000000;--soft:#4a4a48;--plane:#ffffff;--inv-bg:#000000;--inv-ink:#ffffff}
+body,header,.subnav{background:#ffffff;color:#000000}
+header,.subnav{--ink:#000000;--line:#000000;--bg:#ffffff}
+.m-black,.d-black{--card:#ffffff;--ink:#000000;--rule:#000000;--line:#000000;--soft:#4a4a48;--plane:#ffffff;--bg:#ffffff;--inv-bg:#000000;--inv-ink:#ffffff;background:#ffffff;color:#000000}
+.inv{--card:#ffffff;--ink:#000000;--rule:#000000;--line:#000000;--soft:#4a4a48;--plane:#ffffff;--bg:#ffffff;--inv-bg:#ffffff;--inv-ink:#000000;background:#ffffff;color:#000000}
+main>section,main>section.m-black,main>section.d-black,main>section.inv,.tile,.tile.m-black,.tile.d-black{border-color:#000000}
+.m-black .muted,.d-black .muted,.inv .muted{color:#4a4a48}
+.contact .halftone{color:#000000;opacity:.5}
+footer{background:#ffffff;color:#000000;border-top:1.5px solid #000000}
+footer p{color:#000000}
+footer nav a,footer .sea{color:#000000}
+footer .logo{background:#000000}
+
+/* ===== v15 (21/12): site inteiro em Helvetica Neue / Arial; sem fotos ===== */
+:root{--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"Helvetica Neue",Helvetica,Arial,sans-serif}
+html,body,h1,h2,h3,p,a,button,.btn,.strip,.lead,.serif,em,.serif-block h1,.serif-block h2,.serif-block h3,.serif-block p,.serif-block .lead,.serif-block b{font-family:var(--sans)}
+.serif,em.serif{font-style:normal}
+.serif-block h2,.serif-block h3{font-weight:500}

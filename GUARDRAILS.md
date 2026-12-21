@@ -2,7 +2,17 @@
 
 Toda versão do site passa por esta lista antes de ser entregue.
 
-1. **Tipografia:** só Helvetica Neue, com Arial como reserva. Nada de serifa ou fonte decorativa.
+0. **Ser encontrado (regra principal):** o site existe para ser achado pelos "escavadores", tanto quem busca o serviço no Google quanto as IAs que pesquisam. As avaliações futuras do site se pautam nisto. Toda versão confere:
+   - HTML semântico e um só h1 por página.
+   - Title e meta description próprios em cada página.
+   - JSON-LD schema.org: LegalService/Attorney (nome GCFA, OAB, Rio de Janeiro em areaServed, knowsAbout com direito tributário da saúde); FAQPage onde houver dúvidas; Article em cada artigo publicado.
+   - robots.txt liberando buscadores e robôs de IA (Googlebot, Bingbot, Google-Extended, GPTBot, ClaudeBot, PerplexityBot e afins).
+   - sitemap.xml com todas as páginas e llms.txt com o resumo do escritório e dos serviços.
+   - Texto sempre em HTML, nunca dentro de imagem, e alt descritivo em toda foto.
+   - Open Graph e canonical em cada página.
+   - Imagens comprimidas, em tamanhos para celular e computador, e carregamento rápido no celular.
+
+1. **Tipografia:** Helvetica Neue em todo o texto, com Arial como reserva. IBM Plex Mono só nas etiquetas do início de cada seção, por decisão do Gabriel em 21/12. Nada de serifa ou outra fonte decorativa.
 2. **Cor:** base branca e preto só como detalhe, também no celular em modo escuro.
 3. **Leitor:** dono de clínica no celular, entre um paciente e outro. Cada tela é testada no iPhone antes de chegar ao Gabriel.
 4. **Menos é mais:** uma ideia por bloco, e título e subtítulo com no máximo duas linhas cada no celular.

@@ -5,7 +5,7 @@ Toda versão do site passa por esta lista antes de ser entregue.
 0. **Ser encontrado (regra principal):** o site existe para ser achado pelos "escavadores", tanto quem busca o serviço no Google quanto as IAs que pesquisam. As avaliações futuras do site se pautam nisto. Toda versão confere:
    - HTML semântico e um só h1 por página.
    - Title e meta description próprios em cada página.
-   - JSON-LD schema.org: LegalService/Attorney (nome GCFA, OAB, Rio de Janeiro em areaServed, knowsAbout com direito tributário da saúde); FAQPage onde houver dúvidas; Article em cada artigo publicado.
+   - JSON-LD schema.org: LegalService/Attorney (nome GCFA, OAB, endereço no Rio de Janeiro e areaServed Brasil, knowsAbout com direito tributário da saúde); FAQPage onde houver dúvidas; Article em cada artigo publicado.
    - robots.txt liberando buscadores e robôs de IA (Googlebot, Bingbot, Google-Extended, GPTBot, ClaudeBot, PerplexityBot e afins).
    - sitemap.xml com todas as páginas e llms.txt com o resumo do escritório e dos serviços.
    - Texto sempre em HTML, nunca dentro de imagem, e alt descritivo em toda foto.
@@ -22,3 +22,4 @@ Toda versão do site passa por esta lista antes de ser entregue.
 8. **Versão e publicação:** toda mudança é uma prévia numerada, e nada sobe sem o "publica" do Gabriel.
 9. **Conferência antes de entregar:** cada versão é comparada com esta lista, e o que não passou é dito.
 10. **OAB:** Provimento 205 como piso, sem preço, gratuidade, "especialista" ou promessa.
+11. **Onde atende:** "Sediados no Rio de Janeiro. Atendimento no Brasil todo." (decisão do Gabriel em 21/12). Nenhum texto, título, descrição ou dado estruturado sugere atendimento só no Rio.

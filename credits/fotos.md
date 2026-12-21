@@ -28,3 +28,7 @@ Versões -1400 e -800 de cada foto: as mesmas imagens, reduzidas e comprimidas p
 
 ## v55/v56
 - assets/foto-consulta-2400.jpg, -1400.jpg e -800.jpg refeitas a partir do arquivo de 3000 px da mesma foto (Vitaly Gariev, Unsplash License), com qualidade 82, para não ficarem borradas em telas de alta densidade.
+
+
+## v59
+- Farol do topo (assets/farol/*.webp): ilustração própria em estilo risografia, gerada por script (site-gcfa/ferramentas/farol-riso-gen.py), sem imagem de terceiros.

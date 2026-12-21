@@ -701,3 +701,78 @@ main>section#contato{background:var(--verde)!important;border-color:#000}
 .hero-tag{margin:0 0 12px!important;line-height:1}
 .hero-tag>span{display:inline-block;background:#000;color:#fff;font:500 11px/1 var(--mono-tag);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 5px;border-radius:2px;white-space:nowrap}
 .hero-tag+h1{margin-top:0!important}
+
+/* ===== v57: correções da v55 ===== */
+/* botão do contato: o verde tinha deixado o texto preto sobre o fundo preto */
+#contato a.btn.solid,#contato a.btn.solid:visited{background:#000!important;color:#fff!important;border-color:#000!important}
+#contato a.btn.solid *{color:#fff!important}
+/* O caminho: linha do tempo sem tela presa. No computador, os quatro passos lado a lado
+   sobre a régua; no celular, a régua corre para o lado com o dedo. Sem script. */
+.tl-static .tl-view{margin-top:var(--p3);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tl-static .tl-view::-webkit-scrollbar{display:none}
+.tl-static .tl-track{display:flex;width:max-content}
+.tl-static .tl-steps{display:flex!important;margin:0!important;padding:0!important;border:0!important}
+.tl-static .tl-steps li{flex:0 0 auto;width:78vw;max-width:320px;padding:0 24px 0 0!important;border:0!important;position:relative;gap:var(--p1)!important;scroll-snap-align:start}
+.tl-static .tl-steps li::before{content:"";display:block;height:28px;margin-bottom:var(--p1);background:repeating-linear-gradient(90deg,var(--a-g30) 0 1px,transparent 1px 16px) left bottom/100% 8px no-repeat,linear-gradient(#000,#000) left bottom/100% 1px no-repeat}
+.tl-static .tl-steps li>span{position:absolute;left:0;top:0;font-size:12px;line-height:1;color:#000}
+.tl-static .tl-steps li>span::after{content:"";position:absolute;left:0;top:16px;width:1.5px;height:12px;background:#000}
+@media(min-width:861px){
+  .tl-static .tl-view{overflow:visible}
+  .tl-static .tl-track{width:auto;display:block}
+  .tl-static .tl-steps{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tl-static .tl-steps li{width:auto;max-width:none}
+}
+@media(max-width:860px){
+  .tl-static .tl-view{overflow:visible;scroll-snap-type:none}
+  .tl-static .tl-track{display:block;width:auto}
+  .tl-static .tl-steps{display:block!important}
+  .tl-static .tl-steps li{width:auto;max-width:none;padding:0 0 var(--p3)!important}
+  .tl-static .tl-steps li:last-child{padding-bottom:0!important}
+}
+/* etiqueta do topo mais longa: quebra em duas linhas em tela estreita em vez de vazar */
+.hero-tag>span{white-space:normal!important;line-height:1.35}
+
+/* ===== v59: farol em risografia, em camadas de tinta (verde e preto) que se
+   sobrepõem como numa impressão riso. Só o facho, o mar, as aves e o leve
+   desencontro das tintas se mexem; com menos movimento, tudo fica parado. ===== */
+.mesh-box{overflow:hidden;height:auto!important;aspect-ratio:1200/1040}
+.farol{position:relative;width:100%;aspect-ratio:1200/1040;isolation:isolate}
+.farol img{position:absolute;display:block;mix-blend-mode:multiply;user-select:none;pointer-events:none;will-change:transform}
+.farol .f-verde,.farol .f-preto,.farol .f-ondas,.farol .f-aves{left:0;top:0;width:100%;height:100%}
+/* o facho gira em volta da lanterna: o centro da imagem fica sobre ela */
+.farol .f-facho{width:116.667%;height:134.615%;left:calc(61.833% - 58.333%);top:calc(25.769% - 67.308%);transform-origin:50% 50%;transform:rotate(200deg)}
+
+/* ===== v60: o bloco do R$ 49 bi vira uma nota de papel (cupom), com o número
+   como total. Bordas picotadas em cima e embaixo, fios tracejados e texto em
+   IBM Plex Mono, como numa nota impressa. Não imita documento oficial. ===== */
+.impacto .impacto-box{display:none}
+.cupom{--papel:#FBFAF6;position:relative;max-width:460px;margin:var(--p3) auto 0;background:var(--papel);padding:26px 22px 28px;color:#111;font-family:var(--mono-tag),ui-monospace,Menlo,monospace;font-size:13px;line-height:1.45;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)) drop-shadow(0 8px 18px rgba(0,0,0,.08))}
+.cupom::before,.cupom::after{content:"";position:absolute;left:0;right:0;height:10px;background:linear-gradient(135deg,var(--papel) 5px,transparent 0) 0 0/10px 10px repeat-x,linear-gradient(-135deg,var(--papel) 5px,transparent 0) 0 0/10px 10px repeat-x}
+.cupom::before{top:-10px;transform:scaleY(-1)}
+.cupom::after{bottom:-10px}
+.cupom p,.cupom li{font-family:inherit!important;letter-spacing:.02em;text-align:left!important;hyphens:manual}
+.cupom .c-head{margin:0;text-align:center!important;text-transform:uppercase;font-weight:500;font-size:13px;letter-spacing:.08em;line-height:1.5}
+.cupom .c-sub{margin:4px 0 0;text-align:center!important;font-size:11px;color:#555}
+.cupom .c-itens{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed #111}
+.cupom .c-itens li{display:flex;align-items:baseline;gap:6px;font-size:13px;margin:0 0 6px;color:#111!important}
+.cupom .c-itens li span:first-child{flex:0 1 auto}
+.cupom .c-itens li::after{content:"";order:1;flex:1 1 auto;border-bottom:1px dotted #777;transform:translateY(-3px);min-width:12px}
+.cupom .c-itens li span:last-child{order:2;text-transform:uppercase;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+.cupom .c-total{margin:14px 0 0;padding-top:14px;border-top:1px dashed #111;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.cupom .impacto-num{margin:6px 0 0!important;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:clamp(96px,30vw,176px)!important;line-height:.85;letter-spacing:-.06em;white-space:nowrap;text-align:left}
+.cupom .c-frase{margin:16px 0 0;padding-top:14px;border-top:1px dashed #111;font-size:13px}
+.cupom .c-foot{margin:12px 0 0;font-size:11px;color:#555;text-align:center!important}
+.cupom .c-aviso{margin-top:4px;text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+
+/* ===== v61: "O caminho", logo abaixo da nota, também no verde claro ===== */
+main>section#como-funciona.loose::before{background:var(--verde)!important}
+#como-funciona :is(.lead,.muted,.note-small,p,dt){color:#4a4a48!important}
+#como-funciona :is(h2,h3){color:#000}
+#como-funciona .tl-steps li::before{background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 16px) left bottom/100% 8px no-repeat,linear-gradient(#000,#000) left bottom/100% 1px no-repeat!important}
+
+/* ===== v62: nota mais comprida, com três blocos de itens antes do total ===== */
+.cupom .c-sec{margin:16px 0 0;padding-top:14px;border-top:1px dashed #111;text-transform:uppercase;font-size:11px;letter-spacing:.08em;color:#555}
+.cupom .c-sec+.c-itens{margin-top:8px;padding-top:0;border-top:0}
+.cupom .c-itens li span:first-child{flex:0 1 auto;min-width:0}
+.cupom .c-itens li span:last-child{white-space:normal;text-align:right;max-width:46%}
+.cupom{padding-top:30px;padding-bottom:32px}

@@ -104,3 +104,20 @@
   if(!t||!f||!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(es){t.classList.toggle('off',es[0].isIntersecting);},{rootMargin:'0px 0px -30% 0px'}).observe(f);
 })();
+/* v64/v65: o índice lateral some enquanto uma seção imersiva (foto de ponta a ponta) passa por trás dele, e volta depois. */
+(function(){
+  var t=document.querySelector('.toc'),els=[].slice.call(document.querySelectorAll('[data-imersivo]'));
+  if(!t||!els.length||!('IntersectionObserver' in window))return;
+  var on=new Set();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on.add(e.target);else on.delete(e.target);});t.classList.toggle('off-foto',on.size>0);},{rootMargin:'-12% 0px -55% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+/* v65: luz e sombra que andam sobre a foto das três perguntas conforme a rolagem (--p vai de 0 a 1). */
+(function(){
+  var f=document.querySelector('.imersiva'); if(!f)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){f.style.setProperty('--p','.5');return;}
+  var raf=0;
+  function upd(){raf=0;var r=f.getBoundingClientRect(),h=innerHeight;var p=(h-r.top)/(h+r.height);p=Math.max(0,Math.min(1,p));f.style.setProperty('--p',p.toFixed(4));}
+  function req(){if(!raf)raf=requestAnimationFrame(upd);}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+})();

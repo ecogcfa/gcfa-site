@@ -285,3 +285,5 @@ main>section.loose .big-line{max-width:20ch}
 
 /* ===== v13 (21/12): título do topo em sans serif (Helvetica Neue), sem itálico ===== */
 .hero.serif-block h1,.hero h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-style:normal;letter-spacing:-.035em;line-height:1}
+/* v13: sem a cruz no topo; o texto ocupa o cartão inteiro */
+main>section.hero>.wrap.hero-grid{grid-template-columns:minmax(0,1fr)}

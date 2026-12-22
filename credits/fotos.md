@@ -37,3 +37,10 @@ Versões -1400 e -800 de cada foto: as mesmas imagens, reduzidas e comprimidas p
 - assets/foto-cirurgia-1400.jpg e -800.jpg: Olga Guryanova (@designer4u), "Two surgeons in blue scrubs and masks performing surgery under bright overhead lights", https://unsplash.com/photos/surgeons-performing-surgery-in-operating-room-tMFeatBSS4s, Unsplash License (gratuita).
 - assets/foto-fisioterapia-1400.jpg e -800.jpg: Yury Kirillov (@relievemassage), "a man getting his leg examined by a doctor", https://unsplash.com/photos/pbUWW-CBoqY, Unsplash License (gratuita).
 - assets/foto-calculadora-1400.jpg e -800.jpg: StellrWeb (@stellrweb), "A grey printing calculator on a light yellow background", https://unsplash.com/photos/printing-calculator-on-yellow-background-djb1whucfBY, Unsplash License (gratuita).
+
+## v120 (site novo na estética dos posts)
+- assets/rj-gabinete-1600.jpg e -800.jpg: J. Balla Photography (@jballa), Real Gabinete Português de Leitura, Centro, Rio de Janeiro, https://unsplash.com/photos/a-large-ornate-room-with-many-arches-EovEY0OePp0, Unsplash License (gratuita).
+- assets/rj-vista-1600.jpg e -800.jpg: Matheus Torrezan, vista do Rio de Janeiro, https://unsplash.com/photos/a-view-of-a-city-from-a-high-point-of-view-LebI6UMdKgA, Unsplash License (gratuita).
+- assets/rj-mac-1600.jpg e -800.jpg: Gláuber Sampaio (@glaubersampaio), MAC Niterói, https://unsplash.com/photos/white-and-blue-concrete-building-269nUltaPCY, Unsplash License (gratuita).
+- assets/rj-paraty-1600.jpg e -800.jpg: Mauro Lima (@limamauro23), casario em Paraty (RJ), https://unsplash.com/photos/a-white-building-with-yellow-doors-and-windows-6cP3pAyLRCo, Unsplash License (gratuita).
+- Fonte Archivo Black (OFL), pelo pacote @fontsource/archivo-black (v121).

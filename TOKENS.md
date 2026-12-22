@@ -15,3 +15,4 @@ Regra: todo CSS novo usa só estas variáveis. Valor fora da lista só entra vir
 - **Seções justas ao conteúdo**, como embalagem de remédio: respiro vertical --s4; etiqueta → título --s2; título → conteúdo --s3. Pode quebrar a regra quando o respiro destacar a informação.
 - **Títulos de seção** em Helvetica Bold, entrelinha justa, espaçamento entre letras levemente negativo. Textos de apoio em peso normal.
 - **Componente rótulo** (`.rotulo`): caixa com contorno preto 1.5px, fundo branco, mono 11px em caixa alta, rótulo em negrito seguido de dois-pontos. Uso: rótulo de dado ou de estado (ex.: "Status: em preparação").
+- **Menu (v109):** cor base `--c-menu-base` #E06595, com `mix-blend-mode: difference`. É o oposto do verde da marca: o menu aparece em #1F9A6A sobre o branco, #048650 sobre o verde claro e rosa sobre o preto.

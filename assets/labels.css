@@ -1262,3 +1262,71 @@ main>.faixa-selo .fs-selo{position:absolute;right:var(--s3);top:50%;transform:tr
 #tres-perguntas .pilha{width:min(380px,74vw)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
 #tres-perguntas .pilha .cupom .impacto-num{font-size:clamp(72px,21vw,132px)!important}
 @media(max-width:860px){#tres-perguntas .pilha .cupom{padding-left:var(--s2)!important;padding-right:var(--s2)!important}}
+/* ===== v99: menu do topo maior e itens mais juntos à direita (logo segue à esquerda). Títulos em negrito também nas outras páginas. Sem a faixa branca entre a conta (preto) e "O caminho". ===== */
+header .logo{width:100px!important}
+header .wrap{gap:var(--s2)!important}
+header nav{gap:var(--s2)!important}
+header nav a,header nav a:not([aria-current]),header .btn{font-size:var(--t-18)!important;letter-spacing:.05em!important}
+@media(max-width:760px){
+  header .logo{width:68px!important}
+  header .wrap{gap:var(--s1)!important}
+  header nav{gap:var(--s1)!important}
+  header nav a,header nav a:not([aria-current]),header .btn{font-size:var(--t-14)!important;letter-spacing:.02em!important}
+}
+@media(max-width:380px){header nav a,header nav a:not([aria-current]),header .btn{font-size:var(--t-12)!important}}
+#tres-perguntas>.wrap{padding-bottom:0!important}
+#tres-perguntas .impacto{margin-bottom:0!important}
+/* ===== v100: sai a faixa com letreiro correndo. Dois banners estáticos para comparar, entre "Onde pesa" e a foto, com o selo dentro da composição (o anel do selo para de girar; o movimento vem depois). A: placa verde com frase grande. B: rótulo de remédio, em células com fios. Os rótulos "Opção A/B" são só da prévia. ===== */
+main>.bn-prev{margin:0!important;padding:var(--s3) 0 var(--s1)}
+main>.banner{position:relative;margin:0!important}
+.banner .op-selo-anel{animation:none!important}
+.banner .bn-selo,.banner .op-selo{position:relative;margin:0!important;grid-column:auto;justify-self:auto;transform:none}
+/* A: placa */
+main>.bn-a{padding:var(--s4) 0}
+main>.bn-a::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--c-verde);z-index:-1}
+.bn-a-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);align-items:end}
+.bn-a-local{justify-self:start;margin:0!important}
+.bn-a-frase{margin:0!important;font:700 clamp(36px,6vw,88px)/.95 var(--f-sans);letter-spacing:-.04em;color:var(--c-preto);max-width:14ch}
+.bn-a .bn-selo{width:clamp(132px,16vw,220px);justify-self:end;background:var(--c-branco)}
+@media(min-width:861px){.bn-a-grid{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}.bn-a-local{grid-column:1/-1}.bn-a .bn-selo{grid-column:2;grid-row:2}}
+/* B: rótulo de remédio */
+main>.bn-b{padding:var(--s3) 0 var(--s4)}
+.bn-b-grid{display:grid;grid-template-columns:auto minmax(0,1fr);border-top:3px solid var(--c-preto);border-bottom:3px solid var(--c-preto)}
+.bn-b-selo{padding:var(--s2) var(--s2) var(--s2) 0;border-right:1.5px solid var(--c-preto);display:flex;align-items:center}
+.bn-b .bn-selo{width:clamp(112px,13vw,176px)}
+.bn-b-marca{margin:0!important;padding:var(--s2);font:700 clamp(64px,12vw,200px)/.8 var(--f-sans);letter-spacing:-.05em;color:var(--c-preto);display:flex;align-items:flex-end}
+.bn-b-dados{grid-column:1/-1;margin:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1.5px solid var(--c-preto)}
+.bn-b-dados>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:var(--s2);padding:var(--s1) 0;border-bottom:1px solid var(--c-fio-forte)}
+.bn-b-dados>div:last-child{border-bottom:0}
+.bn-b-dados dt{font:700 11px/1.6 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-preto)}
+.bn-b-dados dd{margin:0;font-size:var(--t-16);line-height:1.4;color:var(--c-texto)}
+@media(min-width:861px){.bn-b-grid{grid-template-columns:auto auto minmax(0,1fr)}.bn-b-marca{border-right:1.5px solid var(--c-preto)}.bn-b-dados{grid-column:3;border-top:0;padding-left:var(--s3)}.bn-b-dados>div{padding:var(--s2) 0}}
+/* v100: sem o selo nos banners (pedido dele). B fica com GCFA e os dados. */
+.bn-b-grid{grid-template-columns:minmax(0,1fr)!important}
+.bn-b-marca{border-right:0!important;padding-left:0!important}
+@media(min-width:861px){.bn-b-grid{grid-template-columns:auto minmax(0,1fr)!important}.bn-b-marca{border-right:1.5px solid var(--c-preto)!important;padding-right:var(--s3)!important}.bn-b-dados{grid-column:2!important}}
+.bn-a-frase{max-width:18ch}
+/* ===== v101: título do topo passa a "Enquanto você cuida dos pacientes, nós revisamos a carga tributária." (só texto). ===== */
+/* ===== v102: fica só o banner A, a placa verde (escolha dele); saem o B e os rótulos de comparação. ===== */
+/* ===== v103: itens do menu num meio-termo entre o peso de antes e o negrito. O menu já usava peso 500 (Medium); a Helvetica Neue não tem 600 e pularia para o negrito. Então fica 500 com um contorno fino da própria letra, que engrossa o traço só um pouco. ===== */
+header nav a,header nav a:not([aria-current]),header .btn{font-weight:500!important;-webkit-text-stroke:.4px currentColor;paint-order:stroke fill}
+@media(max-width:760px){header nav a,header nav a:not([aria-current]),header .btn{-webkit-text-stroke:.3px currentColor}}
+/* ===== v104: "Onde pesa": títulos dos itens 1 a 4 com as letras mais juntas (espaçamento de +0,01em para -0,02em). Tamanho mantido em 22px. ===== */
+main>section#onde-pesa .op-lista h3{letter-spacing:-.02em!important}
+/* ===== v105: título de "Onde pesa" passa a "A dúvida fica enquanto a operação segue." (só texto). ===== */
+/* ===== v106: "Onde pesa", item 3: título passa a "A dívida que corre" (só texto). ===== */
+/* ===== v107: teste da cor do menu. O menu continua em "difference" (a cor vira o oposto do que está atrás), mas a cor base deixa de ser branca: amarelo #FFE600 (vira azul forte sobre o branco e o verde, amarelo sobre o preto) ou ciano #00E5FF (vira vermelho sobre o branco e o verde, ciano sobre o preto). Na prévia, um botão alterna atual, amarelo e ciano. ===== */
+:root{--menu-base:#fff}
+html.menu-amarelo{--menu-base:#FFE600}
+html.menu-ciano{--menu-base:#00E5FF}
+header,header nav a,header nav a:not([aria-current]),header .btn,header nav a:hover,header .btn:hover,header nav a[aria-current]{color:var(--menu-base)!important}
+header .logo{background:var(--menu-base)!important}
+header a:focus-visible{outline-color:var(--menu-base)!important}
+.prev-menu{position:fixed;left:var(--s2);bottom:var(--s2);z-index:99;cursor:pointer;margin:0!important}
+/* ===== v108: opção verde no menu. Com "difference", a cor base é o oposto do verde da GCFA: rosa #E06595. Sobre o branco o menu sai no verde da marca (#1F9A6A); sobre o verde claro #DCEBE5, num verde escuro (#048650); sobre o preto, sai rosa. ===== */
+html.menu-verde{--menu-base:#E06595}
+/* v108: mais duas opções de verde. Verde escuro, do mesmo tom do verde claro do site: sai #318161 sobre o branco (contraste 4,7:1) e #0E6D47 sobre o verde claro (5,2:1); sobre o preto, rosa #CE7E9E. Verde claro #DCEBE5 puro, só para comparar: sobre o branco o contraste é 1,2:1, não dá para ler. */
+html.menu-verde-escuro{--menu-base:#CE7E9E}
+html.menu-verde-claro{--menu-base:#231419}
+/* ===== v109: menu fica no verde da marca (escolha dele). Cor base vem do token --c-menu-base; saem as outras opções e o botão de comparar. ===== */
+:root{--menu-base:var(--c-menu-base)}

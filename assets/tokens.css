@@ -1,6 +1,8 @@
 /* GCFA · tokens do design system (v74). Fonte única de cores, tipos, espaços e raios.
    Regra: CSS novo usa só estas variáveis. Ver TOKENS.md. */
 :root{
+  /* v109: cor base do menu (mix-blend-mode difference). Oposto do verde da marca: o menu sai #1F9A6A sobre o branco, #048650 sobre o verde claro e rosa sobre o preto. */
+  --c-menu-base:#E06595;
   /* cores */
   --c-preto:#000000;
   --c-branco:#ffffff;

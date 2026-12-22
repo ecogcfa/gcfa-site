@@ -1330,3 +1330,53 @@ html.menu-verde-escuro{--menu-base:#CE7E9E}
 html.menu-verde-claro{--menu-base:#231419}
 /* ===== v109: menu fica no verde da marca (escolha dele). Cor base vem do token --c-menu-base; saem as outras opções e o botão de comparar. ===== */
 :root{--menu-base:var(--c-menu-base)}
+/* ===== v110: só texto. Sai a frase repetida de "O que costuma pesar"; saem os prazos e durações nunca confirmados (10 dias úteis, 45 min) na home e no diagnóstico. ===== */
+/* ===== v111: "Onde pesa" mais justa: espaços entre os elementos e o vazio no fim pela metade. Placa verde mais alta, com uma arte em preto de manchas calculadas numa grade (interpretação do estilo "Tsunagi Grid": círculos numa grade de 16px que crescem perto de centros e se juntam em manchas; gerada por ferramentas/tsunagi-gen.py, semente 23). ===== */
+main>section#onde-pesa.onde-pesa{padding-bottom:var(--s3)!important}
+#onde-pesa .op-grid{row-gap:var(--s3)!important;padding-top:var(--s2)!important}
+@media(min-width:1000px){#onde-pesa .op-grid{column-gap:var(--s3)!important}}
+#onde-pesa .op-lista li{padding:var(--s2) 0!important}
+main>.bn-a{padding:var(--s5) 0!important}
+.bn-a-grid{grid-template-columns:minmax(0,1fr)!important;row-gap:var(--s3)!important;align-items:center!important}
+.bn-arte{display:block;width:100%;height:auto;max-height:280px}
+@media(min-width:861px){.bn-a-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.bn-a-local{grid-column:1/-1}.bn-a-frase{grid-column:1}.bn-arte{grid-column:2;max-height:340px}}
+@media(max-width:860px){main>.bn-a{padding:var(--s4) 0!important}}
+.bn-arte{color:var(--c-preto)}
+/* ===== v112: "Onde pesa": títulos dos itens sem caixa alta, só a primeira letra maiúscula (como estão escritos). Continuam em negrito, 22px; espaçamento entre letras -0,02em, o mesmo dos outros títulos em negrito. ===== */
+main>section#onde-pesa .op-lista h3{text-transform:none!important;letter-spacing:-.02em!important}
+/* ===== v113: menu volta ao preto de antes (base branca em difference), pelo token --c-menu-base. ===== */
+/* ===== v114: um ritmo vertical só, mais justo, no site todo (token --s-ritmo: 24 a 48px, conforme a altura da tela). Vale da divisão até a etiqueta e do fim do conteúdo até a próxima divisão. Etiqueta → título segue --s2; título → conteúdo passa a --s2 nas listas. ===== */
+main>section.loose.act:not(.bg-foto){padding-top:var(--s-ritmo)!important;padding-bottom:var(--s-ritmo)!important}
+main>section#onde-pesa.onde-pesa{padding-bottom:var(--s-ritmo)!important}
+main>section#contato.ct,main>section#contato.fecho{padding-top:var(--s-ritmo)!important;padding-bottom:var(--s-ritmo)!important}
+.mesh-grid>.hero-text{padding-bottom:var(--s-ritmo)!important}
+@media(min-width:861px){.mesh-grid>.hero-text{padding-bottom:var(--s-ritmo)!important}}
+main>section#pesa.bg-foto{padding-bottom:var(--s-ritmo)!important}
+#tres-perguntas>.wrap{padding-top:var(--s-ritmo)!important}
+#tres-perguntas .impacto{margin-top:var(--s-ritmo)!important;padding:var(--s-ritmo) 0!important}
+#onde-pesa .op-grid{row-gap:var(--s2)!important;padding-top:var(--s2)!important}
+main>section.loose>.wrap>h2,main>section.loose .gal-text>h2{margin-bottom:var(--s2)!important}
+main>.bn-a{padding:calc(var(--s-ritmo) * 2) 0!important}
+footer.rodape{padding-top:var(--s-ritmo)!important}
+
+/* ===== v115: teste de fonte só nos títulos de "Onde pesa" (título da seção e itens 1 a 4).
+   Padrão da prévia: IBM Plex Mono 500, a mesma da nota. Satoshi não pôde ser baixada daqui (Fontshare bloqueado).
+   Exceção experimental à regra da Helvetica; decidir antes de subir. ===== */
+html.op-mono main>section#onde-pesa .op-frase{font-family:var(--f-mono)!important;font-weight:500!important;letter-spacing:-.06em!important;line-height:1.02!important;max-width:13ch}
+html.op-mono main>section#onde-pesa .op-lista h3{font-family:var(--f-mono)!important;font-weight:500!important;letter-spacing:-.03em!important;line-height:1.2!important}
+.prev-fonte{position:fixed;left:var(--s2);bottom:var(--s2);z-index:99;cursor:pointer;margin:0!important}
+
+/* ===== v116: IBM Plex Mono aprovada pelo Gabriel só no título da seção "Onde pesa" (22/12).
+   Os títulos dos itens 1 a 4 continuam na Helvetica em negrito. ===== */
+main>section#onde-pesa .op-frase{font-family:var(--f-mono)!important;font-weight:500!important;letter-spacing:-.06em!important;line-height:1.02!important;max-width:13ch}
+
+/* ===== v117: duas propostas para o bitmap da placa, com botão de prévia (sai antes de subir).
+   A "Batimento": linha de eletrocardiograma em pontos que termina subindo como gráfico de crescimento.
+   B "Ordem": pontos soltos à esquerda que se organizam numa grade à direita. Gerador: ferramentas/bitmap-v117-gen.py ===== */
+.bn-arte-a,.bn-arte-b{display:none!important}
+html.arte-a .bn-arte-0,html.arte-b .bn-arte-0{display:none!important}
+html.arte-a .bn-arte-a,html.arte-b .bn-arte-b{display:block!important}
+.prev-arte{position:fixed;left:var(--s2);bottom:var(--s2);z-index:99;cursor:pointer;margin:0!important}
+
+/* ===== v118: bitmap "Batimento" aprovado pelo Gabriel (22/12) como a arte da placa. Botão de prévia retirado. ===== */
+.bn-arte-batimento{display:block!important}

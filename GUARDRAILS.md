@@ -12,7 +12,7 @@ Toda versão do site passa por esta lista antes de ser entregue.
    - Open Graph e canonical em cada página.
    - Imagens comprimidas, em tamanhos para celular e computador, e carregamento rápido no celular.
 
-1. **Tipografia:** Helvetica Neue em todo o texto, com Arial como reserva. IBM Plex Mono só nas etiquetas do início de cada seção, por decisão do Gabriel em 21/12. Nada de serifa ou outra fonte decorativa.
+1. **Tipografia:** Helvetica Neue em todo o texto, com Arial como reserva. IBM Plex Mono só nas etiquetas do início de cada seção, por decisão do Gabriel em 21/12. Nada de serifa ou outra fonte decorativa. Exceção aprovada pelo Gabriel em 22/12 (v116): IBM Plex Mono só no título da seção "Onde pesa"; os títulos dos itens continuam na Helvetica.
 2. **Cor:** base branca e preto só como detalhe, também no celular em modo escuro.
 3. **Leitor:** dono de clínica no celular, entre um paciente e outro. Cada tela é testada no iPhone antes de chegar ao Gabriel.
 4. **Menos é mais:** uma ideia por bloco, e título e subtítulo com no máximo duas linhas cada no celular.

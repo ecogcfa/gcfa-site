@@ -1,8 +1,10 @@
 /* GCFA · tokens do design system (v74). Fonte única de cores, tipos, espaços e raios.
    Regra: CSS novo usa só estas variáveis. Ver TOKENS.md. */
 :root{
-  /* v109: cor base do menu (mix-blend-mode difference). Oposto do verde da marca: o menu sai #1F9A6A sobre o branco, #048650 sobre o verde claro e rosa sobre o preto. */
-  --c-menu-base:#E06595;
+  /* v114: ritmo vertical do site. Distância da divisão de uma seção até o primeiro elemento e do último elemento até a próxima divisão. Referência: a altura do título "Três perguntas..." até a borda da foto. */
+  --s-ritmo:clamp(24px,5svh,48px);
+  /* v113: cor base do menu (mix-blend-mode difference). Branca: o menu sai preto sobre o branco e branco sobre o preto (volta ao de antes da v109). */
+  --c-menu-base:#FFFFFF;
   /* cores */
   --c-preto:#000000;
   --c-branco:#ffffff;

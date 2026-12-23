@@ -44,3 +44,11 @@ Versões -1400 e -800 de cada foto: as mesmas imagens, reduzidas e comprimidas p
 - assets/rj-mac-1600.jpg e -800.jpg: Gláuber Sampaio (@glaubersampaio), MAC Niterói, https://unsplash.com/photos/white-and-blue-concrete-building-269nUltaPCY, Unsplash License (gratuita).
 - assets/rj-paraty-1600.jpg e -800.jpg: Mauro Lima (@limamauro23), casario em Paraty (RJ), https://unsplash.com/photos/a-white-building-with-yellow-doors-and-windows-6cP3pAyLRCo, Unsplash License (gratuita).
 - Fonte Archivo Black (OFL), pelo pacote @fontsource/archivo-black (v121).
+
+## v143 (23/12/2026): fotos de pessoas no lugar das fotos de lugares
+Todas com a Unsplash License (gratuita), aquecidas de leve como as demais.
+- assets/pessoa-dentista-1600.jpg e -800.jpg (capa da home): Harold Hisona (@harold_angus), "Dentist talking to patient in a modern dental office", https://unsplash.com/photos/dentist-talking-to-patient-in-a-modern-dental-office-Bg81yWKZlMg
+- assets/pessoa-acordo-1600.jpg e -800.jpg (Junto com o contador): Vitaly Gariev (@silverkblack), "Doctor consults with patient in modern office", https://unsplash.com/photos/doctor-consults-with-patient-in-modern-office-7-l5EL7YHI4
+- assets/pessoa-cuidado-1600.jpg e -800.jpg (faixa "Sediados no Rio de Janeiro"): Age Cymru (@agecymru), "Woman in scrubs talking to senior", https://unsplash.com/photos/woman-in-scrubs-talking-to-senior-qW3DLnehg9w
+- assets/pessoa-medica-1600.jpg e -800.jpg (faixa do diagnóstico): National Cancer Institute (@nci), "Doctor talking to patient in clinic", https://unsplash.com/photos/doctor-talking-to-patient-in-clinic-tl447mekwuQ
+- assets/pessoa-escuta-1600.jpg e -800.jpg (capa dos Insights): Vitaly Gariev (@silverkblack), "Therapist listens to patient in a counseling session", https://unsplash.com/photos/therapist-listens-to-patient-in-a-counseling-session-tw-mAZXr6H4

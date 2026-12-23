@@ -23,3 +23,7 @@ Toda versão do site passa por esta lista antes de ser entregue.
 9. **Conferência antes de entregar:** cada versão é comparada com esta lista, e o que não passou é dito.
 10. **OAB:** Provimento 205 como piso, sem preço, gratuidade, "especialista" ou promessa.
 11. **Onde atende:** "Sediados no Rio de Janeiro. Atendimento no Brasil todo." (decisão do Gabriel em 21/12). Nenhum texto, título, descrição ou dado estruturado sugere atendimento só no Rio.
+
+## Fase do site (23/12/2026)
+
+A v145 é o protótipo lo-fi do site, aprovado pelo Gabriel em 23/12/2026. Até a v180, a meta é transformar esse protótipo numa versão high-end, seguindo esta linha ou outra estética, sempre minimalista. Nas palavras dele: "essa é a nossa versão de protótipo Lo-Fi... Até 180 a gente vai pensar formas de... transformar disso para uma versão high-end. Ou seguindo essa linha, ou uma estética diferente. Mas, claro, eu continuo apoiando o minimalismo."

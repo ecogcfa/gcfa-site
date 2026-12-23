@@ -48,3 +48,43 @@
   window.addEventListener('resize',pede);
   pede();
 })();
+
+// v145: carrossel dos Insights na home (arrastar, setas, teclado, indicador)
+(function(){
+  var c=document.querySelector('.ins-carrossel');if(!c)return;
+  var t=c.querySelector('.ins-trilho'),cards=[].slice.call(t.querySelectorAll('.ins-card')),segs=[].slice.call(c.querySelectorAll('.ins-seg'));
+  var ant=c.querySelector('.ins-ant'),prox=c.querySelector('.ins-prox'),conta=c.querySelector('.ins-conta b');
+  var atual=-1,maxVisto=0;
+  function antes(){return Math.ceil(t.scrollLeft/passo()-.05)-1}
+  function depois(){return Math.floor(t.scrollLeft/passo()+.05)+1}
+  function passo(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:t.clientWidth}
+  function vai(i){i=Math.max(0,Math.min(cards.length-1,i));t.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'})}
+  function atualiza(){
+    var fim=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
+    var i=fim?cards.length-1:Math.round(t.scrollLeft/passo());
+    i=Math.max(0,Math.min(cards.length-1,i));
+    t.classList.toggle('no-fim',fim);
+    if(ant)ant.disabled=t.scrollLeft<=4;if(prox)prox.disabled=fim;
+    if(i===atual)return;atual=i;if(i>maxVisto)maxVisto=i;
+    cards.forEach(function(k,n){k.classList.toggle('atual',n===i)});
+    segs.forEach(function(s,n){s.classList.toggle('atual',n===i);s.classList.toggle('visto',n<=maxVisto&&n!==i);if(n===i)s.setAttribute('aria-current','true');else s.removeAttribute('aria-current')});
+    if(conta)conta.textContent=(i<9?'0':'')+(i+1);
+  }
+  var pedido=false;t.addEventListener('scroll',function(){if(!pedido){pedido=true;requestAnimationFrame(function(){pedido=false;atualiza()})}},{passive:true});
+  window.addEventListener('resize',atualiza);
+  if(ant)ant.addEventListener('click',function(){vai(antes())});
+  if(prox)prox.addEventListener('click',function(){vai(depois())});
+  segs.forEach(function(s,n){s.addEventListener('click',function(){vai(n)})});
+  t.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();vai(depois())}
+    else if(e.key==='ArrowLeft'){e.preventDefault();vai(antes())}
+    else if(e.key==='Home'){e.preventDefault();vai(0)}
+    else if(e.key==='End'){e.preventDefault();vai(cards.length-1)}
+  });
+  // arrastar com o mouse no computador (no toque, o navegador já desliza)
+  var x0=0,s0=0,arr=false,moveu=false;
+  t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;arr=true;moveu=false;x0=e.clientX;s0=t.scrollLeft});
+  window.addEventListener('pointermove',function(e){if(!arr)return;var dx=e.clientX-x0;if(!moveu&&Math.abs(dx)>4){moveu=true;t.classList.add('arrasta')}if(moveu)t.scrollLeft=s0-dx});
+  window.addEventListener('pointerup',function(){if(!arr)return;arr=false;if(moveu){t.classList.remove('arrasta');var i=Math.round(t.scrollLeft/passo());var d=t.scrollLeft-s0;if(Math.abs(d)>40&&i===Math.round(s0/passo()))i+=d>0?1:-1;vai(i)}});
+  atualiza();
+})();

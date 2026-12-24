@@ -6,9 +6,12 @@ A GCFA trabalha junto com o contador do cliente: a contabilidade, as guias e as 
 
 ## Serviços
 
-- [Diagnóstico fiscal](https://gcfa.adv.br/diagnostico.html): análise da PJ em quatro frentes (regime tributário, créditos de tributos pagos a maior, passivos com o Fisco e certidões), com relatório escrito de 5 a 8 páginas e reunião de devolutiva de 45 minutos.
-- Planejamento do regime: Simples Nacional, Fator R, Lucro Presumido, Lucro Real e equiparação hospitalar, conforme os documentos de cada empresa.
-- Regularização: débitos, parcelamentos, transação tributária e certidões negativas.
+- [Revisão tributária](https://gcfa.adv.br/diagnostico.html): diagnóstico fiscal de como a PJ paga imposto hoje (regime, créditos, passivos e certidões) e recuperação do que foi pago além do devido nos últimos cinco anos (base do IRPJ e da CSLL, anexo do Simples, retenções, pagamentos em dobro), com parecer por escrito antes de qualquer pedido.
+- [Reforma tributária](https://gcfa.adv.br/reforma-tributaria.html): acompanhamento da reforma tributária (IBS e CBS) de 2026 a 2033, com aviso por escrito a cada etapa que mexe na conta.
+
+## O escritório
+
+- [O escritório](https://gcfa.adv.br/escritorio.html): dados, endereço, sigilo, tratamento de dados e documentos para o cadastro de fornecedor.
 
 ## Insights
 
@@ -23,6 +26,7 @@ A GCFA trabalha junto com o contador do cliente: a contabilidade, as guias e as 
 
 ## Contato
 
+- Endereço: Av. das Américas, 18000, 403D - One Offices - Recreio dos Bandeirantes - Rio de Janeiro/RJ 22790-704
 - WhatsApp: +55 21 99836-9626
 - E-mail: contato@gcfa.adv.br
 - Atendimento em dias úteis, das 9h às 18h.

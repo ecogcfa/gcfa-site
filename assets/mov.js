@@ -88,3 +88,17 @@
   window.addEventListener('pointerup',function(){if(!arr)return;arr=false;if(moveu){t.classList.remove('arrasta');var i=Math.round(t.scrollLeft/passo());var d=t.scrollLeft-s0;if(Math.abs(d)>40&&i===Math.round(s0/passo()))i+=d>0?1:-1;vai(i)}});
   atualiza();
 })();
+
+
+// v153: bolinha do menu que desliza entre os itens (fica no item da página atual)
+(function(){
+  var nav=document.querySelector('.cab .menu'),p=nav&&nav.querySelector('.menu-ponto');if(!p)return;
+  var itens=[].slice.call(nav.querySelectorAll('a:not(.menu-botao)'));
+  var atual=nav.querySelector('a[aria-current="page"]:not(.menu-botao)');
+  function vai(a){if(!a){p.classList.remove('ve');return}p.style.setProperty('--px',(a.offsetLeft+a.offsetWidth/2-2.5)+'px');p.classList.add('ve')}
+  itens.forEach(function(a){a.addEventListener('mouseenter',function(){vai(a)});a.addEventListener('focus',function(){vai(a)})});
+  nav.addEventListener('mouseleave',function(){vai(atual)});
+  nav.addEventListener('focusout',function(e){if(!nav.contains(e.relatedTarget))vai(atual)});
+  window.addEventListener('resize',function(){vai(atual)});
+  if(atual){p.style.transition='none';vai(atual);p.offsetWidth;p.style.transition=''}
+})();

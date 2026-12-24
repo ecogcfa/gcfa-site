@@ -154,3 +154,11 @@
   document.documentElement.addEventListener('mouseleave',function(){c.classList.remove('visivel')});
 })();
 
+
+
+/* v163: mede a altura do topo fixo para o rodapé reservar esse espaço vazio no alto */
+(function(){
+  var t=document.querySelector('.cab-linha');if(!t)return;
+  function mede(){document.documentElement.style.setProperty('--topo-h',t.offsetHeight+'px')}
+  mede();window.addEventListener('resize',mede,{passive:true});window.addEventListener('load',mede);
+})();

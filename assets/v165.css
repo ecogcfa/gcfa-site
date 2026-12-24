@@ -574,3 +574,40 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.ins-trilho:focus-vis
 html.js .topo{right:max(var(--m),calc((100% - var(--larg))/2))}
 /* blocos sem fundo: o texto e as fotos encostam na margem, sem recuo lateral */
 .comp:not(.quadro),.comp.capa:not(.quadro),.divisor:not(.quadro),.divisor+.comp:not(.quadro),.faixa-foto{padding-left:0!important;padding-right:0!important;border-left-width:0!important;border-right-width:0!important}
+
+/* ===== v162: rodapé de maior peso =====
+   Fundo de cor cheia de ponta a ponta, três colunas com rótulo em mono,
+   a sigla GCFA gigante (desenho da própria logo, em Panchang) e uma linha final. */
+:root{--rodape-fundo:#123A2F;--rodape-texto:#F3F8F5;--rodape-sigla:#DCEBE5;--rodape-fio:rgba(220,235,229,.22)}
+.rodape{margin-top:clamp(56px,8vw,120px)!important;padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(18px,2vw,26px)!important;background:var(--rodape-fundo);color:var(--rodape-texto);font-size:15px;line-height:1.5}
+.rodape a{color:inherit}
+.rodape-cols{display:grid;grid-template-columns:1fr;gap:28px}
+@media(min-width:760px){.rodape-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}}
+.rodape-rotulo{margin:0 0 14px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.rodape-col p{margin:0 0 12px;max-width:44ch}
+.rodape-col .endereco{font-style:normal;max-width:44ch}
+.rodape nav{display:flex;flex-direction:column;gap:6px}
+.rodape nav a,.rodape-col a{text-decoration:none}
+.rodape nav a:hover,.rodape-col a:hover{text-decoration:underline;text-underline-offset:4px}
+.rodape-sigla{display:block;width:100%;height:auto;margin-top:clamp(48px,7vw,110px);fill:var(--rodape-sigla)}
+.rodape .linha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin:clamp(16px,2vw,24px) 0 0;padding-top:12px;border-top:1px solid var(--rodape-fio)!important;font:500 10px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--rodape-texto);opacity:.75}
+
+/* ===== v163: rodapé preto, com lugar vazio para o topo estacionar =====
+   O rodapé ocupa a tela inteira no fim da página. No alto fica uma faixa vazia
+   da altura do topo fixo, então logo, menu e Contato param sobre o preto, sem nada atrás.
+   Sobre o preto, o topo (em "difference") aparece em branco. */
+:root{--rodape-fundo:#000;--rodape-texto:#F5F5F5;--rodape-sigla:#FFFFFF;--rodape-fio:rgba(255,255,255,.18);--topo-h:96px}
+.rodape{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box;padding-top:calc(var(--topo-h) + clamp(32px,5vw,72px))!important}
+.rodape-cols{border-top:1px solid var(--rodape-fio);padding-top:clamp(20px,2.4vw,32px)}
+.rodape-sigla{margin-top:auto}
+.rodape-cols{margin-bottom:clamp(40px,6vw,96px)}
+
+/* v164: na capa, o título vem primeiro e a foto depois (pedido do Gabriel) */
+.destaque .chapeu{margin-top:0}
+.destaque .foto{margin:clamp(20px,2.6vw,36px) 0 0}
+
+/* v165: no computador, "Onde pesa" acompanha a rolagem até o fim da foto da capa
+   e depois segue com a página (pedido do Gabriel). No celular, nada muda. */
+@media (min-width:980px) and (min-height:700px){
+  .capa #onde-pesa{position:sticky;top:calc(var(--topo-h) + 20px);align-self:start}
+}

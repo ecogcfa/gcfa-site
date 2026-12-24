@@ -130,7 +130,7 @@
   };
   var c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');
   var forma='asterisco';
-  c.innerHTML=SVG[forma];c.dataset.forma=forma;
+  c.innerHTML='<span class="giro">'+SVG[forma]+'</span>';c.dataset.forma=forma; /* v188: o asterisco gira de tempos em tempos (CSS) */
   document.body.appendChild(c);h.classList.add('cursor-proprio');
   var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var x=-100,y=-100,cx=-100,cy=-100,rodando=false;
@@ -189,3 +189,13 @@
   t.addEventListener('focusin',function(){marca('topo-escondido',false)});
   olha();
 })();
+
+/* v186: a divisória ganha a classe "ve" quando entra na tela (usada pelo asterisco que gira). */
+(function(){
+  var d=document.querySelector('.divisoria');if(!d)return;
+  if(!('IntersectionObserver' in window)){d.classList.add('ve');return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){d.classList.add('ve');io.disconnect()}})},{threshold:.6});
+  io.observe(d);
+})();
+
+/* v193: botão do WhatsApp fixo na versão B, seta que desliza (escolha do Gabriel). */

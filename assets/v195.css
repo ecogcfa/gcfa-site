@@ -810,14 +810,133 @@ html.topo-sobre-rodape .topo{background:rgba(255,255,255,.86);border-color:rgba(
 .rotulo-sec,.chapeu,.ins-meta,.ins-card .estado{font-weight:500!important}
 .divisor .div-txt .chapeu{font-weight:500!important}
 
-/* 3. Marca-texto "passado à mão": traço irregular e levemente torto atrás do texto, em verde da paleta.
-   Acompanha a quebra de linha. Desenha-se uma vez ao carregar; sem animação com "reduzir movimento". */
-.marca-texto{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23BFDACD' d='M3 9.5C18 6.8 41 8.1 63 6.9 92 5.2 121 7.6 149 5.6c17-1.2 33-.4 47 1.6l-.6 3.3c1.4 2.6-.8 4.7 1.2 7.4-24 2.4-55 .6-84 2.1-29 1.5-56 .1-80 1.4-12 .6-19-.5-25-1.4-2.2-3 .8-5.3-1.1-8.1z'/%3E%3Cpath fill='%23A6C9B8' fill-opacity='.35' d='M8 13.5c30-1.6 64-.2 98-1.4 31-1.1 60 .3 88-.6l-.4 2.6c-30 1.4-61 .1-93 1.2-31 1.1-61-.3-91 .9z'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:0 72%;background-size:100% 78%;
-  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;margin:0 -.04em;
-  color:inherit}
-@media (prefers-reduced-motion:no-preference){
-  html.js .marca-texto{animation:marca-texto .9s cubic-bezier(.6,0,.2,1) .5s both}
-  @keyframes marca-texto{from{background-size:0% 78%}to{background-size:100% 78%}}
+
+/* ===== v185: correções e a divisória entre "Onde pesa" e "Quando alguém olha de perto" ===== */
+/* correção: os números dos passos em "O caminho" não estavam crescendo (uma regra antiga das colunas vencia) */
+.caminho .cols p.passo-num{margin:0 0 clamp(10px,1.2vw,18px)!important;font:700 clamp(44px,4.6vw,76px)/.85 var(--sigla)!important;letter-spacing:-.02em;color:#161616!important}
+/* correção: o botão de topo mais branco, também sobre o cartão preto */
+html.js .topo{background:rgba(255,255,255,.82)}
+
+
+/* ===== v187 =====
+   Divisória entre "Onde pesa" e "Quando alguém olha de perto" (escolha do Gabriel): fio mais espesso de ponta a ponta,
+   interrompido por um asterisco grande em Bodoni, que gira devagar uma vez quando a divisória entra na tela. */
+html{overflow-x:clip}
+.divisoria{position:relative;width:100vw;margin:clamp(40px,6vw,96px) 0 clamp(40px,6vw,96px) calc(50% - 50vw);display:flex;align-items:center;gap:22px;color:#161616}
+.divisoria .dv{flex:1 1 0;height:0;border-top:2px solid #161616}
+.divisoria .db{flex:none;display:block;font:700 clamp(40px,4vw,52px)/1 var(--sigla);height:.42em;overflow:visible;transform-origin:50% 42%;transition:transform 2.4s cubic-bezier(.3,0,.1,1)}
+.divisoria.ve .db{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.divisoria .db{transition:none}.divisoria.ve .db{transform:none}}
+
+/* Destaque de "clínicas, consultórios e profissionais da saúde" na linha fina da capa (escolha do Gabriel, versão D):
+   fundo preto com letra branca; acompanha a quebra de linha. */
+.destaque-capa{background:#111;color:#fff;padding:.02em .28em .08em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ===== v188: cursor "vivo" (pedido do Gabriel) =====
+   O asterisco gira rápido, passa um pouco do ponto e volta com um efeito de retorno, fica parado e repete (ciclo de 4,5 s).
+   Como ele tem seis pontas iguais, a meia volta termina igual ao começo, sem salto. O giro é em volta do centro, que é o ponto do clique, então a precisão não muda. Sem giro com "reduzir movimento". */
+@media (hover:hover) and (pointer:fine){
+  .cursor .giro{position:absolute;left:-11px;top:-11px;width:22px;height:22px;display:block}
+  .cursor .giro svg{left:0;top:0}
+  @media (prefers-reduced-motion:no-preference){
+    .cursor .giro{animation:cursor-vivo 4.5s linear infinite}
+    .cursor.sobre-link .giro{animation-play-state:paused}
+  }
 }
+@keyframes cursor-vivo{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.5,0,.2,1)}9%{transform:rotate(212deg);animation-timing-function:cubic-bezier(.4,0,.4,1)}15%{transform:rotate(168deg);animation-timing-function:cubic-bezier(.4,0,.4,1)}20%{transform:rotate(186deg);animation-timing-function:cubic-bezier(.4,0,.4,1)}24%,100%{transform:rotate(180deg)}}
+
+/* v190: no computador, o trecho em fundo preto fica inteiro numa linha só (sem quebrar no meio do bloco);
+   a frase se arranja em volta dele. No celular ele pode quebrar, e cada linha ganha o próprio fundo. */
+@media (min-width:760px){
+  .linha-fina .destaque-capa{white-space:nowrap}
+  .capa .linha-fina{max-width:34em}
+}
+
+/* ===== v191: lista do Gabriel (olhando o celular) ===== */
+/* 1. "Cuidamos da tributação" sempre junto na mesma linha; no celular o título se ajusta à largura */
+.capa h1 .junto{white-space:nowrap}
+@media (max-width:700px){.capa h1{font-size:min(clamp(34px,4.4vw,60px),8.4vw)}}
+
+/* 2. divisória: o asterisco da Bodoni, desenhado e centrado, gira devagar no próprio eixo, sem parar
+   (movimento diferente do cursor, que gira rápido, volta e para). Fio grosso mantido. */
+.divisoria svg.db{flex:none;display:block;width:clamp(34px,3.4vw,46px);height:auto;aspect-ratio:1;color:#161616;transform-origin:50% 50%;transform-box:fill-box;transition:none}
+.divisoria.ve svg.db{transform:none}
+@media (prefers-reduced-motion:no-preference){.divisoria svg.db{animation:div-gira 14s linear infinite}}
+@keyframes div-gira{to{transform:rotate(360deg)}}
+
+/* 3. "O que você recebe": sem a linha logo abaixo de "Ver o diagnóstico completo" no celular */
+@media (max-width:979px){.meio>*+*{border-top:0!important}}
+
+/* 4. sem o marca-texto verde em todo o site (o trecho da capa segue no fundo preto) */
+mark{background:none!important;padding:0!important;color:inherit}
+
+/* 6. "Quem faz a clínica" entra como terceiro item da seção de "O que você recebe" e "Junto com o contador" */
+#quem-atende p:not(.frase){margin-top:10px;font-size:15px;color:#333}
+#quem-atende .foto img{object-position:center 28%}
+@media (min-width:1100px){
+  .meio{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .meio>*{padding-right:var(--g)}
+  .meio>:last-child{padding-right:0}
+}
+@media (min-width:980px) and (max-width:1099px){
+  .meio>#quem-atende{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid #dcdcd6;margin-top:32px;padding-top:24px}
+}
+@media (max-width:979px){#quem-atende{margin-top:40px!important}}
+
+/* 5. Insights em 3D: cartões retangulares, como one-pagers, flutuando em perspectiva.
+   Cada cartão fica levemente inclinado e sobe e desce devagar, em tempos diferentes; ao passar o mouse ou ao receber o foco,
+   ele se endireita e vem para a frente. No celular a inclinação é menor; com "reduzir movimento", nada flutua. */
+.ins-trilho{perspective:1400px;perspective-origin:50% 40%;padding:28px 0 36px!important}
+.ins-card{aspect-ratio:1/1.32;transform-style:preserve-3d;transform:rotateY(-9deg) rotateX(4deg);transform-origin:50% 60%;
+  box-shadow:0 30px 50px -30px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.02);transition:transform .7s cubic-bezier(.2,.7,.1,1),box-shadow .7s}
+.ins-card .ins-capa{aspect-ratio:auto;flex:0 0 52%}
+.ins-card:hover,.ins-card:focus-within,.ins-card.atual{transform:rotateY(0) rotateX(0) translateZ(28px);box-shadow:0 40px 60px -30px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:no-preference){
+  .ins-card{animation:ins-flutua 6s ease-in-out infinite}
+  .ins-card:nth-child(2n){animation-delay:-2s}
+  .ins-card:nth-child(3n){animation-delay:-4s}
+  .ins-card:hover,.ins-card:focus-within,.ins-card.atual{animation-play-state:paused}
+}
+@keyframes ins-flutua{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (max-width:759px){.ins-card{transform:rotateY(-4deg) rotateX(2deg)}.ins-card.atual{transform:translateZ(12px)}}
+@media (prefers-reduced-motion:reduce){.ins-card{transform:none}.ins-card.atual{transform:none}}
+
+/* 8. botão "Enviar pelo WhatsApp", o mais importante do site. SÓ NA PRÉVIA: o botão de teste alterna 4 versões;
+   todas com cantos médios (nem pílula, nem quadrado) e 52px de altura, bom para o toque no celular. */
+.botao.botao-wpp{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:12px;font:500 16px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;
+  background:#111;color:#fff;border:1.5px solid #111;transition:background-color .3s,color .3s,box-shadow .3s,transform .3s cubic-bezier(.2,.7,.1,1)}
+.botao-wpp .b-ico{width:20px;height:20px;flex:none}
+.botao-wpp .b-seta{display:none;position:relative;width:18px;height:18px;overflow:hidden;flex:none}
+.botao-wpp .b-seta svg{position:absolute;inset:0;width:18px;height:18px;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.botao-wpp .b-seta svg+svg{transform:translateX(-140%)}
+/* A: preto, ícone de conversa à esquerda; ao passar o mouse, sobe um pouco */
+html.bw-a .botao-wpp:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.55)}
+/* B: com uma seta que desliza para a direita e é trocada por outra ao passar o mouse */
+html.bw-b .botao-wpp .b-ico{display:none}
+html.bw-b .botao-wpp{padding:0 18px 0 22px;gap:14px}
+html.bw-b .botao-wpp .b-seta{display:block}
+html.bw-b .botao-wpp:hover .b-seta svg:first-child{transform:translateX(140%)}
+html.bw-b .botao-wpp:hover .b-seta svg+svg{transform:translateX(0)}
+/* C: contorno preto que se preenche da esquerda para a direita ao passar o mouse */
+html.bw-c .botao-wpp{background:#fff;color:#111}
+html.bw-c .botao-wpp::before{content:"";position:absolute;inset:0;z-index:-1;background:#111;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+html.bw-c .botao-wpp:hover{color:#fff}
+html.bw-c .botao-wpp:hover::before{transform:scaleX(1)}
+/* D: botão em duas partes, o texto e um quadrado com a seta, separados por um fio fino */
+html.bw-d .botao-wpp{padding:0 0 0 20px;gap:0}
+html.bw-d .botao-wpp .b-ico{margin-right:10px}
+html.bw-d .botao-wpp .b-seta{display:block;width:52px;height:52px;margin-left:20px;border-left:1px solid rgba(255,255,255,.25)}
+html.bw-d .botao-wpp .b-seta svg{inset:17px}
+html.bw-d .botao-wpp:hover .b-seta{background:#2a2a2a}
+html.bw-d .botao-wpp:hover .b-seta svg:first-child{transform:translateX(140%)}
+html.bw-d .botao-wpp:hover .b-seta svg+svg{transform:translateX(0)}
+.botao-wpp:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.botao-wpp,.botao-wpp *,.botao-wpp::before{transition:none!important}html.bw-a .botao-wpp:hover{transform:none}}
+@media (max-width:500px){.acoes .botao-wpp{width:100%;justify-content:center}html.bw-d .acoes .botao-wpp{justify-content:space-between}}
+.teste-bw{position:fixed;left:12px;bottom:12px;z-index:9998;font:500 13px/1 var(--sans);background:#fff;color:#000;border:1px solid #000;border-radius:999px;padding:10px 14px}
+
+/* ===== v193 ===== divisória entre "Onde pesa" e as afirmações retirada (pedido do Gabriel); botão do WhatsApp fixo na versão B */
+.teste-bw{display:none!important}
+
+/* v195: os três itens de "Quando alguém olha de perto" cerca de 30% mais altos, com mais respiro em cima e embaixo (pedido do Gabriel). */
+.perguntas .perg-lista li{padding:clamp(40px,4.8vw,72px) 0}

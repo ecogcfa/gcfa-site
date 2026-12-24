@@ -536,3 +536,41 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.ins-trilho:focus-vis
 .faixa{color:#000;border-top:3px solid #000!important;border-bottom:3px solid #000!important}
 .li-item{color:#000}
 .li-item::after{opacity:1}
+
+/* v159: correção do menu do celular. O painel herdava o "nav em linha" do topo
+   e o botão Contato esticava; agora os itens ficam empilhados e o botão no tamanho certo. */
+.cab .menu-movel nav{display:block}
+.menu-movel ul{display:block}
+.menu-movel .menu-movel-contato{display:inline-block;width:auto;height:auto;padding:14px 26px;margin-top:4px;font:500 16px/1 var(--sans);color:#fff;background:#000;border-radius:999px;text-decoration:none}
+
+/* v160: letreiro retirado (pedido do Gabriel). A capa ganha um respiro sob o topo.
+   No menu do celular, itens empilhados e o botão Contato por último, embaixo deles. */
+.cab + main .comp.capa,.comp.capa{margin-top:clamp(14px,2vw,24px)}
+.menu-movel .menu-movel-contato{display:block;width:max-content;margin-top:10px}
+
+/* v160: cursor próprio (só com mouse) */
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){
+  html.cursor-proprio,html.cursor-proprio *{cursor:none!important}
+  html.cursor-proprio input,html.cursor-proprio textarea,html.cursor-proprio select,html.cursor-proprio [contenteditable="true"]{cursor:text!important}
+  .cursor{display:block;position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:0;height:0;color:#fff;mix-blend-mode:exclusion;opacity:0;transition:opacity .2s}
+  .cursor.visivel{opacity:1}
+  .cursor.escondido{opacity:0}
+  .cursor svg{position:absolute;left:-11px;top:-11px;width:22px;height:22px;display:block;transition:transform .28s cubic-bezier(.2,.7,.1,1)}
+  .cursor.sobre-link svg{transform:scale(1.7) rotate(30deg)}
+  .cursor[data-forma="x"].sobre-link svg{transform:scale(1.7) rotate(45deg)}
+  .cursor.apertado svg{transform:scale(.8)}
+  .cursor.sobre-link.apertado svg{transform:scale(1.4)}
+}
+@media (prefers-reduced-motion:reduce){.cursor svg{transition:none}.cursor.sobre-link svg,.cursor[data-forma="x"].sobre-link svg{transform:scale(1.5)}}
+
+/* ===== v161: uma margem só no site todo =====
+   A margem lateral é uma só: max(--m, (100% - --larg)/2). Topo, conteúdo, quadros, menu do celular,
+   botão Topo e rodapé começam e terminam nas mesmas duas linhas.
+   Site mais largo: margem pequena e largura máxima de 1840px. */
+:root{--m:clamp(16px,2vw,32px);--larg:1840px}
+.cab,main,.rodape{max-width:none;margin-left:0;margin-right:0;padding-left:max(var(--m),calc((100% - var(--larg))/2));padding-right:max(var(--m),calc((100% - var(--larg))/2))}
+.cab-linha,.menu-movel{padding-left:max(var(--m),calc((100% - var(--larg))/2))!important;padding-right:max(var(--m),calc((100% - var(--larg))/2))!important}
+html.js .topo{right:max(var(--m),calc((100% - var(--larg))/2))}
+/* blocos sem fundo: o texto e as fotos encostam na margem, sem recuo lateral */
+.comp:not(.quadro),.comp.capa:not(.quadro),.divisor:not(.quadro),.divisor+.comp:not(.quadro),.faixa-foto{padding-left:0!important;padding-right:0!important;border-left-width:0!important;border-right-width:0!important}

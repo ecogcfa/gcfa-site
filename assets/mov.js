@@ -118,3 +118,39 @@
   window.addEventListener('resize',function(){if(window.innerWidth>860&&h.classList.contains('menu-aberto'))abre(false)});
 })();
 
+
+/* v160/v161: cursor próprio no computador: asterisco (escolhido pelo Gabriel), em exclusão de cor.
+   Só com mouse (pointer: fine). No celular e sem JS, nada muda. */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var h=document.documentElement;
+  var SVG={
+    asterisco:'<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18"/><path d="M4.2 7.5l15.6 9"/><path d="M4.2 16.5l15.6-9"/></g></svg>',
+    x:'<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14"/><path d="M19 5L5 19"/></g></svg>'
+  };
+  var c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');
+  var forma='asterisco';
+  c.innerHTML=SVG[forma];c.dataset.forma=forma;
+  document.body.appendChild(c);h.classList.add('cursor-proprio');
+  var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x=-100,y=-100,cx=-100,cy=-100,rodando=false;
+  function passo(){
+    cx+=(x-cx)*.35;cy+=(y-cy)*.35;
+    if(Math.abs(x-cx)<.1&&Math.abs(y-cy)<.1){cx=x;cy=y;rodando=false}
+    c.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
+    if(rodando)requestAnimationFrame(passo);
+  }
+  document.addEventListener('mousemove',function(e){
+    x=e.clientX;y=e.clientY;c.classList.add('visivel');
+    if(calmo){cx=x;cy=y;c.style.transform='translate3d('+x+'px,'+y+'px,0)';}
+    else if(!rodando){rodando=true;requestAnimationFrame(passo)}
+    var t=e.target.closest&&e.target.closest('a,button,summary,[role="button"],label');
+    c.classList.toggle('sobre-link',!!t);
+    var campo=e.target.closest&&e.target.closest('input,textarea,select,[contenteditable="true"]');
+    c.classList.toggle('escondido',!!campo);
+  },{passive:true});
+  document.addEventListener('mousedown',function(){c.classList.add('apertado')});
+  document.addEventListener('mouseup',function(){c.classList.remove('apertado')});
+  document.documentElement.addEventListener('mouseleave',function(){c.classList.remove('visivel')});
+})();
+

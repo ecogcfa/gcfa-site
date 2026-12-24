@@ -177,7 +177,7 @@
   function olha(){
     pend=false;
     var y=rolagem(),alt=t.offsetHeight;
-    var sobre=!!r&&r.getBoundingClientRect().top<=alt;
+    var sobre=!!r&&r.getBoundingClientRect().top<=1; /* v179: só fica branco quando o rodapé preto já cobre o topo inteiro */
     marca('topo-sobre-rodape',sobre);
     if(h.classList.contains('menu-aberto')||y<=8||sobre){marca('topo-escondido',false)}
     else if(y>ultimo+4&&y>alt){marca('topo-escondido',true)}

@@ -722,3 +722,102 @@ html.topo-escondido{--colado:24px}
 
 /* v178: números das três afirmações em Bodoni Moda 700, a mesma serifada das siglas (pedido do Gabriel). */
 .perguntas .perg-num{font-family:var(--sigla);font-weight:700;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+
+/* v179: títulos dos três itens de "Quando alguém olha de perto" um peso abaixo (500 → 400), pedido do Gabriel. */
+.perguntas .perg-lista h3{font-weight:400}
+
+/* v180: números das três afirmações um pouco maiores (cerca de 25%), pedido do Gabriel.
+   O espaço entre os itens ficou como estava: com a coluna dos números folgada, não sufocou. */
+.perguntas .perg-num{font-size:clamp(68px,9.5vw,160px)}
+
+/* ===== v182: etiquetas em Helvetica cinza, subtítulos nos cartões, fim da página na linguagem do início ===== */
+:root{--etiqueta:#8a8a84}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 1. etiquetas (rótulos das seções e chapéus): Helvetica Neue, cinza claro legível, menores que o título */
+.rotulo-sec,.chapeu,.ins-meta,.ins-card .estado{font:400 clamp(14px,1.05vw,16px)/1.3 var(--sans)!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--etiqueta)}
+.ins-card .estado{font-size:13px!important}
+.ins-card.destaque-card .ins-meta,.ins-card.destaque-card .estado{color:rgba(255,255,255,.7)}
+
+/* 2. cartões das siglas: a etiqueta vira subtítulo da sigla */
+.divisor .div-txt .chapeu{font:500 clamp(18px,1.6vw,24px)/1.15 var(--sans)!important;letter-spacing:-.02em!important;color:var(--preto)}
+#ibs-cbs .div-txt .chapeu{color:#fff}
+
+/* 3. "O caminho" e o fim da página na mesma linguagem do início: sem caixa, fios finos, números em Bodoni */
+.caminho .cols.c4{border-top:1px solid #dcdcd6;border-bottom:1px solid #dcdcd6;padding:clamp(22px,2.6vw,36px) 0}
+.caminho .cols>*{border-color:#dcdcd6!important}
+.caminho .passo-num{margin:0 0 clamp(10px,1.2vw,18px);font:700 clamp(44px,4.6vw,76px)/.85 var(--sigla);letter-spacing:-.02em;color:#161616}
+.caminho .cols h3{font-weight:400;font-size:clamp(20px,1.8vw,26px);line-height:1.15;letter-spacing:-.02em}
+.caminho .cols p:not(.passo-num){font-size:clamp(15px,1.1vw,17px);line-height:1.5}
+@media(max-width:759px){.caminho .cols>*+*{border-top:1px solid #dcdcd6;padding-top:22px;margin-top:22px}}
+.fim>*+*{border-color:#dcdcd6!important}
+.faq details{border-top:1px solid #dcdcd6}
+.faq details:last-child{border-bottom:1px solid #dcdcd6}
+.faq summary{font-weight:400;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.02em;padding:18px 40px 18px 0}
+.faq summary::after{top:16px;font-weight:300}
+.faq details p{font-size:clamp(15px,1.1vw,17px);line-height:1.5}
+#insights .comp-cab .seta,.caminho .comp-cab,.fim .rotulo-sec{color:inherit}
+.fim .rotulo-sec{color:var(--etiqueta)}
+
+/* 4. rodapé na tipografia do início: Helvetica, rótulos no cinza, mesma grade das siglas (3/9) e a margem do site */
+.rod-ficha{font:400 clamp(15px,1.1vw,17px)/1.45 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+.ficha{max-width:none;border:0}
+.ficha-dados>div{grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:var(--g);border-bottom:0;border-top:1px solid rgba(255,255,255,.18);padding:12px 0}
+.ficha-dados>div:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.ficha-dados dt{padding:0;border-right:0;opacity:1;color:rgba(255,255,255,.55)}
+.ficha-dados dd{padding:0}
+@media(max-width:620px){.ficha-dados>div{grid-template-columns:1fr;row-gap:2px}.ficha-dados dt{padding:0}.ficha-dados dd{padding:0}}
+.rod-aviso{font:400 13px/1.5 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(255,255,255,.55);opacity:1;border-top:0;padding-top:0}
+
+
+/* ===== v183: botão de voltar ao topo só com uma seta, em vidro (pedido do Gabriel) =====
+   Círculo de vidro branco, translúcido com desfoque e contorno fino, com a seta escura; no rodapé preto continua branco (mais opaco).
+   Ao passar o mouse: a seta sobe e sai pelo alto enquanto outra entra por baixo, e o vidro firma.
+   Sem efeito no celular (sem hover) e com "reduzir movimento". */
+html.js .topo{display:grid;place-items:center;width:52px;height:52px;padding:0!important;border-radius:50%;overflow:hidden;
+  font-size:0;letter-spacing:0;text-transform:none;mix-blend-mode:normal;color:#111;
+  background:rgba(255,255,255,.66);border:1px solid rgba(17,17,17,.12);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 8px 28px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:opacity .3s,background-color .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s cubic-bezier(.2,.75,.1,1)}
+.topo:hover{text-decoration:none}
+.topo-seta{position:relative;display:block;width:20px;height:20px}
+.topo-seta svg{position:absolute;inset:0;display:block;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.topo-seta svg+svg{transform:translateY(170%)}
+html.topo-sobre-rodape .topo{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.9);box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 #fff}
+@media (hover:hover) and (pointer:fine){
+  html.js .topo:hover{transform:translateY(-3px);background:rgba(255,255,255,.82);border-color:rgba(17,17,17,.3);box-shadow:0 12px 32px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.8)}
+  html.topo-sobre-rodape .topo:hover{background:#fff}
+  .topo:hover .topo-seta svg:first-child{transform:translateY(-170%)}
+  .topo:hover .topo-seta svg+svg{transform:translateY(0)}
+}
+.topo:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  html.js .topo,.topo-seta svg{transition:opacity .3s,background-color .3s,border-color .3s,color .3s}
+  html.js .topo:hover{transform:none}
+  .topo:hover .topo-seta svg:first-child{transform:none}
+  .topo-seta svg+svg{display:none}
+}
+@media (max-width:700px){html.js .topo{width:46px;height:46px}}
+
+/* ===== v184: decisões do Gabriel =====
+   1. Cartões das siglas na paleta de verdes (do #DCEBE5 já aprovado ao mais fundo); o IBS/CBS segue preto. */
+#irpj-csll{background:#E4EFEA!important;border-color:#CFE0D8!important}
+#pis-cofins{background:#D3E6DD!important;border-color:#BCD7CA!important}
+#iss-icms{background:#BFDACD!important;border-color:#A6C9B8!important}
+
+/* 2. Etiquetas um peso acima (Helvetica Neue Medium, 500). */
+.rotulo-sec,.chapeu,.ins-meta,.ins-card .estado{font-weight:500!important}
+.divisor .div-txt .chapeu{font-weight:500!important}
+
+/* 3. Marca-texto "passado à mão": traço irregular e levemente torto atrás do texto, em verde da paleta.
+   Acompanha a quebra de linha. Desenha-se uma vez ao carregar; sem animação com "reduzir movimento". */
+.marca-texto{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23BFDACD' d='M3 9.5C18 6.8 41 8.1 63 6.9 92 5.2 121 7.6 149 5.6c17-1.2 33-.4 47 1.6l-.6 3.3c1.4 2.6-.8 4.7 1.2 7.4-24 2.4-55 .6-84 2.1-29 1.5-56 .1-80 1.4-12 .6-19-.5-25-1.4-2.2-3 .8-5.3-1.1-8.1z'/%3E%3Cpath fill='%23A6C9B8' fill-opacity='.35' d='M8 13.5c30-1.6 64-.2 98-1.4 31-1.1 60 .3 88-.6l-.4 2.6c-30 1.4-61 .1-93 1.2-31 1.1-61-.3-91 .9z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:0 72%;background-size:100% 78%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;margin:0 -.04em;
+  color:inherit}
+@media (prefers-reduced-motion:no-preference){
+  html.js .marca-texto{animation:marca-texto .9s cubic-bezier(.6,0,.2,1) .5s both}
+  @keyframes marca-texto{from{background-size:0% 78%}to{background-size:100% 78%}}
+}

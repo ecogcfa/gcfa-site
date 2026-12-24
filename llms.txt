@@ -6,12 +6,12 @@ A GCFA trabalha junto com o contador do cliente: a contabilidade, as guias e as 
 
 ## Serviços
 
-- [Revisão tributária](https://gcfa.adv.br/diagnostico.html): diagnóstico fiscal de como a PJ paga imposto hoje (regime, créditos, passivos e certidões) e recuperação do que foi pago além do devido nos últimos cinco anos (base do IRPJ e da CSLL, anexo do Simples, retenções, pagamentos em dobro), com parecer por escrito antes de qualquer pedido.
+- [Diagnóstico fiscal](https://gcfa.adv.br/diagnostico.html): diagnóstico de como a PJ paga imposto hoje (regime, créditos, passivos e certidões) e recuperação do que foi pago além do devido nos últimos cinco anos (base do IRPJ e da CSLL, anexo do Simples, retenções, pagamentos em dobro), com parecer por escrito antes de qualquer pedido.
 - [Reforma tributária](https://gcfa.adv.br/reforma-tributaria.html): acompanhamento da reforma tributária (IBS e CBS) de 2026 a 2033, com aviso por escrito a cada etapa que mexe na conta.
 
-## O escritório
+## Para empresas
 
-- [O escritório](https://gcfa.adv.br/escritorio.html): dados, endereço, sigilo, tratamento de dados e documentos para o cadastro de fornecedor.
+- [Para empresas](https://gcfa.adv.br/empresas.html): dados, endereço, sigilo, tratamento de dados e documentos para o cadastro de fornecedor.
 
 ## Insights
 

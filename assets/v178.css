@@ -662,3 +662,63 @@ html.topo-escondido{--colado:24px}
 
 /* v169: as três viram afirmações (respostas ao "Onde pesa"); frases mais longas, medida maior */
 .perguntas .perg-lista h3{max-width:26ch}
+
+/* v170: correção. Uma regra antiga (".cab::before{display:none}") escondia a faixa branca do topo. */
+.cab::before{display:block}
+
+/* ===== v171: rodapé como "foto de despedida" =====
+   No fim da página o rodapé ocupa a tela exata. No alto, só o topo estacionado
+   (logo, menu e Contato em branco) sobre o preto, sem nada atrás. Embaixo, a sigla
+   GCFA de ponta a ponta e uma linha fina em mono com os dados do escritório.
+   A sigla encolhe pela altura da tela, para nada subir até a faixa do topo. */
+.rodape{height:auto;min-height:100vh;min-height:100svh;padding-top:calc(var(--topo-h) + clamp(24px,4vh,56px))!important;padding-bottom:clamp(14px,2.2vh,24px)!important;justify-content:flex-end}
+.rodape .rodape-sigla{margin-top:auto;width:100%;height:auto;max-height:calc(100svh - var(--topo-h) - clamp(150px,22vh,230px));display:block}
+.rodape-info{margin-top:clamp(16px,2.4vh,28px);padding-top:12px;border-top:1px solid var(--rodape-fio);font:500 10.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--rodape-texto)}
+.rodape-info p,.rodape-info address{margin:0;font-style:normal;display:flex;flex-wrap:wrap;gap:0 0}
+.rodape-info span{display:inline}
+.rodape-info span+span::before{content:"·";margin:0 .8em;opacity:.6}
+.rodape-info a{color:inherit;text-decoration:none}
+.rodape-info a:hover{text-decoration:underline;text-underline-offset:3px}
+.rodape-info .rodape-aviso{opacity:.7;margin-top:4px}
+@media(max-width:700px){
+  .rodape-info{font-size:9.5px;line-height:1.55}
+  .rodape-info p,.rodape-info address{display:block}
+  .rodape-info span{display:block}
+  .rodape-info span+span::before{content:none}
+  .rodape-info p+address,.rodape-info address+p{margin-top:8px}
+}
+
+/* v172: sem a linha fina acima dos rótulos em cinza (pedido do Gabriel).
+   Os blocos sem fundo deixam de ter o fio no alto; quadros com fundo e listas internas seguem iguais. */
+.comp:not(.quadro),.comp.capa:not(.quadro),.divisor:not(.quadro),.divisor+.comp:not(.quadro){border-top-color:transparent!important}
+.coluna,.capa .coluna{border-top:0!important}
+
+/* ===== v176: rodapé preto com os dados numa ficha, em mono branco =====
+   Sem a sigla e sem título (a logo já está no topo estacionado). Só dados reais.
+   O preenchimento do alto (altura do topo + respiro) deixa a faixa vazia para o topo estacionar. */
+.rodape{justify-content:flex-end}
+.rodape a{color:inherit;text-decoration:none}
+.rodape a:hover{text-decoration:underline;text-underline-offset:3px}
+.rod-ficha{font:500 11px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.rod-ficha dl{margin:0}
+.rod-ficha dd{margin:0}
+.rod-aviso{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:clamp(24px,4vh,44px) 0 0;padding-top:12px;border-top:1px solid var(--rodape-fio);font:500 10.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+/* ficha: rótulos à esquerda e dados à direita; empilha no celular */
+.ficha{max-width:860px;border:1px solid rgba(255,255,255,.7)}
+.ficha-dados>div{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:1px solid rgba(255,255,255,.25)}
+.ficha-dados>div:last-child{border-bottom:0}
+.ficha-dados dt{padding:9px 18px;opacity:.6;border-right:1px solid rgba(255,255,255,.25)}
+.ficha-dados dd{padding:9px 18px}
+@media(max-width:620px){.ficha-dados>div{grid-template-columns:1fr}.ficha-dados dt{border-right:0;padding-bottom:0}.ficha-dados dd{padding-top:2px}}
+
+/* v177: cartão do IBS/CBS invertido, fundo preto e conteúdo branco (pedido do Gabriel).
+   Os outros cartões das siglas seguem nos tons pastel. */
+#ibs-cbs{background:#000!important;border-color:#000!important;color:#fff}
+#ibs-cbs .sigla-div,#ibs-cbs .sigla-div .barra{color:#fff}
+#ibs-cbs .div-txt{border-top-color:rgba(255,255,255,.35)}
+#ibs-cbs .div-txt .chapeu{color:#fff}
+#ibs-cbs .div-txt p:not(.chapeu){color:rgba(255,255,255,.82)}
+#ibs-cbs a{color:#fff}
+
+/* v178: números das três afirmações em Bodoni Moda 700, a mesma serifada das siglas (pedido do Gabriel). */
+.perguntas .perg-num{font-family:var(--sigla);font-weight:700;letter-spacing:-.02em;font-variant-numeric:lining-nums}

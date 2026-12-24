@@ -20,7 +20,7 @@
     }
     var capa=grupo('.capa .destaque>:not(.foto),.capa .coluna>h2,.capa .coluna>.frase,.capa .manchetes>li');
     var grupos=[
-      [document.getElementById('tres-perguntas'),grupo('#tres-perguntas>.comp-cab,#tres-perguntas .cols>*')],
+      [document.getElementById('tres-perguntas'),grupo('#tres-perguntas>.comp-cab,#tres-perguntas .cols>*,#tres-perguntas .perg-lista>li')],
       [document.getElementById('caminho'),grupo('#caminho>.comp-cab,#caminho .cols>*')],
       [document.getElementById('contato'),grupo('#contato>*')]
     ].filter(function(x){return x[0]});
@@ -161,4 +161,31 @@
   var t=document.querySelector('.cab-linha');if(!t)return;
   function mede(){document.documentElement.style.setProperty('--topo-h',t.offsetHeight+'px')}
   mede();window.addEventListener('resize',mede,{passive:true});window.addEventListener('load',mede);
+})();
+
+
+
+
+/* v167: topo branco que some ao rolar para baixo e volta ao rolar para cima.
+   Quando o rodapé preto chega ao topo, ele aparece sem fundo, em branco. */
+(function(){
+  var r=document.querySelector('.rodape'),t=document.querySelector('.cab-linha');if(!t)return;
+  var h=document.documentElement,pend=false;
+  function rolagem(){return window.scrollY||(document.scrollingElement&&document.scrollingElement.scrollTop)||document.body.scrollTop||0}
+  var ultimo=rolagem();
+  function marca(c,v){h.classList.toggle(c,v)}
+  function olha(){
+    pend=false;
+    var y=rolagem(),alt=t.offsetHeight;
+    var sobre=!!r&&r.getBoundingClientRect().top<=alt;
+    marca('topo-sobre-rodape',sobre);
+    if(h.classList.contains('menu-aberto')||y<=8||sobre){marca('topo-escondido',false)}
+    else if(y>ultimo+4&&y>alt){marca('topo-escondido',true)}
+    else if(y<ultimo-4){marca('topo-escondido',false)}
+    if(Math.abs(y-ultimo)>4)ultimo=y;
+  }
+  function pede(){if(!pend){pend=true;requestAnimationFrame(olha)}}
+  document.addEventListener('scroll',pede,{passive:true,capture:true});window.addEventListener('resize',pede,{passive:true});
+  t.addEventListener('focusin',function(){marca('topo-escondido',false)});
+  olha();
 })();

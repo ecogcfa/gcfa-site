@@ -611,3 +611,54 @@ html.js .topo{right:max(var(--m),calc((100% - var(--larg))/2))}
 @media (min-width:980px) and (min-height:700px){
   .capa #onde-pesa{position:sticky;top:calc(var(--topo-h) + 20px);align-self:start}
 }
+
+/* ===== v167: topo sempre com fundo branco, sem filtro de inversão =====
+   Decisão do Gabriel: fundo branco sempre (também no início da página), sumindo
+   ao descer e voltando ao subir, e sem o efeito "difference" (mais clean). Logo e menu em preto sobre o branco. Só quando o
+   rodapé preto chega ao topo, a faixa branca sai e logo e menu ficam em branco. */
+.cab-linha{mix-blend-mode:normal!important;color:#161616}
+.cab-linha a,.cab .menu a{color:#161616}
+.cab .marca img{filter:none}
+.cab .menu .menu-botao{background:#000;color:#fff!important}
+.menu-ponto{background:#161616}
+@media(max-width:860px){.menu-abre{color:#161616}}
+.cab::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--topo-h);z-index:38;background:#fff;border-bottom:1px solid #e6e6e0;pointer-events:none;transition:opacity .25s,border-color .25s}
+.cab-linha a,.cab .marca img,.cab .menu .menu-botao,.menu-ponto,.menu-abre{transition:color .25s,background-color .25s,filter .25s}
+/* sobre o rodapé preto */
+html.topo-sobre-rodape:not(.menu-aberto) .cab::before{opacity:0}
+html.topo-sobre-rodape:not(.menu-aberto) .cab-linha,html.topo-sobre-rodape:not(.menu-aberto) .cab-linha a,html.topo-sobre-rodape:not(.menu-aberto) .cab .menu a{color:#fff}
+html.topo-sobre-rodape:not(.menu-aberto) .cab .marca img{filter:invert(1)}
+html.topo-sobre-rodape:not(.menu-aberto) .cab .menu .menu-botao{background:#fff;color:#000!important}
+html.topo-sobre-rodape:not(.menu-aberto) .menu-ponto{background:#fff}
+html.topo-sobre-rodape:not(.menu-aberto) .menu-abre{color:#fff}
+@media (prefers-reduced-motion:reduce){.cab::before,.cab-linha a,.cab .marca img,.cab .menu .menu-botao,.menu-ponto,.menu-abre{transition:none}}
+/* o topo some ao rolar para baixo e volta ao rolar para cima (sempre com o fundo branco) */
+.cab-linha,.cab::before{transition:transform .35s cubic-bezier(.2,.75,.1,1),opacity .25s,border-color .25s}
+html.topo-escondido .cab-linha,html.topo-escondido .cab::before{transform:translateY(-110%)}
+@media (prefers-reduced-motion:reduce){.cab-linha,.cab::before{transition:none}}
+/* "Onde pesa" acompanha a rolagem: logo abaixo do topo quando ele aparece, perto do alto quando ele some */
+:root{--colado:calc(var(--topo-h) + 24px)}
+html.topo-escondido{--colado:24px}
+@media (min-width:980px){
+  .capa #onde-pesa{position:sticky;top:var(--colado);align-self:start;transition:top .35s cubic-bezier(.2,.75,.1,1)}
+}
+@media (prefers-reduced-motion:reduce){.capa #onde-pesa{transition:none}}
+
+/* ===== v168: três perguntas em formato editorial e siglas em sequência ===== */
+.perguntas .perg-lista{list-style:none;margin:clamp(20px,2.4vw,32px) 0 0;padding:0}
+.perguntas .perg-lista li{display:grid;grid-template-columns:1fr;gap:8px 0;padding:clamp(22px,2.6vw,36px) 0;border-top:1px solid #dcdcd6}
+.perguntas .perg-lista li:last-child{border-bottom:1px solid #dcdcd6}
+.perg-num{font:300 clamp(56px,7.5vw,128px)/.85 var(--sans);letter-spacing:-.04em;color:#161616}
+.perguntas .perg-lista h3{margin:0;font:500 clamp(24px,2.6vw,40px)/1.1 var(--sans);letter-spacing:-.025em;max-width:22ch}
+.perguntas .perg-lista p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:#333;max-width:52ch}
+@media(min-width:900px){
+  .perguntas .perg-lista li{grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);column-gap:var(--g);align-items:start}
+  .perguntas .perg-lista p{padding-top:.4em}
+}
+/* os quatro cartões das siglas, um atrás do outro */
+.siglas-seq{margin-top:clamp(24px,3vw,40px)}
+.siglas-seq>.divisor.quadro{margin-top:0}
+.siglas-seq>.divisor.quadro+.divisor.quadro{margin-top:clamp(10px,1.2vw,16px)}
+
+/* v169: as três viram afirmações (respostas ao "Onde pesa"); frases mais longas, medida maior */
+.perguntas .perg-lista h3{max-width:26ch}

@@ -102,3 +102,19 @@
   window.addEventListener('resize',function(){vai(atual)});
   if(atual){p.style.transition='none';vai(atual);p.offsetWidth;p.style.transition=''}
 })();
+
+// v157: menu do celular que desce do topo (abre e fecha pelo botão, por um link, pelo Esc ou tocando fora)
+(function(){
+  var b=document.querySelector('.menu-abre'),p=document.getElementById('menu-movel');if(!b||!p)return;
+  var h=document.documentElement;
+  function abre(sim){
+    h.classList.toggle('menu-aberto',sim);b.setAttribute('aria-expanded',sim?'true':'false');b.setAttribute('aria-label',sim?'Fechar o menu':'Abrir o menu');
+    if(sim){p.hidden=false;var a=p.querySelector('a');if(a)setTimeout(function(){a.focus({preventScroll:true})},120)}
+  }
+  b.addEventListener('click',function(){abre(!h.classList.contains('menu-aberto'))});
+  p.addEventListener('click',function(e){if(e.target.closest('a'))abre(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-aberto')){abre(false);b.focus()}});
+  document.addEventListener('click',function(e){if(h.classList.contains('menu-aberto')&&!p.contains(e.target)&&!b.contains(e.target))abre(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>860&&h.classList.contains('menu-aberto'))abre(false)});
+})();
+

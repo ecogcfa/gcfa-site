@@ -23,6 +23,7 @@ Toda versão do site passa por esta lista antes de ser entregue.
 9. **Conferência antes de entregar:** cada versão é comparada com esta lista, e o que não passou é dito.
 10. **OAB:** Provimento 205 como piso, sem preço, gratuidade, "especialista" ou promessa.
 11. **Onde atende:** "Sediados no Rio de Janeiro. Atendimento no Brasil todo." (decisão do Gabriel em 21/12). Nenhum texto, título, descrição ou dado estruturado sugere atendimento só no Rio.
+12. **Design suíço, sempre:** regra do Gabriel em 25/12/2026, nas palavras dele: "tem que ser swiss design duet, meu caro" / "never forget". Toda versão confere: grade clara e alinhamentos firmes; assimetria em vez de centralizar; Helvetica e hierarquia feita pela tipografia (tamanho e peso), não por enfeite; muito branco; nada de ornamento, sombra, textura ou efeito que não informe. As exceções que ele já aprovou (siglas e números em Bodoni) ficam, e qualquer nova exceção precisa do sim dele.
 
 ## Fase do site (23/12/2026)
 

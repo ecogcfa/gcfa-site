@@ -940,3 +940,15 @@ html.bw-d .botao-wpp:hover .b-seta svg+svg{transform:translateX(0)}
 
 /* v195: os três itens de "Quando alguém olha de perto" cerca de 30% mais altos, com mais respiro em cima e embaixo (pedido do Gabriel). */
 .perguntas .perg-lista li{padding:clamp(40px,4.8vw,72px) 0}
+
+/* v196: linhas inteiras clicáveis (pedido do Gabriel). O link da linha estica por cima dela toda; o foco do teclado contorna a linha. */
+.linha-clicavel{position:relative}
+.linha-clicavel a.estica::before{content:"";position:absolute;inset:0;z-index:1}
+.linha-clicavel a.estica{color:inherit}
+.linha-clicavel a.estica:focus-visible{outline:none}
+.linha-clicavel:has(a.estica:focus-visible){outline:2px solid currentColor;outline-offset:6px;border-radius:4px}
+@media (hover:hover){
+  .linha-clicavel:hover h3,.linha-clicavel:hover a.estica{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+}
+.manchetes.simples .linha-clicavel a.estica{text-decoration:none}
+@media (hover:hover){.manchetes.simples .linha-clicavel:hover a.estica{text-decoration:underline}}

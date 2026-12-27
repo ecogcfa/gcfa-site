@@ -25,6 +25,8 @@ Toda versão do site passa por esta lista antes de ser entregue.
 11. **Onde atende:** "Sediados no Rio de Janeiro. Atendimento no Brasil todo." (decisão do Gabriel em 21/12). Nenhum texto, título, descrição ou dado estruturado sugere atendimento só no Rio.
 12. **Design suíço, sempre:** regra do Gabriel em 25/12/2026, nas palavras dele: "tem que ser swiss design duet, meu caro" / "never forget". Toda versão confere: grade clara e alinhamentos firmes; assimetria em vez de centralizar; Helvetica e hierarquia feita pela tipografia (tamanho e peso), não por enfeite; muito branco; nada de ornamento, sombra, textura ou efeito que não informe. As exceções que ele já aprovou (siglas e números em Bodoni; o cursor asterisco que gira, porque, nas palavras dele em 25/12, "eu gosto do cursor que gira") ficam, e qualquer nova exceção precisa do sim dele.
 
+13. **Links com seta à direita:** regra do Gabriel em 27/12/2026, nas palavras dele: "Deixar isso como regra". Todo link no estilo texto, seta e sublinhado (classe `seta`) fica alinhado à direita no bloco a que pertence, em todas as páginas. Ao lado de um botão, ele vai para a ponta direita da mesma linha; no meio de um parágrafo, desce para uma linha própria, à direita.
+
 ## Fase do site (23/12/2026)
 
 A v145 é o protótipo lo-fi do site, aprovado pelo Gabriel em 23/12/2026. Até a v180, a meta é transformar esse protótipo numa versão high-end, seguindo esta linha ou outra estética, sempre minimalista. Nas palavras dele: "essa é a nossa versão de protótipo Lo-Fi... Até 180 a gente vai pensar formas de... transformar disso para uma versão high-end. Ou seguindo essa linha, ou uma estética diferente. Mas, claro, eu continuo apoiando o minimalismo."

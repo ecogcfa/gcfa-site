@@ -1004,34 +1004,34 @@ a,.seta,.linha-clicavel h3{text-decoration-thickness:2px!important;text-underlin
    Ao passar o mouse, uma cópia do botão sobe de baixo e toma o lugar do atual; o fundo sobe junto,
    do preto ao verde da GCFA, e o texto vai de branco a preto, com contraste alto nos dois estados.
    Vale para o "Contato" do menu e para "Enviar pelo WhatsApp". No toque (celular) não há hover: fica o estado preto. */
-.sobe{position:relative;overflow:hidden;isolation:isolate}
-.sobe::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--verde);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.cta-sobe{position:relative;overflow:hidden;isolation:isolate}
+.cta-sobe::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--verde);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .rola{position:relative;display:inline-flex;overflow:hidden;vertical-align:top;padding:.12em 0;margin:-.12em 0}
 .rola>span{display:inline-flex;align-items:center;gap:14px;transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .rola>span+span{position:absolute;left:0;top:.12em;transform:translateY(160%)}
 .rola svg{width:18px;height:18px;flex:none}
-.botao.botao-wpp.sobe{padding:0 20px 0 22px;transition:color .45s cubic-bezier(.7,0,.2,1),box-shadow .3s}
-.cab .menu .menu-botao.sobe{transition:color .45s cubic-bezier(.7,0,.2,1)}
-.cab .menu .menu-botao.sobe:hover{transform:none}
+.botao.botao-wpp.cta-sobe{padding:0 20px 0 22px;transition:color .45s cubic-bezier(.7,0,.2,1),box-shadow .3s}
+.cab .menu .menu-botao.cta-sobe{transition:color .45s cubic-bezier(.7,0,.2,1)}
+.cab .menu .menu-botao.cta-sobe:hover{transform:none}
 @media (hover:hover){
-  .sobe:hover::before{transform:translateY(0)}
-  .botao.botao-wpp.sobe:hover,.cab .menu .menu-botao.sobe:hover{color:#111!important}
-  .botao.botao-wpp.sobe:hover{border-color:#111}
-  .sobe:hover .rola>span:first-child{transform:translateY(-160%)}
-  .sobe:hover .rola>span+span{transform:translateY(0)}
+  .cta-sobe:hover::before{transform:translateY(0)}
+  .botao.botao-wpp.cta-sobe:hover,.cab .menu .menu-botao.cta-sobe:hover{color:#111!important}
+  .botao.botao-wpp.cta-sobe:hover{border-color:#111}
+  .cta-sobe:hover .rola>span:first-child{transform:translateY(-160%)}
+  .cta-sobe:hover .rola>span+span{transform:translateY(0)}
 }
 /* sobre o rodapé o botão do menu já é branco; o verde sobe do mesmo jeito */
-html.topo-sobre-rodape:not(.menu-aberto) .cab .menu .menu-botao.sobe::before{background:var(--verde)}
-.sobe:focus-visible::before{transform:translateY(0)}
-.sobe:focus-visible{color:#111!important}
-.sobe:focus-visible .rola>span:first-child{transform:translateY(-160%)}
-.sobe:focus-visible .rola>span+span{transform:translateY(0)}
+html.topo-sobre-rodape:not(.menu-aberto) .cab .menu .menu-botao.cta-sobe::before{background:var(--verde)}
+.cta-sobe:focus-visible::before{transform:translateY(0)}
+.cta-sobe:focus-visible{color:#111!important}
+.cta-sobe:focus-visible .rola>span:first-child{transform:translateY(-160%)}
+.cta-sobe:focus-visible .rola>span+span{transform:translateY(0)}
 @media (prefers-reduced-motion:reduce){
-  .sobe::before,.rola>span{transition:none}
+  .cta-sobe::before,.rola>span{transition:none}
   .rola>span+span{display:none}
-  .sobe:hover .rola>span:first-child,.sobe:focus-visible .rola>span:first-child{transform:none}
+  .cta-sobe:hover .rola>span:first-child,.cta-sobe:focus-visible .rola>span:first-child{transform:none}
 }
-@media (max-width:500px){.acoes .botao-wpp.sobe{justify-content:center}}
+@media (max-width:500px){.acoes .botao-wpp.cta-sobe{justify-content:center}}
 
 /* ===== v204: Insights como índice (versão A) =====
    Uma linha por artigo, fio fino entre elas, número em Bodoni. Ao passar o mouse, a foto colorida
@@ -1085,3 +1085,5 @@ html.topo-sobre-rodape:not(.menu-aberto) .cab .menu .menu-botao.sobe::before{bac
   .ins-a .ia-foto{grid-column:2;grid-row:1/4}
   .ins-a .ia-tema,.ins-a .ia-txt,.ins-a .ia-estado{grid-column:1}
 }
+
+/* v208: correção. A classe "sobe" da v203 já era usada pela animação de entrada (slide up) do site; os botões passam a usar "cta-sobe". */

@@ -999,3 +999,89 @@ a,.seta,.linha-clicavel h3{text-decoration-thickness:2px!important;text-underlin
 .perguntas.v-a .perg-num{font:500 14px/1 var(--sans)!important;letter-spacing:0!important;color:#8a8a84}
 .perguntas.v-a .perg-lista h3{font-size:clamp(20px,1.7vw,26px);line-height:1.15;letter-spacing:-.02em}
 .perguntas.v-a .perg-lista p{font-size:15px;line-height:1.5}
+
+/* ===== v203: botões de contato com a mesma animação do botão de voltar ao topo (pedido do Gabriel) =====
+   Ao passar o mouse, uma cópia do botão sobe de baixo e toma o lugar do atual; o fundo sobe junto,
+   do preto ao verde da GCFA, e o texto vai de branco a preto, com contraste alto nos dois estados.
+   Vale para o "Contato" do menu e para "Enviar pelo WhatsApp". No toque (celular) não há hover: fica o estado preto. */
+.sobe{position:relative;overflow:hidden;isolation:isolate}
+.sobe::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--verde);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.rola{position:relative;display:inline-flex;overflow:hidden;vertical-align:top;padding:.12em 0;margin:-.12em 0}
+.rola>span{display:inline-flex;align-items:center;gap:14px;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.rola>span+span{position:absolute;left:0;top:.12em;transform:translateY(160%)}
+.rola svg{width:18px;height:18px;flex:none}
+.botao.botao-wpp.sobe{padding:0 20px 0 22px;transition:color .45s cubic-bezier(.7,0,.2,1),box-shadow .3s}
+.cab .menu .menu-botao.sobe{transition:color .45s cubic-bezier(.7,0,.2,1)}
+.cab .menu .menu-botao.sobe:hover{transform:none}
+@media (hover:hover){
+  .sobe:hover::before{transform:translateY(0)}
+  .botao.botao-wpp.sobe:hover,.cab .menu .menu-botao.sobe:hover{color:#111!important}
+  .botao.botao-wpp.sobe:hover{border-color:#111}
+  .sobe:hover .rola>span:first-child{transform:translateY(-160%)}
+  .sobe:hover .rola>span+span{transform:translateY(0)}
+}
+/* sobre o rodapé o botão do menu já é branco; o verde sobe do mesmo jeito */
+html.topo-sobre-rodape:not(.menu-aberto) .cab .menu .menu-botao.sobe::before{background:var(--verde)}
+.sobe:focus-visible::before{transform:translateY(0)}
+.sobe:focus-visible{color:#111!important}
+.sobe:focus-visible .rola>span:first-child{transform:translateY(-160%)}
+.sobe:focus-visible .rola>span+span{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  .sobe::before,.rola>span{transition:none}
+  .rola>span+span{display:none}
+  .sobe:hover .rola>span:first-child,.sobe:focus-visible .rola>span:first-child{transform:none}
+}
+@media (max-width:500px){.acoes .botao-wpp.sobe{justify-content:center}}
+
+/* ===== v204: Insights como índice (versão A) =====
+   Uma linha por artigo, fio fino entre elas, número em Bodoni. Ao passar o mouse, a foto colorida
+   do artigo aparece à direita da linha, saindo de baixo para cima. No celular, a foto fica pequena ao lado. */
+.ins-a .ia-lista{list-style:none;margin:0;padding:0;border-top:1px solid #1a1a1a}
+.ins-a .ia-lista li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:20px 0 22px;border-bottom:1px solid #dcdcd6}
+.ins-a .ia-num{grid-row:1/4;font:700 clamp(30px,3vw,44px)/1 "Bodoni Moda",var(--sigla),serif;letter-spacing:-.02em}
+.ins-a .ia-tema,.ins-a .ia-estado{margin:0;font:500 14px/1.3 var(--sans);color:var(--etiqueta,#6b6b66)}
+.ins-a .ia-txt h3{margin:0 0 6px;font:500 clamp(21px,2.1vw,30px)/1.12 var(--sans);letter-spacing:-.025em}
+.ins-a .ia-txt p{margin:0;font-size:15px;color:#444}
+.ins-a .ia-foto{display:none;margin:0}
+@media (min-width:900px){
+  .ins-a .ia-lista li{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:baseline;padding:clamp(26px,2.6vw,38px) 0}
+  .ins-a .ia-num{grid-row:auto;grid-column:1/2}
+  .ins-a .ia-tema{grid-column:2/4}
+  .ins-a .ia-txt{grid-column:4/9}
+  .ins-a .ia-estado{grid-column:11/13;text-align:right}
+  .ins-a .ia-foto{display:block;position:absolute;right:16.6%;top:50%;width:clamp(200px,18vw,260px);aspect-ratio:4/3;overflow:hidden;border-radius:var(--raio-m,10px);z-index:2;pointer-events:none;
+    clip-path:inset(100% 0 0 0);transform:translateY(-40%);transition:clip-path .55s cubic-bezier(.7,0,.2,1),transform .55s cubic-bezier(.7,0,.2,1)}
+  .ins-a .ia-foto img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12);transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+  .ins-a .ia-txt h3{transition:transform .45s cubic-bezier(.7,0,.2,1)}
+}
+@media (min-width:900px) and (hover:hover){
+  .ins-a .ia-lista li:hover .ia-foto{clip-path:inset(0 0 0 0);transform:translateY(-50%)}
+  .ins-a .ia-lista li:hover .ia-foto img{transform:scale(1)}
+  .ins-a .ia-lista li:hover .ia-txt h3{transform:translateX(10px)}
+  .ins-a .ia-lista:hover li:not(:hover){color:#9a9a94}
+  .ins-a .ia-lista:hover li:not(:hover) .ia-txt p{color:#b4b4ae}
+  .ins-a .ia-lista li{transition:color .35s}
+}
+@media (max-width:899px){
+  .ins-a .ia-lista li{grid-template-columns:56px minmax(0,1fr) 84px}
+  .ins-a .ia-foto{display:block;grid-column:3;grid-row:1/4;align-self:start;aspect-ratio:1;overflow:hidden;border-radius:8px}
+  .ins-a .ia-foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .ins-a .ia-tema,.ins-a .ia-txt,.ins-a .ia-estado{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){.ins-a .ia-foto,.ins-a .ia-foto img,.ins-a .ia-txt h3{transition:opacity .2s!important}}
+
+/* ===== v207: índice dos Insights sem numeração (pedido do Gabriel: com 80 artigos o número só cresce e não diz nada).
+   A primeira coluna passa a ser o tema do artigo, que ajuda a ler a lista; o título ganha mais largura. */
+.ins-a .ia-lista li{grid-template-columns:minmax(0,1fr)}
+.ins-a .ia-tema,.ins-a .ia-txt,.ins-a .ia-estado{grid-column:auto}
+@media (min-width:900px){
+  .ins-a .ia-lista li{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .ins-a .ia-tema{grid-column:1/3}
+  .ins-a .ia-txt{grid-column:3/9}
+  .ins-a .ia-estado{grid-column:11/13}
+}
+@media (max-width:899px){
+  .ins-a .ia-lista li{grid-template-columns:minmax(0,1fr) 84px}
+  .ins-a .ia-foto{grid-column:2;grid-row:1/4}
+  .ins-a .ia-tema,.ins-a .ia-txt,.ins-a .ia-estado{grid-column:1}
+}

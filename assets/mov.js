@@ -199,3 +199,16 @@
 })();
 
 /* v193: botão do WhatsApp fixo na versão B, seta que desliza (escolha do Gabriel). */
+
+/* v206: Insights como capa e sumário. Passar o mouse, focar ou tocar num título troca a capa; os botões filtram por tema. */
+(function(){
+  var s=document.querySelector('.ins-c');if(!s)return;
+  var itens=[].slice.call(s.querySelectorAll('.ic-lista li')),imgs=[].slice.call(s.querySelectorAll('.ic-capa img')),nums=[].slice.call(s.querySelectorAll('.ic-grande span'));
+  function mostra(i){itens.forEach(function(li){var on=li.dataset.i==i;li.classList.toggle('atual',on);li.querySelector('button').setAttribute('aria-pressed',on?'true':'false')});
+    imgs.forEach(function(m){m.classList.toggle('ve',m.dataset.i==i)});nums.forEach(function(n){n.classList.toggle('ve',n.dataset.i==i)})}
+  itens.forEach(function(li){var b=li.querySelector('button');
+    li.addEventListener('mouseenter',function(){mostra(li.dataset.i)});b.addEventListener('focus',function(){mostra(li.dataset.i)});b.addEventListener('click',function(){mostra(li.dataset.i)})});
+  [].slice.call(s.querySelectorAll('.ic-filtros button')).forEach(function(f,_,todos){f.addEventListener('click',function(){
+    todos.forEach(function(x){x.setAttribute('aria-pressed',x===f?'true':'false')});var t=f.dataset.f,prim=null;
+    itens.forEach(function(li){var ok=t==='todos'||li.dataset.tema===t;li.hidden=!ok;if(ok&&prim===null)prim=li.dataset.i});if(prim!==null)mostra(prim)})});
+})();

@@ -985,3 +985,17 @@ a,.seta,.linha-clicavel h3{text-decoration-thickness:2px!important;text-underlin
 
 /* v199: seção "Quem faz a clínica" retirada da home (pedido do Gabriel); o bloco do meio volta a ter duas colunas. */
 @media (min-width:1100px){.meio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* ===== v200: seção 2 ("Quando alguém olha de perto"), versão A: continua a capa =====
+   Mesma linguagem da coluna "Onde pesa": número pequeno em cinza, título em Helvetica, fio fino em cima, três colunas iguais. */
+
+/* base comum das três versões novas da seção 2: três colunas no computador, uma embaixo da outra no celular */
+.perguntas.v-a .perg-lista{display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(20px,2.4vw,32px)}
+.perguntas.v-a .perg-lista li,.perguntas.v-a .perg-lista li:last-child{display:flex;flex-direction:column;gap:12px;grid-template-columns:none;border-bottom:0}
+.perguntas.v-a .perg-lista h3{max-width:none;font-weight:500}
+.perguntas.v-a .perg-lista p{padding-top:0;max-width:none}
+@media (min-width:900px){.perguntas.v-a .perg-lista{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g)}}
+.perguntas.v-a .perg-lista li,.perguntas.v-a .perg-lista li:last-child{padding:16px 0 28px;border-top:1px solid #dcdcd6}
+.perguntas.v-a .perg-num{font:500 14px/1 var(--sans)!important;letter-spacing:0!important;color:#8a8a84}
+.perguntas.v-a .perg-lista h3{font-size:clamp(20px,1.7vw,26px);line-height:1.15;letter-spacing:-.02em}
+.perguntas.v-a .perg-lista p{font-size:15px;line-height:1.5}

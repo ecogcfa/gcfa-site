@@ -1087,3 +1087,41 @@ html.topo-sobre-rodape:not(.menu-aberto) .cab .menu .menu-botao.cta-sobe::before
 }
 
 /* v208: correção. A classe "sobe" da v203 já era usada pela animação de entrada (slide up) do site; os botões passam a usar "cta-sobe". */
+
+/* ===== v209: rodapé branco, o site todo branco (pedido do Gabriel: "Vamos fazer o site todo branco") =====
+   O rodapé deixa de ocupar a tela inteira em preto. Fica no branco do site, separado por um fio preto,
+   com a ficha em fios finos e o texto em preto. O topo não troca mais de cor ao chegar nele. */
+:root{--rodape-fundo:#fff;--rodape-texto:#111;--rodape-sigla:#111;--rodape-fio:#dcdcd6}
+.rodape{min-height:0!important;height:auto!important;background:#fff!important;color:#111!important;border-top:1px solid #1a1a1a;
+  padding-top:clamp(32px,4vw,56px)!important;padding-bottom:clamp(20px,2.4vw,32px)!important;margin-top:clamp(56px,8vw,120px)!important}
+.ficha{border:1px solid #1a1a1a}
+.ficha-dados>div{border-bottom:1px solid #dcdcd6}
+.ficha-dados dt{border-right:1px solid #dcdcd6;opacity:1;color:var(--etiqueta,#6b6b66)}
+.rod-aviso{opacity:1;color:var(--etiqueta,#6b6b66);border-top-color:#dcdcd6}
+.rodape a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+html.topo-sobre-rodape .topo{background:rgba(255,255,255,.82);box-shadow:none}
+
+/* v210–v212: o link do item 03 de "Quando alguém olha de perto" fica sozinho embaixo do texto,
+   como "Ver o diagnóstico completo" (pedido do Gabriel). A linha inteira continua clicável. */
+.perguntas .perg-lista .perg-link{margin:auto 0 0;padding-top:clamp(20px,2.4vw,32px)}
+
+/* rodapé: base comum às três versões, sobre o branco do site */
+.rodape.rod-a,.rodape.rod-b,.rodape.rod-c{display:block;border-top:1px solid #1a1a1a;font:400 15px/1.5 var(--sans);text-transform:none;letter-spacing:0}
+.rodape .rod-aviso{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:clamp(20px,3vw,32px) 0 0;padding-top:12px;border-top:1px solid #dcdcd6;font:400 13px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:var(--etiqueta,#6b6b66);opacity:1}
+
+/* ===== v212: rodapé C, "índice do site" =====
+   O rodapé vira o sumário da casa: as cinco páginas em letra grande, uma por linha, com o mesmo movimento
+   dos botões de contato (o verde sobe, o texto troca). Embaixo, os dados em três colunas e "Voltar ao topo". */
+.rod-c .rc-indice{display:flex;flex-direction:column;border-top:0}
+.rod-c .rc-indice a{display:block;padding:clamp(10px,1.2vw,16px) 0;border-bottom:1px solid #dcdcd6;font:500 clamp(30px,5vw,72px)/1.02 var(--sans);letter-spacing:-.04em;color:#111;text-decoration:none!important;transition:color .45s cubic-bezier(.7,0,.2,1)}
+.rod-c .rc-indice .rola{display:flex;width:100%;padding:.06em 0;margin:-.06em 0}
+.rod-c .rc-indice .rola>span{display:flex;width:100%;justify-content:space-between;align-items:center}
+.rod-c .rc-indice .rola svg{width:.6em;height:.6em}
+.rod-c .rc-indice a[aria-current]{color:#9a9a94}
+.rod-c .rc-indice a.cta-sobe::before{background:var(--verde)}
+@media (hover:hover){.rod-c .rc-indice a:hover{color:#111}}
+.rod-c .rc-base{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:clamp(28px,3.4vw,48px)}
+.rod-c .rc-rot{margin:0 0 8px;font-size:13px;color:var(--etiqueta,#6b6b66)}
+.rod-c .rc-base p,.rod-c .rc-base address{margin:0 0 6px;font-style:normal;max-width:38ch}
+.rod-c .rc-topo{font-weight:500;color:#111}
+@media (min-width:760px){.rod-c .rc-base{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g)}}

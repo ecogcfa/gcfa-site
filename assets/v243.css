@@ -1292,10 +1292,9 @@ html,body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!i
 /* ===== v240 (prévia): título e subtítulo antes da foto grande (pedido do Gabriel em 28/12) =====
    v242: o título vale sozinho e fala do leitor; a foto é que ilustra o título, nunca o contrário (regra do Gabriel). */
 .abre-foto{margin-top:clamp(88px,9vw,144px)}
-.abre-foto h2{margin:0;font:500 clamp(40px,7.4vw,112px)/.98 var(--sans);letter-spacing:-.045em;color:#111}
-.abre-foto p{margin:clamp(10px,1.2vw,18px) 0 0;font:400 clamp(19px,2vw,28px)/1.3 var(--sans);letter-spacing:-.015em;color:#6b6b66}
+.abre-foto .abre-tit{margin:12px 0 0;font:500 clamp(32px,3.7vw,52px)/1.05 var(--sans);letter-spacing:-.035em;color:#161616;max-width:20ch;text-wrap:balance}
+.abre-foto .abre-sub{margin:clamp(12px,1.2vw,16px) 0 0;font:400 clamp(17px,1.5vw,20px)/1.4 var(--sans);color:#3a3a3a}
 .abre-foto+.foto-larga{margin-top:clamp(28px,3.4vw,52px)!important}
-@media (max-width:700px){.abre-foto h2{font-size:min(11.4vw,64px)}}
 
 /* ===== v241 (prévia): a mensagem do Contato vai de uma ponta a outra do bloco (pedido do Gabriel em 28/12) =====
    Sai o "Você / pelo WhatsApp". O botão alinha com a borda esquerda da mensagem e o e-mail, com a direita. */
@@ -1304,5 +1303,4 @@ html,body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!i
 #contato .msg-b blockquote p{max-width:none}
 #contato .msg+.acoes{margin-top:16px;justify-content:space-between;gap:16px}
 
-.abre-foto h2{text-wrap:balance}
-@media (max-width:700px){.abre-foto h2{font-size:min(14vw,76px);line-height:.96}}
+/* v243: o título da foto grande segue o padrão do site: etiqueta cinza, título e linha de apoio, num corpo menor que o da capa. */

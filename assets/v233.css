@@ -1226,3 +1226,23 @@ p:has(> .seta:only-child){text-align:right}
   .perguntas.v-tela .perg-lista h3{font-size:clamp(30px,8.4vw,40px)!important}
 }
 .ins-a .ia-lista{border-top:0}
+
+/* ===== v233: dois botões em pílula na capa, no celular e no computador (pedido do Gabriel em 28/12) =====
+   Base: o botão Contato do menu (cta-sobe). "Marcar uma conversa" em preto, a ação principal; "Explorar" em azul.
+   No hover, a cor de um sobe por dentro do outro: o preto recebe o azul e o azul recebe o preto.
+   O texto rola como no menu, e a seta do Explorar desce, na direção para onde o clique leva. */
+:root{--azul:#BFDDF5}
+.destaque{position:relative}
+.ancora-explorar{position:absolute;bottom:0;left:0;width:1px;height:1px;scroll-margin-top:8px}
+.destaque .acoes-capa{display:flex;flex-wrap:nowrap;gap:10px;margin-top:clamp(20px,2vw,26px)}
+.pilula{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:500 16px/1.2 var(--sans);letter-spacing:-.01em;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:color .45s cubic-bezier(.7,0,.2,1),transform .2s ease}
+.pilula .rola>span{gap:8px}
+.pilula-preta{background:#000;color:#fff}
+.pilula-preta::before{background:var(--azul)}
+.pilula-azul{background:var(--azul);color:#111}
+.pilula-azul::before{background:#000}
+.pilula-azul:focus-visible{color:#fff!important}
+.pilula:active{transform:scale(.97)}
+@media (hover:hover){.pilula-preta:hover{color:#111}.pilula-azul:hover{color:#fff}}
+@media (max-width:359px){.pilula{padding:0 15px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.pilula{transition:none}.pilula:active{transform:none}}

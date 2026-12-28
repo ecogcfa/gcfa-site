@@ -1258,3 +1258,17 @@ p:has(> .seta:only-child){text-align:right}
 .foto,.ia-foto{background:var(--azul)}
 .foto::before,.ia-foto::before{display:none}
 #contato .msg-b blockquote{background:var(--azul)!important}
+
+/* ===== v235 (prévia): tensão entre "Você sabia?" e "O que você recebe" no celular (pedido do Gabriel em 28/12) =====
+   Fundo branco nas duas. O contraste vem da escala: na primeira, o título ocupa a largura da tela e a lista fica quieta;
+   na segunda, o título fica quieto e os números 1, 2 e 3 crescem. Entre elas, uma pausa maior de branco. */
+@media (max-width:979px){
+  .capa #onde-pesa .frase{font-size:clamp(50px,16.6vw,132px);line-height:.95;letter-spacing:-.055em;margin:14px 0 clamp(36px,11vw,72px) -.04em;white-space:nowrap}
+  .capa #onde-pesa .manchetes li{padding:20px 0}
+  .capa+.meio{margin-top:clamp(104px,32vw,200px)!important}
+  #recebe .folha{padding-left:0;padding-right:0}
+  #recebe .folha-partes{gap:0;margin-top:0}
+  #recebe .folha-partes li{grid-template-columns:32% minmax(0,1fr);column-gap:0;align-items:start;padding:28px 0 36px}
+  #recebe .folha-partes li+li{border-top:1px solid #ebebe6}
+  #recebe .fp-n{font:500 clamp(84px,25vw,180px)/.76 var(--sans);letter-spacing:-.06em;color:#111}
+}

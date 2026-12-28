@@ -1260,17 +1260,15 @@ p:has(> .seta:only-child){text-align:right}
 #contato .msg-b blockquote{background:var(--azul)!important}
 
 /* ===== v235 (prévia): tensão entre "Você sabia?" e "O que você recebe" no celular (pedido do Gabriel em 28/12) =====
-   Fundo branco nas duas. O contraste vem da escala: na primeira, o título ocupa a largura da tela e a lista fica quieta;
-   na segunda, o título fica quieto e os números 1, 2 e 3 crescem. Entre elas, uma pausa maior de branco. */
+   Fundo branco nas duas. O título da primeira ocupa a largura da tela; a segunda vem depois da foto grande, em duas colunas. */
 @media (max-width:979px){
   .capa #onde-pesa .frase{font-size:clamp(50px,16.6vw,132px);line-height:.95;letter-spacing:-.055em;margin:14px 0 clamp(36px,11vw,72px) -.04em;white-space:nowrap}
   .capa #onde-pesa .manchetes li{padding:20px 0}
-  .capa+.meio{margin-top:clamp(104px,32vw,200px)!important}
   #recebe .folha{padding-left:0;padding-right:0}
   #recebe .folha-partes{gap:0;margin-top:0}
-  #recebe .folha-partes li{grid-template-columns:32% minmax(0,1fr);column-gap:0;align-items:start;padding:28px 0 36px}
+  #recebe .folha-partes li{padding:22px 0 26px}
   #recebe .folha-partes li+li{border-top:1px solid #ebebe6}
-  #recebe .fp-n{font:500 clamp(84px,25vw,180px)/.76 var(--sans);letter-spacing:-.06em;color:#111}
+  #recebe .folha-partes li>div{display:grid;grid-template-columns:36% minmax(0,1fr);column-gap:16px}
 }
 
 /* ===== v236 (prévia): foto grande entre "Você sabia?" e "O que você recebe" (sugestão do Gabriel em 28/12) =====
@@ -1279,3 +1277,6 @@ p:has(> .seta:only-child){text-align:right}
 .foto-larga img{display:block;width:100%;height:min(78svh,52vw);object-fit:cover;object-position:center 24%;border-radius:0}
 .foto-larga+.meio{margin-top:clamp(40px,4.5vw,72px)!important}
 @media (max-width:979px){.foto-larga img{height:auto;aspect-ratio:1/1;object-position:62% 30%}}
+
+/* v236: sem numeração (regra 14 do GUARDRAILS). Só "Como começa", no diagnóstico, tem passos numerados. */
+.folha-partes li{display:block}

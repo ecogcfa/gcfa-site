@@ -1276,3 +1276,7 @@ p:has(> .seta:only-child){text-align:right}
 
 /* v236: sem numeração (regra 14 do GUARDRAILS). Só "Como começa", no diagnóstico, tem passos numerados. */
 .folha-partes li{display:block}
+
+/* v237: a foto larga do diagnóstico herdava um respiro interno das seções, e o fundo aparecia como faixa acima e abaixo dela. */
+.comp.faixa-foto.foto{padding-top:0!important;padding-bottom:0!important}
+.faixa-foto.foto img{display:block}

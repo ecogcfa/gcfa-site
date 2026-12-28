@@ -29,6 +29,8 @@ Toda versão do site passa por esta lista antes de ser entregue.
 
 14. **Numeração só em um lugar:** regra do Gabriel em 28/12/2026, nas palavras dele: "isso só vai acontecer uma vez em todo o site". A sequência 1, 2, 3 existe apenas em "Como começa", na página do diagnóstico, onde os passos têm ordem. Nenhuma outra seção usa número de ordem, contador ("1 de 3") ou 01, 02, 03. Números que são dado (3,65%, 5 anos) continuam.
 
+15. **Botões em par, a marca da GCFA:** decisão do Gabriel em 28/12/2026, nas palavras dele: "essa vai ser a nossa marca". Dois botões lado a lado ficam alinhados à esquerda, com 8px entre eles (variável `--par`), no celular e no computador.
+
 ## Fase do site (23/12/2026)
 
 A v145 é o protótipo lo-fi do site, aprovado pelo Gabriel em 23/12/2026. Até a v180, a meta é transformar esse protótipo numa versão high-end, seguindo esta linha ou outra estética, sempre minimalista. Nas palavras dele: "essa é a nossa versão de protótipo Lo-Fi... Até 180 a gente vai pensar formas de... transformar disso para uma versão high-end. Ou seguindo essa linha, ou uma estética diferente. Mas, claro, eu continuo apoiando o minimalismo."

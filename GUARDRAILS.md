@@ -29,7 +29,7 @@ Toda versão do site passa por esta lista antes de ser entregue.
 
 14. **Numeração só em um lugar:** regra do Gabriel em 28/12/2026, nas palavras dele: "isso só vai acontecer uma vez em todo o site". A sequência 1, 2, 3 existe apenas em "Como começa", na página do diagnóstico, onde os passos têm ordem. Nenhuma outra seção usa número de ordem, contador ("1 de 3") ou 01, 02, 03. Números que são dado (3,65%, 5 anos) continuam.
 
-15. **Botões em par, a marca da GCFA:** decisão do Gabriel em 28/12/2026, nas palavras dele: "essa vai ser a nossa marca". Dois botões lado a lado ficam alinhados à esquerda, com 8px entre eles (variável `--par`), no celular e no computador.
+15. **Explorar e Marcar uma conversa, a nossa marca:** decisão do Gabriel em 28/12/2026, nas palavras dele: "nossa marca nesses dois queridos". Os dois botões da capa ficam lado a lado, alinhados à esquerda, com 8px entre eles (variável `--par`), no celular e no computador. A regra vale só para esses dois.
 
 ## Fase do site (23/12/2026)
 

@@ -1281,5 +1281,5 @@ p:has(> .seta:only-child){text-align:right}
 .comp.faixa-foto.foto{padding-top:0!important;padding-bottom:0!important}
 .faixa-foto.foto img{display:block}
 
-/* v238: a marca da GCFA nos botões em par: 8px entre eles (eram 10), alinhados à esquerda (pedido do Gabriel em 28/12). */
+/* v238: a nossa marca nos dois botões da capa: 8px entre eles (eram 10), alinhados à esquerda (pedido do Gabriel em 28/12). */
 :root{--par:8px}

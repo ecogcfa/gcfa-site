@@ -1198,3 +1198,31 @@ p:has(> .seta:only-child){text-align:right}
 #contato .msg-b figcaption{display:flex;gap:8px;font:500 12px/1.3 var(--sans);color:#8a8a84;margin-bottom:8px}
 #contato .msg-b blockquote{margin:0;padding:14px 18px!important;border:0!important;background:#DCEBE5!important;border-radius:18px 18px 4px 18px!important;max-width:min(36ch,92%)}
 #contato .msg-b blockquote p{margin:0!important;font-size:16px!important;line-height:1.45;color:#111!important}
+
+/* ===== v229: links com seta em cinza e semibold, pretos ao passar o mouse (pedido do Gabriel em 27/12) =====
+   O cinza #6b6b66 dá contraste de 5,3 para 1 sobre o branco, acima do mínimo de leitura (4,5).
+   O sublinhado acompanha a cor. No celular, onde não há mouse, o link fica cinza e escurece no toque e no foco do teclado.
+   O índice do rodapé não muda. */
+.seta{font-weight:600!important;color:#6b6b66!important;text-decoration-color:currentColor;transition:color .25s ease}
+.seta:hover,.seta:focus-visible,.seta:active{color:#111!important}
+.linha-clicavel:hover .seta{color:#111!important}
+/* v229: a home fica com um único link para o diagnóstico, em "O que você recebe" (decisão do Gabriel: "tira os extras e deixa pra depois"). */
+
+/* v230: links com seta um nível mais leves, de semibold (600) para medium (500), pedido do Gabriel: "semibold ficou espesso demais".
+   Onde a fonte do aparelho não tem o peso 500 (Arial no Windows), o link aparece no peso normal. */
+.seta{font-weight:500!important}
+
+/* v231: a sequência dos cartões das siglas ganha etiqueta e título, no padrão das outras seções (pedido do Gabriel).
+   "Tributação na saúde" é o rótulo de categoria e a palavra de busca; o título diz o que os cartões mostram. */
+.siglas-cab{margin-bottom:0}
+.siglas-cab .comp-cab{margin-bottom:0}
+.siglas-cab+.siglas-seq{margin-top:clamp(20px,2.4vw,32px)}
+
+/* ===== v232: ajustes do Gabriel sobre a v231 =====
+   1. "Quando alguém olha de perto" no celular: cada item deixa de ocupar quase a tela toda; fica a escala da frase, com menos vazio.
+   2. Insights: sai o link "Ver todos" e o fio logo abaixo do cabeçalho; os itens seguem com os fios entre eles. */
+@media (max-width:899px){
+  .perguntas.v-tela .perg-lista li,.perguntas.v-tela .perg-lista li:last-child{min-height:0;justify-content:flex-start;gap:14px;padding:22px 0 32px!important}
+  .perguntas.v-tela .perg-lista h3{font-size:clamp(30px,8.4vw,40px)!important}
+}
+.ins-a .ia-lista{border-top:0}

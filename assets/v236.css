@@ -1272,3 +1272,10 @@ p:has(> .seta:only-child){text-align:right}
   #recebe .folha-partes li+li{border-top:1px solid #ebebe6}
   #recebe .fp-n{font:500 clamp(84px,25vw,180px)/.76 var(--sans);letter-spacing:-.06em;color:#111}
 }
+
+/* ===== v236 (prévia): foto grande entre "Você sabia?" e "O que você recebe" (sugestão do Gabriel em 28/12) =====
+   A foto da capa é a média; esta é a grande: vai de um canto a outro da tela, sem cantos arredondados. */
+.foto-larga{width:100vw;margin:clamp(64px,7vw,112px) 0 0 calc(50% - 50vw)!important;border-radius:0}
+.foto-larga img{display:block;width:100%;height:min(78svh,52vw);object-fit:cover;object-position:center 24%;border-radius:0}
+.foto-larga+.meio{margin-top:clamp(40px,4.5vw,72px)!important}
+@media (max-width:979px){.foto-larga img{height:auto;aspect-ratio:1/1;object-position:62% 30%}}

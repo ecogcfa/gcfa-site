@@ -1283,3 +1283,7 @@ p:has(> .seta:only-child){text-align:right}
 
 /* v238: a nossa marca nos dois botões da capa: 8px entre eles (eram 10), alinhados à esquerda (pedido do Gabriel em 28/12). */
 :root{--par:8px}
+
+/* v239: trava a ampliação automática de texto do iPhone em cada elemento, não só no html.
+   No visualizador do app do Claude, o texto crescia depois de a página montada e cortava o título e os botões (28/12). */
+html,body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}

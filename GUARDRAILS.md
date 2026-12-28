@@ -31,6 +31,8 @@ Toda versão do site passa por esta lista antes de ser entregue.
 
 15. **Explorar e Marcar uma conversa, a nossa marca:** decisão do Gabriel em 28/12/2026, nas palavras dele: "nossa marca nesses dois queridos". Os dois botões da capa ficam lado a lado, alinhados à esquerda, com 8px entre eles (variável `--par`), no celular e no computador. A regra vale só para esses dois.
 
+16. **A imagem fala do título, nunca o título da imagem:** regra do Gabriel em 28/12/2026, nas palavras dele: "a imagem que tem que falar do título". Todo título precisa fazer sentido sozinho, sem a foto; a foto entra para ilustrá-lo.
+
 ## Fase do site (23/12/2026)
 
 A v145 é o protótipo lo-fi do site, aprovado pelo Gabriel em 23/12/2026. Até a v180, a meta é transformar esse protótipo numa versão high-end, seguindo esta linha ou outra estética, sempre minimalista. Nas palavras dele: "essa é a nossa versão de protótipo Lo-Fi... Até 180 a gente vai pensar formas de... transformar disso para uma versão high-end. Ou seguindo essa linha, ou uma estética diferente. Mas, claro, eu continuo apoiando o minimalismo."

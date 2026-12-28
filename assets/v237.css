@@ -1247,17 +1247,13 @@ p:has(> .seta:only-child){text-align:right}
 @media (max-width:359px){.pilula{padding:0 15px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.pilula{transition:none}.pilula:active{transform:none}}
 
-/* ===== v234 (prévia): azul como cor-chave no lugar do verde =====
-   O verde-escuro #123A2F entrou na v217 como proposta do Claude; o Gabriel esclareceu em 28/12 que não o escolheu.
-   Azul forte só onde se marca conversa (capa e menu); azul-claro no apoio (Explorar, hovers, mensagem do contato, fundo das fotos).
-   As fotos ficam sem a película verde. */
-:root{--azul-chave:#1D43C9;--verde:var(--azul);--marca-texto:var(--azul)}
-.pilula-preta,.cab .menu .menu-botao,html.topo-sobre-rodape:not(.menu-aberto) .cab .menu .menu-botao{background:var(--azul-chave);color:#fff!important}
-@media (hover:hover){.pilula-preta:hover{color:#111!important}}
-.pilula-preta:focus-visible{color:#111!important}
-.foto,.ia-foto{background:var(--azul)}
-.foto::before,.ia-foto::before{display:none}
-#contato .msg-b blockquote{background:var(--azul)!important}
+/* ===== v237: botões de contato em preto, com hover verde-escuro e texto branco (pedido do Gabriel em 28/12) =====
+   O azul forte testado na v234 saiu. O fundo que aparece enquanto a foto carrega passa do verde-escuro a um cinza quase branco. */
+:root{--verde-hover:#1B5E4A}
+.pilula-preta::before,.cab .menu .menu-botao.cta-sobe::before,html.topo-sobre-rodape:not(.menu-aberto) .cab .menu .menu-botao.cta-sobe::before{background:var(--verde-hover)}
+@media (hover:hover){.pilula-preta:hover,.cab .menu .menu-botao.cta-sobe:hover{color:#fff!important}}
+.pilula-preta:focus-visible,.cab .menu .menu-botao.cta-sobe:focus-visible{color:#fff!important}
+.foto,.ia-foto{background:#F1F1EE}
 
 /* ===== v235 (prévia): tensão entre "Você sabia?" e "O que você recebe" no celular (pedido do Gabriel em 28/12) =====
    Fundo branco nas duas. O título da primeira ocupa a largura da tela; a segunda vem depois da foto grande, em duas colunas. */

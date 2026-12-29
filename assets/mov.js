@@ -135,7 +135,7 @@
   var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var x=-100,y=-100,cx=-100,cy=-100,rodando=false;
   function passo(){
-    cx+=(x-cx)*.35;cy+=(y-cy)*.35;
+    cx=x;cy=y; /* v248: o asterisco acompanha o mouse na hora, sem atraso (pedido do Gabriel: "meio lento") */
     if(Math.abs(x-cx)<.1&&Math.abs(y-cy)<.1){cx=x;cy=y;rodando=false}
     c.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
     if(rodando)requestAnimationFrame(passo);

@@ -33,6 +33,8 @@ Toda versão do site passa por esta lista antes de ser entregue.
 
 16. **A imagem fala do título, nunca o título da imagem:** regra do Gabriel em 28/12/2026, nas palavras dele: "a imagem que tem que falar do título". Todo título precisa fazer sentido sozinho, sem a foto; a foto entra para ilustrá-lo.
 
+17. **Sem fio em botão:** regra do Gabriel em 29/12/2026, nas palavras dele: "fino nao, pelo amor de deus, não faz fino nem grosso" / "eu odeio coisa fina". Botão não ganha contorno, nem fino nem grosso, em nenhum estado; a leitura vem da cor do fundo e do texto.
+
 ## Fase do site (23/12/2026)
 
 A v145 é o protótipo lo-fi do site, aprovado pelo Gabriel em 23/12/2026. Até a v180, a meta é transformar esse protótipo numa versão high-end, seguindo esta linha ou outra estética, sempre minimalista. Nas palavras dele: "essa é a nossa versão de protótipo Lo-Fi... Até 180 a gente vai pensar formas de... transformar disso para uma versão high-end. Ou seguindo essa linha, ou uma estética diferente. Mas, claro, eu continuo apoiando o minimalismo."

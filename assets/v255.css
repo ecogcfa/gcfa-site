@@ -1241,7 +1241,6 @@ p:has(> .seta:only-child){text-align:right}
 .pilula-preta::before{background:var(--azul)}
 .pilula-azul{background:var(--azul);color:#111}
 .pilula-azul::before{background:#000}
-.pilula-azul:focus-visible{color:#fff!important}
 .pilula:active{transform:scale(.97)}
 @media (hover:hover){.pilula-preta:hover{color:#111}.pilula-azul:hover{color:#fff}}
 @media (max-width:359px){.pilula{padding:0 15px;font-size:15px}}
@@ -1304,3 +1303,79 @@ html,body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!i
 #contato .msg+.acoes{margin-top:16px;justify-content:space-between;gap:16px}
 
 /* v243: o título da foto grande segue o padrão do site: etiqueta cinza, título e linha de apoio, num corpo menor que o da capa. */
+
+/* v244: título dos Insights na home em dobro de tamanho (pedido do Gabriel em 28/12): de 22–30px para 44–60px. */
+.ins-a .comp-cab .comp-sub{font-size:clamp(44px,4.4vw,60px);line-height:1.02;letter-spacing:-.04em;max-width:none!important;padding-right:max(0px,calc(100% - 13em));text-wrap:balance;margin-top:8px}
+@media (max-width:359px){.ins-a .comp-cab .comp-sub{font-size:38px}}
+
+/* ===== v246: o "Explorar" da capa passa por azul, preto, branco e volta ao azul ao passar o mouse (pedido do Gabriel em 28/12) =====
+   A camada que subia em preto dá lugar a um ciclo de cor no próprio botão. Na fase branca, um fio fino preto
+   mantém o botão visível sobre o site branco. O texto acompanha: escuro no azul e no branco, branco no preto.
+   No celular, onde não há mouse, o ciclo roda uma vez no toque. O "Marcar uma conversa" não muda. */
+.pilula-azul.cta-sobe::before{display:none}
+@keyframes explorar-ciclo{
+  0%{background-color:var(--azul);color:#111;box-shadow:inset 0 0 0 1px transparent}
+  30%{background-color:#000;color:#fff;box-shadow:inset 0 0 0 1px #000}
+  62%{background-color:#fff;color:#111;box-shadow:inset 0 0 0 1px #111}
+  100%{background-color:var(--azul);color:#111;box-shadow:inset 0 0 0 1px transparent}
+}
+@media (hover:hover){.pilula-azul:hover{animation:explorar-ciclo 1.6s cubic-bezier(.45,0,.2,1) both}}
+.pilula-azul:active,.pilula-azul:focus-visible{animation:explorar-ciclo 1.6s cubic-bezier(.45,0,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pilula-azul:hover,.pilula-azul:active,.pilula-azul:focus-visible{animation:none;color:#111}}
+
+/* ===== v247: o cursor não reage mais a links e botões (pedido do Gabriel em 29/12: "fica demais") =====
+   Ao passar por um link ou botão, só o próprio elemento anima. O asterisco não cresce, não gira mais
+   rápido e não para; segue no mesmo tamanho e com o giro lento de tempos em tempos, que ele aprovou em 25/12. */
+@media (hover:hover) and (pointer:fine){
+  .cursor.sobre-link svg,.cursor[data-forma="x"].sobre-link svg{transform:none}
+  .cursor.sobre-link.apertado svg{transform:scale(.8)}
+  .cursor.sobre-link .giro{animation-play-state:running}
+}
+@media (prefers-reduced-motion:reduce){.cursor.sobre-link svg,.cursor[data-forma="x"].sobre-link svg{transform:none}}
+
+/* ===== v252: menu no desenho que o Gabriel trouxe de referência, adaptado à GCFA (29/12) =====
+   Sem faixa preta, sem topo preto e sem animação da marca: o topo e a capa voltam como na v248.
+   1. Menu: links curtos em caixa alta, letra pequena e fina, com espaço largo entre eles; o Contato vira uma pílula
+      só com fio, sem fundo. Ao passar o mouse, o azul sobe por dentro da pílula, como nos outros botões.
+   2. Botões num padrão só (pedido do Gabriel no mesmo dia): todos começam pretos e o azul sobe por baixo no hover.
+      Vale para Explorar, Marcar uma conversa, Enviar pelo WhatsApp e o índice do rodapé. Sai o verde e o ciclo do Explorar. */
+.cab .menu{gap:clamp(18px,2.2vw,32px)}
+.cab .menu a:not(.menu-botao){font:500 12px/1.2 var(--sans)!important;letter-spacing:.06em;text-transform:uppercase}
+.cab .menu a:not(.menu-botao)::after{height:1px;bottom:-4px}
+.cab .menu .menu-botao{background:transparent!important;color:#111!important;box-shadow:inset 0 0 0 1px #111;font:500 12px/1 var(--sans)!important;letter-spacing:.06em;text-transform:uppercase;padding:11px 18px!important}
+@media (hover:hover){.cab .menu .menu-botao.cta-sobe:hover{color:#111!important;box-shadow:inset 0 0 0 1px var(--azul)}}
+.cab .menu .menu-botao:focus-visible{color:#111!important}
+@media(max-width:860px){.cab .menu .menu-botao{padding:9px 14px!important}}
+
+.cta-sobe::before,.pilula-preta::before,.cab .menu .menu-botao.cta-sobe::before,.rod-c .rc-indice a.cta-sobe::before,html.topo-sobre-rodape:not(.menu-aberto) .cab .menu .menu-botao.cta-sobe::before{background:var(--azul)!important}
+.pilula-azul{background:#000;color:#fff}
+.pilula-azul.cta-sobe::before{display:block}
+.pilula-azul:hover,.pilula-azul:active,.pilula-azul:focus-visible{animation:none!important}
+@media (hover:hover){.pilula-azul:hover,.pilula-preta:hover,.botao.botao-wpp.cta-sobe:hover{color:#111!important}}
+.pilula-azul:focus-visible,.pilula-preta:focus-visible{color:#111!important}
+
+/* ===== v253: menu conferido contra o print de referência que o Gabriel mandou (29/12), em fundo branco e itens pretos =====
+   Os links ficam maiores do que na v252 e com as letras mais juntas, em caixa alta, com bastante espaço entre eles;
+   o Contato volta à caixa normal, numa pílula com fio mais larga. O topo ganha um pouco mais de altura.
+   Sem destaque colorido em nenhum item, sem partículas e sem outros elementos. */
+@media (min-width:861px){
+  .cab-linha{padding-top:24px!important;padding-bottom:22px!important}
+  .cab .menu{gap:clamp(22px,2.6vw,40px)}
+}
+.cab .menu a:not(.menu-botao){font:500 15px/1.2 var(--sans)!important;letter-spacing:-.02em;text-transform:uppercase;color:#111}
+.cab .menu .menu-botao{font:500 15px/1 var(--sans)!important;letter-spacing:-.01em;text-transform:none;padding:13px 26px!important;box-shadow:inset 0 0 0 1.5px #111}
+@media(max-width:860px){.cab .menu a:not(.menu-botao){font-size:13px!important}.cab .menu .menu-botao{font-size:14px!important;padding:10px 18px!important}}
+
+/* ===== v255: o Explorar faz o inverso dos outros botões, sem fio nenhum (pedido do Gabriel em 29/12) =====
+   Começa azul com texto escuro; ao passar o mouse, o branco sobe por baixo e o texto segue escuro.
+   Sem contorno: nas palavras dele, "não faz fino nem grosso" / "eu odeio coisa fina" (regra 17).
+   Os outros botões seguem pretos, com o azul subindo. */
+.pilula-azul{background:var(--azul)!important;color:#111!important}
+.pilula-azul.cta-sobe::before{background:#fff!important}
+@media (hover:hover){.pilula-azul:hover{color:#111!important}}
+.pilula-azul:focus-visible{color:#111!important}
+/* v255: o Contato do topo também perde o fio (palavras dele: "fino já basta nas divisórias cinzas").
+   Vira pílula cheia como os outros botões: preta com texto branco, e o azul sobe no hover com o texto escuro. */
+.cab .menu .menu-botao{background:#000!important;color:#fff!important;box-shadow:none!important}
+@media (hover:hover){.cab .menu .menu-botao.cta-sobe:hover{color:#111!important;box-shadow:none!important}}
+.cab .menu .menu-botao:focus-visible{color:#fff!important}

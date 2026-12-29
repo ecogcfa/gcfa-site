@@ -35,6 +35,12 @@ Toda versão do site passa por esta lista antes de ser entregue.
 
 17. **Sem fio em botão:** regra do Gabriel em 29/12/2026, nas palavras dele: "fino nao, pelo amor de deus, não faz fino nem grosso" / "eu odeio coisa fina". Botão não ganha contorno, nem fino nem grosso, em nenhum estado; a leitura vem da cor do fundo e do texto.
 
+18. **Espaço entre seções:** pedido do Gabriel em 29/12/2026: "o espaçamento entre as sessões... seria de 3 dedos" / "esse é o espaçamento padrão entre as seções do nosso site". Token --entre-secoes (v257: clamp(80px,13vw,200px), depois de ele achar a v256 "um dedo a mais" e pedir "talvez sejam 2.2 dedos", e depois "2.5"), do fim do conteúdo de uma seção até a etiqueta da seguinte; o fio cinza fica 16px acima da etiqueta.
+
+19. **Espaço dentro das seções:** pedido do Gabriel em 29/12/2026: "criar um padrão e fazer um negócio assim editorial... eles têm que ficar próximos". Três passos: --e-1 8px (etiqueta até título), --e-2 16px (título até texto, peças do mesmo bloco), --e-3 24 a 32px (cabeçalho até conteúdo, texto até botões). Nada fora dessa escala dentro de uma seção. A frase abaixo da etiqueta usa o estilo do título das seções (500, 22 a 30px), também no celular.
+
+20. **Tipografia dos textos:** referência que o Gabriel mandou em 29/12/2026 ("minha sugestão de escolha de fontes para textos"). Só Helvetica Neue, em quatro estilos: etiqueta 500 13 a 15px em cinza #5c5c57 (v263: "estão muito fininhas"); título 500 24 a 34px, entrelinha 1,06, -0,035em; destaque 500 18 a 22px, 1,34, -0,03em; texto 500 16 a 18px, 1,45, -0,022em, em quase preto #161616 (v260, depois de "ainda tá fino"). v261, pelas medidas do print da referência: texto 500 17 a 19px, 1,32, -0,03em; destaque 500 19 a 22px, 1,28, -0,035em; título -0,045em; títulos grandes -0,05em. v262: 1px a menos (texto 16 a 18px, destaque 18 a 21px, título 23 a 33px). Títulos grandes em -0,04em.
+
 ## Fase do site (23/12/2026)
 
 A v145 é o protótipo lo-fi do site, aprovado pelo Gabriel em 23/12/2026. Até a v180, a meta é transformar esse protótipo numa versão high-end, seguindo esta linha ou outra estética, sempre minimalista. Nas palavras dele: "essa é a nossa versão de protótipo Lo-Fi... Até 180 a gente vai pensar formas de... transformar disso para uma versão high-end. Ou seguindo essa linha, ou uma estética diferente. Mas, claro, eu continuo apoiando o minimalismo."

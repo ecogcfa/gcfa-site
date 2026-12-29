@@ -1379,3 +1379,282 @@ html,body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!i
 .cab .menu .menu-botao{background:#000!important;color:#fff!important;box-shadow:none!important}
 @media (hover:hover){.cab .menu .menu-botao.cta-sobe:hover{color:#111!important;box-shadow:none!important}}
 .cab .menu .menu-botao:focus-visible{color:#fff!important}
+
+/* ===== v256: espaço padrão entre seções (pedido do Gabriel em 29/12, medido em "três dedos" na tela dele) =====
+   Na tela Full HD dele, três dedos dão cerca de 240px; hoje os espaços variavam entre uns 70 e 140px.
+   Um token só: do fim do conteúdo de uma seção até a etiqueta da seguinte vale --entre-secoes.
+   O fio cinza da seção fica 16px acima da etiqueta, dentro desse espaço.
+   No celular, cai na mesma proporção da largura, com piso de 96px.
+   Pares que são uma peça só ficam como estavam: título e foto de "O papel da GCFA", cabeçalho e cartões das siglas,
+   divisor e o bloco que ele abre, e a faixa de foto logo abaixo da capa. */
+:root{--entre-secoes:clamp(96px,15.6vw,240px);--abre-secao:16px}
+main>section:not(.capa):not(.divisor+section),main>.abre-foto{margin-top:calc(var(--entre-secoes) - var(--abre-secao))!important;padding-top:var(--abre-secao)!important}
+main>section:not(.quadro),main>.abre-foto{padding-bottom:0!important}
+main>section>:last-child{margin-bottom:0}
+.perguntas .perg-lista li:last-child,.perguntas.v-a .perg-lista li:last-child,.perguntas.v-tela .perg-lista li:last-child{padding-bottom:0!important}
+.siglas-cab+.siglas-seq{margin-top:clamp(20px,2.4vw,32px)!important}
+
+/* ===== v257: espaço entre seções um pouco menor (Gabriel mediu a v256 em 29/12: "ficou com um dedo a mais", "talvez sejam 2.2 dedos" e, em seguida, "2.5" =====
+   Nas fotos dele, a v256 dava uns 246px da borda da imagem até a etiqueta; 2,5 dedos (a escolha dele) dão uns 200px.
+   O token cai na mesma proporção no celular (piso de 80px). */
+:root{--entre-secoes:clamp(80px,13vw,200px)}
+main>section>figure:last-child,main>section>:last-child>figure:last-child{margin-bottom:0!important}
+
+/* ===== v258: escala única de espaço dentro das seções (pedido do Gabriel em 29/12: "criar um padrão... editorial",
+   "eles têm que ficar próximos, ficar ali no detalhe chique") =====
+   Três passos, do mais junto ao mais solto, em todas as páginas:
+   --e-1  8px   etiqueta até o título da seção
+   --e-2 16px   título até o texto; entre peças do mesmo bloco (foto e frase, texto e mensagem)
+   --e-3 24 a 32px  cabeçalho até o conteúdo (lista, cartões, folha); texto até os botões; título e foto
+   Entre seções segue o --entre-secoes da v257 (2,5 dedos).
+   O "Você sabia?" sai: a frase da coluna vira "O que costuma passar sem revisão." no estilo do título das seções,
+   também no celular, onde ela estava enorme. */
+:root{--e-1:8px;--e-2:16px;--e-3:clamp(24px,2.2vw,32px)}
+
+/* etiqueta → título */
+.rotulo-sec{margin:0!important}
+.rotulo-sec+*{margin-top:var(--e-1)!important}
+.comp-cab{row-gap:var(--e-1)!important;margin-bottom:0!important}
+.comp-cab .comp-sub,.ins-a .comp-cab .comp-sub{margin-top:0!important}
+
+/* o título das frases igual ao título das seções, no computador e no celular */
+.frase,.capa #onde-pesa .frase{font:500 clamp(22px,2.2vw,30px)/1.12 var(--sans)!important;letter-spacing:-.03em!important;margin:0;white-space:normal!important;margin-left:0!important}
+@media (max-width:899px){.capa #onde-pesa .frase{font-size:clamp(22px,6vw,30px)!important}}
+
+/* título → texto */
+.frase+p:not(.acoes),.capa .linha-fina,.abre-foto .abre-sub{margin-top:var(--e-2)!important}
+.foto+.frase{margin-top:var(--e-2)!important}
+#contador p:not(.frase)+p,#contato p:not(.frase):not(.acoes)+*{margin-top:var(--e-2)!important}
+#contato .msg+.acoes{margin-top:var(--e-2)!important}
+.abre-foto .abre-tit{margin-top:var(--e-1)!important}
+.rotulo-sec+.faq{margin-top:var(--e-2)!important}
+
+/* cabeçalho → conteúdo; texto → botões; título → foto */
+.comp-cab+*,.siglas-cab+.siglas-seq{margin-top:var(--e-3)!important}
+.perguntas .perg-lista,.perguntas.v-a .perg-lista,.ins-a .ia-lista{margin-top:var(--e-3)!important}
+.comp-cab+.perg-lista,.comp-cab+.ia-lista,.comp-cab+ol,.comp-cab+ul{margin-top:var(--e-3)!important}
+.frase+.manchetes,.frase+.folha{margin-top:var(--e-3)!important}
+.rotulo-sec+.foto{margin-top:var(--e-2)!important}
+.destaque .acoes-capa{margin-top:var(--e-3)!important}
+.destaque .acoes-capa+.foto,.capa .destaque .foto{margin-top:var(--e-3)!important}
+.abre-foto+.foto-larga{margin-top:var(--e-3)!important}
+.folha+p,#recebe .folha+p .seta{margin-top:var(--e-3)!important}
+#recebe .seta{margin-top:0!important}
+
+/* dentro da folha do parecer: mais junto */
+.folha{margin-top:var(--e-3)!important}
+.folha-partes,#recebe .folha-partes{margin-top:var(--e-2)!important;gap:var(--e-3)!important}
+@media (max-width:899px){#recebe .folha-partes{gap:0!important}#recebe .folha-partes li{padding:var(--e-2) 0 var(--e-2)!important}}
+
+/* ===== v259: tipografia dos textos pela referência que o Gabriel mandou em 29/12 =====
+   Mesma família (Helvetica Neue, regra dele), com o tratamento da referência:
+   letras um pouco mais juntas em tudo, título em peso médio e entrelinha justa,
+   corpo de texto maior e com entrelinha mais aberta, etiqueta pequena, regular e cinza.
+   Quatro estilos, usados no site todo:
+   etiqueta  400, 13 a 15px, entrelinha 1,3, espaço 0
+   título    500, 24 a 34px, entrelinha 1,06, espaço -0,035em (os títulos grandes seguem em -0,04em)
+   destaque  400, 18 a 22px, entrelinha 1,35, espaço -0,018em (a linha abaixo do título da capa e do "O papel da GCFA")
+   texto     400, 16 a 18px, entrelinha 1,45, espaço -0,012em */
+:root{
+  --t-etq:400 clamp(13px,1vw,15px)/1.3 var(--sans);
+  --t-tit:500 clamp(24px,2.4vw,34px)/1.06 var(--sans);
+  --t-dest:400 clamp(18px,1.5vw,22px)/1.35 var(--sans);
+  --t-txt:400 clamp(16px,1.15vw,18px)/1.45 var(--sans);
+}
+body{font:var(--t-txt);letter-spacing:-.012em;font-kerning:normal;text-rendering:optimizeLegibility}
+
+/* etiqueta */
+.rotulo-sec,.chapeu,.ins-meta,.ins-card .estado,.ins-a .ia-tema,.ins-a .ia-estado,.folha-cab,.perguntas.v-tela .tela-cont{font:var(--t-etq)!important;letter-spacing:0!important;text-transform:none!important}
+
+/* título da seção e frases abaixo da etiqueta */
+.comp-sub,.frase,.capa #onde-pesa .frase{font:var(--t-tit)!important;letter-spacing:-.035em!important}
+@media (max-width:899px){.capa #onde-pesa .frase{font-size:clamp(24px,6.4vw,30px)!important}}
+.ins-a .comp-cab .comp-sub{font-size:clamp(40px,4.4vw,60px)!important;line-height:1.02!important;letter-spacing:-.04em!important}
+.capa h1,.destaque h1,.abre-foto .abre-tit,.perguntas.v-tela .perg-lista h3{letter-spacing:-.04em!important}
+
+/* destaque */
+.capa .linha-fina,.linha-fina,.abre-foto .abre-sub{font:var(--t-dest)!important;letter-spacing:-.018em!important}
+
+/* texto corrido */
+.manchetes p,.cols p:not(.chapeu):not(.sigla):not(.corpo),#contador p:not(.frase),.faq details p,#contato p:not(.frase):not(.acoes),
+.div-txt p:not(.chapeu),.numeros p:not(.num),#quem-atende p:not(.frase),.perguntas.v-a .perg-lista p,.ins-a .ia-txt p,
+.folha-partes p:not(.fp-n),.perguntas.v-tela .tela-pe p,main article>p:not([class]){font:var(--t-txt)!important;letter-spacing:-.012em!important}
+#contato .msg-b blockquote p{font:var(--t-txt)!important;letter-spacing:-.012em!important}
+
+/* subtítulos dentro dos blocos (A análise, A guia de todo mês, perguntas) */
+.manchetes h3,.folha-partes h3,.faq summary,.ins-a .ia-txt h3{letter-spacing:-.025em!important}
+
+/* ===== v260: textos mais encorpados (Gabriel viu a v259 no iPhone em 29/12: "ainda tá fino") =====
+   A Helvetica Neue regular no iPhone fica leve e cinza perto da referência. Destaque e texto corrido passam ao
+   peso médio da própria Helvetica Neue (500), em quase preto, com as letras mais juntas do que na v259.
+   Regra dele: "eu odeio coisa fina". */
+:root{
+  --t-dest:500 clamp(18px,1.5vw,22px)/1.34 var(--sans);
+  --t-txt:500 clamp(16px,1.15vw,18px)/1.45 var(--sans);
+  --cor-txt:#161616;
+}
+body{letter-spacing:-.02em}
+.capa .linha-fina,.linha-fina,.abre-foto .abre-sub{font:var(--t-dest)!important;letter-spacing:-.03em!important;color:var(--cor-txt)!important}
+.manchetes p,.cols p:not(.chapeu):not(.sigla):not(.corpo),#contador p:not(.frase),.faq details p,#contato p:not(.frase):not(.acoes),
+.div-txt p:not(.chapeu),.numeros p:not(.num),#quem-atende p:not(.frase),.perguntas.v-a .perg-lista p,.ins-a .ia-txt p,
+.folha-partes p:not(.fp-n),.perguntas.v-tela .tela-pe p,main article>p:not([class]),#contato .msg-b blockquote p{font:var(--t-txt)!important;letter-spacing:-.022em!important;color:var(--cor-txt)!important}
+
+/* ===== v261: medidas tiradas do print da referência no iPhone (Gabriel em 29/12: "Ta muito diferente") =====
+   No print (iPhone de 428px), o corpo tem uns 17px com entrelinha de 22px (1,3) e letras bem juntas;
+   o título tem uns 24px com entrelinha 1,08. O que mais separa a referência da v260 é o aperto entre letras
+   e a entrelinha mais curta, que deixam o texto mais compacto e escuro. Mesma família, Helvetica Neue. */
+:root{
+  --t-tit:500 clamp(24px,2.4vw,34px)/1.06 var(--sans);
+  --t-dest:500 clamp(19px,1.5vw,22px)/1.28 var(--sans);
+  --t-txt:500 clamp(17px,1.2vw,19px)/1.32 var(--sans);
+}
+body{letter-spacing:-.03em}
+.comp-sub,.frase,.capa #onde-pesa .frase{letter-spacing:-.045em!important}
+.capa .linha-fina,.linha-fina,.abre-foto .abre-sub{font:var(--t-dest)!important;letter-spacing:-.035em!important}
+.manchetes p,.cols p:not(.chapeu):not(.sigla):not(.corpo),#contador p:not(.frase),.faq details p,#contato p:not(.frase):not(.acoes),
+.div-txt p:not(.chapeu),.numeros p:not(.num),#quem-atende p:not(.frase),.perguntas.v-a .perg-lista p,.ins-a .ia-txt p,
+.folha-partes p:not(.fp-n),.perguntas.v-tela .tela-pe p,main article>p:not([class]),#contato .msg-b blockquote p{font:var(--t-txt)!important;letter-spacing:-.03em!important}
+.capa h1,.destaque h1,.abre-foto .abre-tit,.perguntas.v-tela .perg-lista h3,.ins-a .comp-cab .comp-sub{letter-spacing:-.05em!important}
+
+/* ===== v262: 1px a menos em cada tamanho que mudou (pedido do Gabriel em 29/12: "dá pra deixar elas 1 ponto menor") =====
+   Peso, aperto entre letras, entrelinhas e espaços seguem os da v261. */
+:root{
+  --t-tit:500 clamp(23px,2.3vw,33px)/1.06 var(--sans);
+  --t-dest:500 clamp(18px,1.45vw,21px)/1.28 var(--sans);
+  --t-txt:500 clamp(16px,1.15vw,18px)/1.32 var(--sans);
+}
+.comp-sub,.frase,.capa #onde-pesa .frase{font:var(--t-tit)!important;letter-spacing:-.045em!important}
+@media (max-width:899px){.capa #onde-pesa .frase{font-size:clamp(23px,6.2vw,29px)!important}}
+.ins-a .comp-cab .comp-sub{font-size:clamp(40px,4.4vw,60px)!important;line-height:1.02!important;letter-spacing:-.05em!important}
+
+/* ===== v263: etiquetas menos finas (pedido do Gabriel em 29/12: "estão muito fininhas. Não é pra ficar grosso") =====
+   Peso médio da Helvetica Neue (500), sem negrito, e um cinza um pouco mais escuro para não afinar no iPhone. */
+:root{--t-etq:500 clamp(13px,1vw,15px)/1.3 var(--sans);--etiqueta:#5c5c57}
+.rotulo-sec,.chapeu,.ins-meta,.ins-card .estado,.ins-a .ia-tema,.ins-a .ia-estado,.folha-cab,.perguntas.v-tela .tela-cont{font:var(--t-etq)!important;letter-spacing:-.01em!important;color:var(--etiqueta)!important}
+/* nos fundos escuros, a etiqueta segue clara */
+.coluna-futuro .rotulo-sec,.coluna-futuro .chapeu,.post.escuro .chapeu,.post.escuro .ins-meta,.post.escuro .rotulo-sec{color:#bdbdb6!important}
+
+/* ===== v264: o azul dos botões vira cinza claro (pedido do Gabriel em 29/12) =====
+   Vale para o fundo do Explorar e para a cor que sobe no hover do Contato, do Marcar uma conversa e dos outros
+   botões pretos. Texto preto sobre o cinza, sem fio nenhum. O Explorar segue com o branco subindo no hover. */
+:root{--azul:#E8E8E5}
+
+/* ===== v265: "Dúvidas comuns" sai da home (pedido do Gabriel em 29/12) =====
+   O Contato fica sozinho no fim da home, na coluna da esquerda, sem o fio que o separava das dúvidas. */
+.fim>#contato{border-left:0!important;padding-left:0!important;border-top:0!important;margin-top:0!important;padding-top:0!important}
+
+/* ===== v266: três alternativas para a seção de contato da home (pedido do Gabriel em 29/12: "extremamente moderno
+   e lindo na pegada de design suíço") =====
+   A: título grande à esquerda e uma ficha de dados à direita, com o botão no pé da ficha.
+   B: título e texto à esquerda; à direita a mensagem pronta em balão, como uma conversa que já começou.
+   C: um painel cinza claro de ponta a ponta, título grande e uma linha de dados no pé.
+   Todas usam a mesma escala de espaço (--e-1 a --e-3), a tipografia da v262 e os botões sem fio.
+   O rótulo "Alternativa" só existe nesta prévia. */
+.ct-alt{margin:0 0 var(--e-3)!important;font:500 12px/1 var(--sans);letter-spacing:.02em;color:#a3a39d;text-transform:uppercase}
+.ct .rotulo-sec{margin:0}
+.ct-tit{margin:var(--e-1) 0 0!important;font:500 clamp(40px,5.2vw,80px)/1.0 var(--sans);letter-spacing:-.05em;color:#111;text-wrap:balance}
+.ct-dest{margin:var(--e-2) 0 0;font:var(--t-dest);letter-spacing:-.035em;color:var(--cor-txt);max-width:30ch}
+.ct-txt{margin:var(--e-2) 0 0;font:var(--t-txt);letter-spacing:-.03em;color:var(--cor-txt);max-width:44ch}
+.ct-acoes{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:var(--e-3) 0 0!important}
+.ct-acoes .seta{margin-left:auto}
+.ct-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-3)}
+@media (min-width:900px){.ct-grade{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:end}
+  .ct-esq{grid-column:1/8}.ct-dir{grid-column:9/13}}
+
+/* A: ficha de dados */
+.ct-dados{margin:0;padding:0}
+.ct-dados>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--e-2);padding:var(--e-2) 0;border-top:1px solid #ebebe6}
+.ct-dados>div:last-child{border-bottom:1px solid #ebebe6}
+.ct-dados dt{font:var(--t-etq);color:var(--etiqueta)}
+.ct-dados dd{margin:0;font:var(--t-txt);letter-spacing:-.03em;color:var(--cor-txt)}
+.ct-dados a{color:inherit;text-decoration:none}
+@media (hover:hover){.ct-dados a:hover{text-decoration:underline;text-underline-offset:3px}}
+
+/* B: mensagem pronta em balão */
+.ct-etq-msg{margin:0 0 var(--e-1);font:var(--t-etq);color:var(--etiqueta);text-align:right}
+.ct-balao{margin:0;padding:clamp(20px,2vw,28px);background:#DCEBE5;border:0;border-radius:24px 24px 6px 24px}
+.ct-balao p{margin:0;font:500 clamp(20px,1.8vw,26px)/1.25 var(--sans);letter-spacing:-.035em;color:#111}
+.ct-b .ct-acoes{justify-content:flex-end}
+
+/* C: painel cinza claro */
+.ct-painel{background:#F2F2EF;border-radius:28px;padding:clamp(28px,5vw,80px)}
+.ct-c .ct-tit{font-size:clamp(44px,7vw,112px);line-height:.96}
+.ct-pe{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-2);margin-top:clamp(40px,6vw,96px)}
+.ct-pe p{margin:0;font:var(--t-txt);letter-spacing:-.03em;color:var(--cor-txt)}
+.ct-pe span{display:block;margin-bottom:var(--e-1);font:var(--t-etq);color:var(--etiqueta)}
+.ct-pe .ct-acoes{margin:0!important}
+@media (min-width:900px){.ct-pe{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);column-gap:var(--g);align-items:end}}
+/* no painel cinza, o que sobe no hover do botão é o branco, para não sumir no cinza */
+.ct-painel .botao-wpp.cta-sobe::before{background:#fff!important}
+
+/* ===== v267: contato na alternativa A (escolha do Gabriel em 29/12: "Gostei muito da alternativa a"),
+   e índice e rodapé redesenhados no mesmo desenho da ficha =====
+   Grade de 12 colunas: etiqueta e frase à esquerda (colunas 1 a 7), conteúdo à direita (9 a 12 na ficha,
+   5 a 12 no índice). O índice deixa os nomes gigantes e vira uma lista de cinco linhas: nome, uma frase sobre a página
+   e a seta. No pé, a marca à esquerda e a ficha do escritório à direita, nas mesmas linhas cinzas da ficha do contato. */
+.rodape.rd{display:block;border-top:0!important;margin-top:var(--entre-secoes);padding-bottom:var(--e-3)}
+.rd-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-3)}
+.rd .rotulo-sec{margin:0}
+.rd-tit{margin:var(--e-1) 0 0;font:var(--t-tit);letter-spacing:-.045em;color:#111}
+.rd-lista{list-style:none;margin:0;padding:0}
+.rd-lista li{border-top:1px solid #ebebe6}
+.rd-lista li:last-child{border-bottom:1px solid #ebebe6}
+.rd-item{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:baseline;gap:4px var(--g);padding:var(--e-2) 0;color:#111;text-decoration:none!important}
+.rd-nome{font:500 clamp(22px,2.2vw,30px)/1.1 var(--sans);letter-spacing:-.045em}
+.rd-desc{grid-column:1;font:var(--t-txt);letter-spacing:-.03em;color:var(--etiqueta)}
+.rd-seta{grid-column:2;grid-row:1;align-self:center;width:20px;height:20px;transition:transform .35s cubic-bezier(.2,.75,.1,1)}
+.rd-seta svg{width:20px;height:20px;display:block}
+.rd-item[aria-current="page"] .rd-nome{color:#9a9a94}
+@media (hover:hover){.rd-item:hover .rd-seta{transform:translateX(6px)}.rd-item:hover .rd-desc{color:#111}}
+.rd-base{margin-top:clamp(64px,8vw,120px)}
+.rd-marca img{display:block;width:clamp(120px,12vw,176px);height:auto}
+.rd-dados dd address{font-style:normal}
+.rd-aviso{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:var(--e-3) 0 0!important;padding-top:0!important;border-top:0!important;font:var(--t-etq)!important;color:var(--etiqueta)!important}
+@media (min-width:900px){
+  .rd-grade{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+  .rd-esq{grid-column:1/5}
+  .rd .rd-dir{grid-column:5/13}
+  .rd-item{grid-template-columns:minmax(0,5fr) minmax(0,6fr) 20px;align-items:center}
+  .rd-desc{grid-column:2}
+  .rd-seta{grid-column:3}
+  .rd-base .rd-esq{align-self:start}
+  .rd-dados>div{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+}
+.rd-dados>div{grid-template-columns:96px minmax(0,1fr)}
+@media (min-width:900px){.rd-dados>div{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+
+/* ===== v268: três ajustes do Gabriel (29/12) e rodapé novo =====
+   1. Sai o "Parecer" do cabeçalho da folha.
+   2. O "Ver o diagnóstico completo" fica à esquerda (pedido dele; exceção à regra 13).
+   3. A foto da capa fica mais alta no computador (de 3:2 para 1:1), e a coluna "Onde pesa" ganha mais rolagem.
+   Rodapé: nada do que o índice e a ficha do contato já dizem. Fica a assinatura do escritório: uma linha com
+   razão social e OAB, a sede e o ©, e embaixo a marca de ponta a ponta, como a assinatura no pé de uma página. */
+.folha-cab{justify-content:flex-start}
+.seta-esq{text-align:left!important}
+#recebe .seta-esq .seta,.seta-esq .seta{margin-left:0!important;margin-right:auto}
+@media (min-width:900px){.destaque .foto img{aspect-ratio:1/1!important}}
+
+.rd-assina{margin-top:clamp(64px,8vw,120px)}
+.rd-linha{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-1);margin:0;padding-top:var(--e-2);border-top:1px solid #ebebe6;font:var(--t-etq);color:var(--etiqueta)}
+.rd-linha address{font-style:normal;display:inline}
+.rd-fim{display:flex;justify-content:space-between;gap:var(--e-2)}
+.rd-topo{display:inline-flex;align-items:center;gap:6px;color:#111!important;text-decoration:none!important}
+.rd-topo svg{width:14px;height:14px}
+@media (hover:hover){.rd-topo:hover svg{transform:translateY(-3px)}.rd-topo svg{transition:transform .3s}}
+@media (min-width:900px){
+  .rd-linha{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+  .rd-linha>span:nth-child(1){grid-column:1/5}
+  .rd-linha>span:nth-child(2){grid-column:5/10}
+  .rd-linha>span:nth-child(3){grid-column:10/13}
+}
+.rd-marca-grande{display:block;margin-top:var(--e-3)}
+.rd-marca-grande img{display:block;width:100%;height:auto}
+.rd-aviso2{margin:var(--e-2) 0 0;font:var(--t-etq);color:var(--etiqueta)}
+
+/* ===== v269: ajustes do Gabriel na v268 (29/12) =====
+   Cartões das siglas: o subtítulo volta ao tamanho de subtítulo, em preto nos cartões verdes e em branco no IBS/CBS;
+   o texto fica um pouco mais claro que o subtítulo (preto suave nos verdes, branco suave no IBS/CBS). */
+.divisor .div-txt .chapeu{font:500 clamp(18px,1.6vw,24px)/1.15 var(--sans)!important;letter-spacing:-.035em!important;color:#111!important;text-transform:none!important}
+.divisor .div-txt p:not(.chapeu){color:#45453f!important}
+#ibs-cbs .div-txt .chapeu{color:#fff!important}
+#ibs-cbs .div-txt p:not(.chapeu){color:rgba(255,255,255,.8)!important}

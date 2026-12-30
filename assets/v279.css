@@ -1658,3 +1658,37 @@ body{letter-spacing:-.03em}
 .divisor .div-txt p:not(.chapeu){color:#45453f!important}
 #ibs-cbs .div-txt .chapeu{color:#fff!important}
 #ibs-cbs .div-txt p:not(.chapeu){color:rgba(255,255,255,.8)!important}
+
+/* ===== v270: correção da linha do rodapé da v269 =====
+   O endereço estava dentro de um parágrafo, e o navegador quebrava a linha em três blocos empilhados e em itálico.
+   Agora a linha é um bloco com três partes na grade (razão social e OAB, sede, ©), sem itálico. */
+.rd-linha address{font-style:normal!important;display:block}
+@media (min-width:900px){.rd-linha>address{grid-column:5/10}}
+
+/* ===== v271: duas capas de insight ilustradas, em teste (pedido do Gabriel em 29/12) =====
+   Cenários originais em camadas, cores vibrantes e textura de pintura, no espírito de revista jovem dos anos 2000.
+   Segunda unidade: duas mesas de pedra ligadas por uma ponte. Nutricionista: um pomar em camadas.
+   Nas ilustrações não entra o filtro verde das fotos. */
+.ia-foto img[src*="capa-"]{filter:none!important}
+.ia-foto:has(img[src*="capa-"])::before,.ia-foto:has(img[src*="capa-"])::after{display:none}
+
+/* ===== v272: ajustes do Gabriel na v271 (30/12) =====
+   Fotos dos insights enquadradas para não cortar rostos: a da mulher sorrindo vai para a direita, onde está o rosto;
+   a da psicóloga centraliza a conversa. O "ou por e-mail" fica centralizado embaixo do botão do WhatsApp. */
+.ia-foto img[src*="foto-sorriso"]{object-position:74% 40%!important}
+.ia-foto img[src*="foto-psicologia"]{object-position:40% 50%!important}
+.ct-acoes{flex-direction:column!important;align-items:stretch!important;gap:var(--e-2)!important}
+.ct-acoes .botao-wpp{width:100%;justify-content:center}
+.ct-acoes .seta{margin:0 auto!important;align-self:center!important}
+
+/* ===== v273: botão do WhatsApp em rosa claro e capa do Nutricionista como tigela de frutas (pedido do Gabriel em 30/12) =====
+   Rosa pastel com texto preto, sem fio; no hover sobe um rosa um pouco mais forte, com o texto preto. */
+.botao.botao-wpp{background:#F7CFD8!important;color:#111!important;box-shadow:none!important}
+.botao.botao-wpp.cta-sobe::before{background:#EFAFC0!important}
+@media (hover:hover){.botao.botao-wpp.cta-sobe:hover{color:#111!important}}
+.botao.botao-wpp svg{color:#111}
+
+
+/* ===== v279: capa do Nutricionista em duotone com bitmap (retícula de 1 bit), verde-escuro #124E4C e verde-água #A6E8DA (pedido do Gabriel em 30/12)
+   Os pontos ficam nítidos, sem suavizar na escala. */
+.ia-foto img[src*="capa-nutri-bit"]{image-rendering:pixelated;image-rendering:crisp-edges}

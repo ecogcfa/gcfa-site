@@ -1770,3 +1770,7 @@ body{letter-spacing:-.03em}
 @media (prefers-reduced-motion:reduce){.menu-ponto.ponto-esq,.menu-ponto.ponto-dir{animation:none}}
 /* 2. "ou por e-mail", abaixo do botão do WhatsApp, sem sublinhado. */
 .ct-acoes .seta{text-decoration:none!important}
+
+/* ===== v298 (30/12, pedido do Gabriel: "tira e sobe"): o botão do WhatsApp sem contorno, também no hover (regra 17, nada de fio em botão).
+   O anel de foco do teclado continua, por acessibilidade. */
+.botao.botao-wpp,.botao.botao-wpp.cta-sobe,.botao.botao-wpp.cta-sobe:hover{border:0!important;box-shadow:none!important}

@@ -1737,3 +1737,25 @@ body{letter-spacing:-.03em}
 
 /* ===== v290: no celular, as siglas em duas linhas ficaram com menos espaço entre as linhas e um pouco menores (pedido do Gabriel em 30/12); no computador, nada muda ===== */
 @media(max-width:699px){.divisor .sigla-div::before{height:min(21vw,117px)}}
+
+/* ===== v291 (pedidos do Gabriel em 30/12) =====
+   1. Todos os links com seta começam pretos e ficam cinza ao passar o mouse (antes: cinza, preto no hover). */
+.seta{color:#111!important}
+.seta:hover,.seta:focus-visible,.seta:active,.linha-clicavel:hover .seta{color:#6b6b66!important}
+/* 2. Botão "Enviar pelo WhatsApp" na cor do primeiro cartão das siglas (IRPJ/CSLL), texto preto; no hover sobe um verde um pouco mais fundo. */
+.botao.botao-wpp{background:#E4EFEA!important;color:#111!important;box-shadow:none!important}
+.botao.botao-wpp.cta-sobe::before{background:#C9DDD3!important}
+
+/* ===== v292: quinto cartão das siglas, INSS e CPP, no quarto lugar (pedido do Gabriel em 30/12); IBS e CBS segue por último, no preto.
+   Sigla no desenho dele em Panchang grossa; o verde continua a escada dos três primeiros cartões, um degrau mais fundo. */
+#inss-cpp{background:#A9CDBD!important;border-color:#8FBBA6!important}
+#inss-cpp .sigla-div{--ar1:1168/145;--ar2:655/276}
+#inss-cpp .sigla-div::before{-webkit-mask-image:url("sigla-inss-cpp-linha-grossa.png");mask-image:url("sigla-inss-cpp-linha-grossa.png")}
+@media(max-width:699px){#inss-cpp .sigla-div::before{-webkit-mask-image:url("sigla-inss-cpp-duas-grossa.png");mask-image:url("sigla-inss-cpp-duas-grossa.png")}}
+
+/* ===== v293: nova ordem dos cartões das siglas (pedido do Gabriel em 30/12): o que fica (IRPJ e CSLL, INSS e CPP), o que sai (PIS e Cofins, ISS e ICMS) e o que entra (IBS e CBS).
+   A escada de verdes segue a posição: o primeiro continua o mais claro, e é ele que dá a cor do botão do WhatsApp. */
+#irpj-csll{background:#E4EFEA!important;border-color:#CFE0D8!important}
+#inss-cpp{background:#D3E6DD!important;border-color:#BCD7CA!important}
+#pis-cofins{background:#BFDACD!important;border-color:#A6C9B8!important}
+#iss-icms{background:#A9CDBD!important;border-color:#8FBBA6!important}

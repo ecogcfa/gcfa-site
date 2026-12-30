@@ -1759,3 +1759,14 @@ body{letter-spacing:-.03em}
 #inss-cpp{background:#D3E6DD!important;border-color:#BCD7CA!important}
 #pis-cofins{background:#BFDACD!important;border-color:#A6C9B8!important}
 #iss-icms{background:#A9CDBD!important;border-color:#8FBBA6!important}
+
+/* ===== v294 (30/12, pedidos do Gabriel)
+   1. A bolinha do menu: o ponto visível é o .menu-ponto; o quique agora vai nele (a v284 animava o ::after, que está escondido).
+      O ponto pula direto para o item novo e entra pelo lado do mouse, passando um pouco e voltando. */
+@keyframes mp-esq{0%{translate:-16px 0;scale:.4}55%{translate:3px 0;scale:1.25}78%{translate:-1px 0;scale:.95}100%{translate:0 0;scale:1}}
+@keyframes mp-dir{0%{translate:16px 0;scale:.4}55%{translate:-3px 0;scale:1.25}78%{translate:1px 0;scale:.95}100%{translate:0 0;scale:1}}
+.menu-ponto.ponto-esq{animation:mp-esq .42s cubic-bezier(.2,.7,.2,1) both}
+.menu-ponto.ponto-dir{animation:mp-dir .42s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.menu-ponto.ponto-esq,.menu-ponto.ponto-dir{animation:none}}
+/* 2. "ou por e-mail", abaixo do botão do WhatsApp, sem sublinhado. */
+.ct-acoes .seta{text-decoration:none!important}

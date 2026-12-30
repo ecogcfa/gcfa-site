@@ -213,15 +213,15 @@
     itens.forEach(function(li){var ok=t==='todos'||li.dataset.tema===t;li.hidden=!ok;if(ok&&prim===null)prim=li.dataset.i});if(prim!==null)mostra(prim)})});
 })();
 
-// v284: a bolinha do menu entra pelo lado de onde o mouse chegou, com um quique curto (pedido do Gabriel em 30/12)
+// v294: a bolinha do menu (o ponto que corre entre os itens) entra pelo lado de onde o mouse chegou, com um quique curto (pedido do Gabriel em 30/12; a v284 animava um ponto que estava escondido)
 (function(){
-  var links=document.querySelectorAll('.cab .menu a:not(.menu-botao)');
-  [].forEach.call(links,function(a){
+  var nav=document.querySelector('.cab .menu'),p=nav&&nav.querySelector('.menu-ponto');if(!p)return;
+  [].forEach.call(nav.querySelectorAll('a:not(.menu-botao)'),function(a){
     a.addEventListener('mouseenter',function(e){
       var r=a.getBoundingClientRect();
-      a.classList.remove('ponto-esq','ponto-dir');void a.offsetWidth;
-      a.classList.add(e.clientX<r.left+r.width/2?'ponto-esq':'ponto-dir');
+      p.classList.remove('ponto-esq','ponto-dir');void p.offsetWidth;
+      p.classList.add(e.clientX<r.left+r.width/2?'ponto-esq':'ponto-dir');
     });
-    a.addEventListener('mouseleave',function(){a.classList.remove('ponto-esq','ponto-dir')});
   });
+  nav.addEventListener('mouseleave',function(){p.classList.remove('ponto-esq','ponto-dir')});
 })();

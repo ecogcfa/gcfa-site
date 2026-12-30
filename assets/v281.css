@@ -1691,4 +1691,4 @@ body{letter-spacing:-.03em}
 
 /* ===== v279: capa do Nutricionista em duotone com bitmap (retícula de 1 bit), verde-escuro #124E4C e verde-água #A6E8DA (pedido do Gabriel em 30/12)
    Os pontos ficam nítidos, sem suavizar na escala. */
-.ia-foto img[src*="capa-nutri-bit"]{image-rendering:pixelated;image-rendering:crisp-edges}
+.ia-foto img[src*="capa-nutri-bit"]{image-rendering:pixelated}

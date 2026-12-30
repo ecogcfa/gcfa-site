@@ -1692,3 +1692,48 @@ body{letter-spacing:-.03em}
 /* ===== v279: capa do Nutricionista em duotone com bitmap (retícula de 1 bit), verde-escuro #124E4C e verde-água #A6E8DA (pedido do Gabriel em 30/12)
    Os pontos ficam nítidos, sem suavizar na escala. */
 .ia-foto img[src*="capa-nutri-bit"]{image-rendering:pixelated}
+
+/* ===== v283: link "Ver a revisão fiscal completa" invertido, começa preto e fica cinza ao passar o mouse (pedido do Gabriel em 30/12, só neste link por enquanto) ===== */
+.seta-esq .seta{color:#111!important}
+.seta-esq .seta:hover,.seta-esq .seta:focus-visible,.seta-esq .seta:active{color:#6b6b66!important}
+
+/* ===== v284 (pedidos do Gabriel em 30/12, nos comentários da prévia) =====
+   1. A bolinha do menu entra pelo lado de onde o mouse chegou (esquerda ou direita), com um quique curto. */
+@keyframes ponto-esq{0%{transform:translateX(-16px) scale(.4);opacity:0}55%{transform:translateX(3px) scale(1.2);opacity:1}78%{transform:translateX(-1px) scale(.95)}100%{transform:translateX(0) scale(1);opacity:1}}
+@keyframes ponto-dir{0%{transform:translateX(16px) scale(.4);opacity:0}55%{transform:translateX(-3px) scale(1.2);opacity:1}78%{transform:translateX(1px) scale(.95)}100%{transform:translateX(0) scale(1);opacity:1}}
+.cab .menu a.ponto-esq:not(.menu-botao)::after{animation:ponto-esq .42s cubic-bezier(.2,.7,.2,1) both}
+.cab .menu a.ponto-dir:not(.menu-botao)::after{animation:ponto-dir .42s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.cab .menu a.ponto-esq::after,.cab .menu a.ponto-dir::after{animation:none}}
+/* 2. Cartão IBS e CBS: texto em cinza mais claro sobre o fundo preto. */
+#ibs-cbs .div-txt p:not(.chapeu){color:rgba(255,255,255,.93)!important}
+/* 3. Quando alguém olha de perto: sem a linha entre o subtítulo e o primeiro ponto. */
+#tres-perguntas .perg-lista>li:first-child{border-top:0!important}
+
+/* ===== v287: link "ou por e-mail" do Contato também invertido, preto e cinza ao passar o mouse (pedido do Gabriel em 30/12) ===== */
+.ct-acoes .seta{color:#111!important}
+.ct-acoes .seta:hover,.ct-acoes .seta:focus-visible,.ct-acoes .seta:active{color:#6b6b66!important}
+
+/* ===== v289: as quatro siglas no desenho do Gabriel em Panchang grossa (Figma, 30/12), escolhida por ele ("é grosso")
+   Cada imagem vale só como forma (máscara): a cor vem do próprio cartão. O texto da sigla segue no HTML para
+   leitores de tela e buscadores; só deixa de ser desenhado. Mesma altura de letra nos quatro cartões. */
+.divisor .sigla-div{position:relative;font-size:0!important;line-height:0!important}
+.divisor .sigla-div>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.divisor .sigla-div::before{content:"";display:block;height:min(7.4vw,104px);max-width:100%;background:currentColor;
+  -webkit-mask-position:left center;mask-position:left center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;aspect-ratio:var(--ar1)}
+@media(max-width:699px){.divisor .sigla-div::before{height:min(27vw,150px);aspect-ratio:var(--ar2)}}
+#ibs-cbs .sigla-div{color:#fff}
+#irpj-csll .sigla-div{--ar1:1233/145;--ar2:650/277}
+#irpj-csll .sigla-div::before{-webkit-mask-image:url("sigla-irpj-csll-linha-grossa.png");mask-image:url("sigla-irpj-csll-linha-grossa.png")}
+@media(max-width:699px){#irpj-csll .sigla-div::before{-webkit-mask-image:url("sigla-irpj-csll-duas-grossa.png?v=290");mask-image:url("sigla-irpj-csll-duas-grossa.png?v=290")}}
+#pis-cofins .sigla-div{--ar1:1399/145;--ar2:919/277}
+#pis-cofins .sigla-div::before{-webkit-mask-image:url("sigla-pis-cofins-linha-grossa.png");mask-image:url("sigla-pis-cofins-linha-grossa.png")}
+@media(max-width:699px){#pis-cofins .sigla-div::before{-webkit-mask-image:url("sigla-pis-cofins-duas-grossa.png?v=290");mask-image:url("sigla-pis-cofins-duas-grossa.png?v=290")}}
+#iss-icms .sigla-div{--ar1:1082/145;--ar2:605/277}
+#iss-icms .sigla-div::before{-webkit-mask-image:url("sigla-iss-icms-linha-grossa.png");mask-image:url("sigla-iss-icms-linha-grossa.png")}
+@media(max-width:699px){#iss-icms .sigla-div::before{-webkit-mask-image:url("sigla-iss-icms-duas-grossa.png?v=290");mask-image:url("sigla-iss-icms-duas-grossa.png?v=290")}}
+#ibs-cbs .sigla-div{--ar1:983/144;--ar2:502/275}
+#ibs-cbs .sigla-div::before{-webkit-mask-image:url("sigla-ibs-cbs-linha-grossa.png");mask-image:url("sigla-ibs-cbs-linha-grossa.png")}
+@media(max-width:699px){#ibs-cbs .sigla-div::before{-webkit-mask-image:url("sigla-ibs-cbs-duas-grossa.png?v=290");mask-image:url("sigla-ibs-cbs-duas-grossa.png?v=290")}}
+
+/* ===== v290: no celular, as siglas em duas linhas ficaram com menos espaço entre as linhas e um pouco menores (pedido do Gabriel em 30/12); no computador, nada muda ===== */
+@media(max-width:699px){.divisor .sigla-div::before{height:min(21vw,117px)}}

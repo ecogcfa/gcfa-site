@@ -1774,3 +1774,8 @@ body{letter-spacing:-.03em}
 /* ===== v298 (30/12, pedido do Gabriel: "tira e sobe"): o botão do WhatsApp sem contorno, também no hover (regra 17, nada de fio em botão).
    O anel de foco do teclado continua, por acessibilidade. */
 .botao.botao-wpp,.botao.botao-wpp.cta-sobe,.botao.botao-wpp.cta-sobe:hover{border:0!important;box-shadow:none!important}
+
+/* ===== v299 (31/12, pedido do Gabriel): o botão do WhatsApp começa verde e fica preto no hover (o preto sobe, como nos outros botões), sem contorno. */
+.botao.botao-wpp.cta-sobe::before{background:#111!important}
+@media (hover:hover){.botao.botao-wpp.cta-sobe:hover{color:#fff!important}}
+.botao.botao-wpp.cta-sobe:focus-visible{color:#fff!important}
